@@ -293,9 +293,18 @@
 	{#if invoice.sentAt}
 		<Card.Root class="bg-muted/30">
 			<Card.Content class="py-4 text-sm text-muted-foreground">
-				Finalized on {new Date(invoice.sentAt).toLocaleDateString('de-DE')} — this invoice is immutable.{#if invoice.pdfPath}
-					Its archived PDF is authoritative.{:else}
-					Its PDF has not been archived yet.{/if} Corrections require a new document.
+				<!-- One sentence per case: text split around an {#if} loses the space between. -->
+				{#if invoice.pdfPath}
+					<span>
+						Finalized on {new Date(invoice.sentAt).toLocaleDateString('de-DE')} — this invoice is immutable.
+						Its archived PDF is authoritative. Corrections require a new document.
+					</span>
+				{:else}
+					<span>
+						Finalized on {new Date(invoice.sentAt).toLocaleDateString('de-DE')} — this invoice is immutable.
+						Its PDF has not been archived yet. Corrections require a new document.
+					</span>
+				{/if}
 				{#if invoice.eInvoiceProfile}
 					<span class="mt-1 block">
 						It is an e-invoice (ZUGFeRD, EN 16931): the PDF carries the invoice as XML, which the

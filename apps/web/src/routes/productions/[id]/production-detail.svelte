@@ -262,6 +262,10 @@
 	let invoices = $derived(
 		allInvoices.filter((i) => i.organizationId === production.organizationId)
 	);
+	// Once it is invoiced, the invoice is where the production stands: the header
+	// leads there, and offering or invoicing it again is no longer on offer.
+	// Newest first (see `getInvoicesForProduction`).
+	let currentInvoice = $derived(invoices[0]);
 
 	function fmtEUR(n: number): string {
 		return n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
@@ -836,7 +840,11 @@
 				<ShareLinkMenu productionId={production.id} />
 			{/if}
 			{#if canManage}
-				{#if currentOffer}
+				{#if currentInvoice}
+					<Button icon="forward" href={resolve(`invoices/${currentInvoice.id}`)}
+						>Open Invoice</Button
+					>
+				{:else if currentOffer}
 					<Button icon="forward" href={resolve(`offers/${currentOffer.id}`)}>Open Offer</Button>
 				{:else}
 					<Button icon="add" href={resolve(`offers/new?productionId=${production.id}`)}
@@ -872,7 +880,7 @@
 							sideOffset={4}
 							class="z-50 min-w-[190px] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md"
 						>
-							{#if currentOffer}
+							{#if currentOffer && !currentInvoice}
 								<DropdownMenu.Item
 									onSelect={() => goto(resolve(`offers/new?productionId=${production.id}`))}
 									class="flex cursor-pointer items-center rounded-sm px-2 py-1.5 text-sm transition-colors outline-none hover:bg-accent data-[highlighted]:bg-accent"
@@ -880,14 +888,16 @@
 									New offer
 								</DropdownMenu.Item>
 							{/if}
-							<DropdownMenu.Item
-								onSelect={() =>
-									goto(resolve(`offers/new?productionId=${production.id}&kind=invoice`))}
-								class="flex cursor-pointer items-center rounded-sm px-2 py-1.5 text-sm transition-colors outline-none hover:bg-accent data-[highlighted]:bg-accent"
-							>
-								Invoice without an offer
-							</DropdownMenu.Item>
-							<DropdownMenu.Separator class="my-1 h-px bg-border" />
+							{#if !currentInvoice}
+								<DropdownMenu.Item
+									onSelect={() =>
+										goto(resolve(`offers/new?productionId=${production.id}&kind=invoice`))}
+									class="flex cursor-pointer items-center rounded-sm px-2 py-1.5 text-sm transition-colors outline-none hover:bg-accent data-[highlighted]:bg-accent"
+								>
+									Invoice without an offer
+								</DropdownMenu.Item>
+								<DropdownMenu.Separator class="my-1 h-px bg-border" />
+							{/if}
 							{#if cancelled}
 								<DropdownMenu.Item
 									onSelect={() => (reopenOpen = true)}

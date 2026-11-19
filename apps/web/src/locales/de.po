@@ -5669,13 +5669,11 @@ msgstr "Wird archiviert…"
 msgid "Archive PDF"
 msgstr "PDF archivieren"
 
-#: src/routes/invoices/[id]/invoice-detail.svelte
-msgid "Its archived PDF is authoritative."
-msgstr "Die archivierte PDF ist maßgeblich."
+#~ msgid "Its archived PDF is authoritative."
+#~ msgstr "Die archivierte PDF ist maßgeblich."
 
-#: src/routes/invoices/[id]/invoice-detail.svelte
-msgid "Its PDF has not been archived yet."
-msgstr "Die PDF wurde noch nicht archiviert."
+#~ msgid "Its PDF has not been archived yet."
+#~ msgstr "Die PDF wurde noch nicht archiviert."
 
 #~ msgid "Finalized on {0} — this invoice is immutable.<0/> Corrections require a new document."
 #~ msgstr "Finalisiert am {0} — diese Rechnung ist unveränderbar.<0/> Korrekturen erfordern ein neues Dokument."
@@ -12382,10 +12380,8 @@ msgstr "Rechnung {0} <0/> <1/>"
 msgid "It is an e-invoice (ZUGFeRD, EN 16931): the PDF carries the invoice as XML, which the customer's accounting software reads."
 msgstr "Sie ist eine E-Rechnung (ZUGFeRD, EN 16931): Die PDF enthält die Rechnung als XML, die die Buchhaltungssoftware des Kunden einliest."
 
-#. 0: new Date(invoice.sentAt).toLocaleDateString('de-DE')
-#: src/routes/invoices/[id]/invoice-detail.svelte
-msgid "Finalized on {0} — this invoice is immutable.<0/> Corrections require a new document. <1/>"
-msgstr "Finalisiert am {0} — diese Rechnung ist unveränderbar.<0/> Korrekturen erfordern ein neues Dokument. <1/>"
+#~ msgid "Finalized on {0} — this invoice is immutable.<0/> Corrections require a new document. <1/>"
+#~ msgstr "Finalisiert am {0} — diese Rechnung ist unveränderbar.<0/> Korrekturen erfordern ein neues Dokument. <1/>"
 
 #: src/routes/invoices/[id]/invoice-detail.svelte
 msgid "This invoice is a draft — items can still be corrected or resynced from the production. Finalizing archives its PDF as an e-invoice (ZUGFeRD) and makes it immutable."
@@ -15001,3 +14997,17 @@ msgstr "z. B. Kabel & Stromverteilung"
 #: src/lib/components/ui/billing-document/billing-document.svelte
 msgid "Select the whole section"
 msgstr "Ganzen Abschnitt auswählen"
+
+#. 0: new Date(invoice.sentAt).toLocaleDateString('de-DE')
+#: src/routes/invoices/[id]/invoice-detail.svelte
+msgid "Finalized on {0} — this invoice is immutable. Its archived PDF is authoritative. Corrections require a new document."
+msgstr "Finalisiert am {0} — diese Rechnung ist unveränderbar. Die archivierte PDF ist maßgeblich. Korrekturen erfordern ein neues Dokument."
+
+#. 0: new Date(invoice.sentAt).toLocaleDateString('de-DE')
+#: src/routes/invoices/[id]/invoice-detail.svelte
+msgid "Finalized on {0} — this invoice is immutable. Its PDF has not been archived yet. Corrections require a new document."
+msgstr "Finalisiert am {0} — diese Rechnung ist unveränderbar. Die PDF wurde noch nicht archiviert. Korrekturen erfordern ein neues Dokument."
+
+#: src/routes/productions/[id]/production-detail.svelte
+msgid "Open Invoice"
+msgstr "Rechnung öffnen"
