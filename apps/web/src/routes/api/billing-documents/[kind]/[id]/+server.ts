@@ -72,12 +72,14 @@ export const GET: RequestHandler = async ({ params, locals, url }) => {
 			error(500, cause instanceof Error ? cause.message : 'PDF cannot be generated');
 		}
 	}
+	// A draft saved from the viewer must not pass for the issued document.
+	const draftSuffix = document.pdfPath ? '' : '_Entwurf';
 	const filename =
 		params.kind === 'invoices'
-			? `Rechnung-${document.number}.pdf`
+			? `Rechnung-${document.number}${draftSuffix}.pdf`
 			: signature
-				? `Angebot-${document.number}-zur-Unterschrift.pdf`
-				: `Angebot-${document.number}.pdf`;
+				? `Angebot-${document.number}-zur-Unterschrift${draftSuffix}.pdf`
+				: `Angebot-${document.number}${draftSuffix}.pdf`;
 	return new Response(bytes as BodyInit, {
 		headers: {
 			'content-type': 'application/pdf',

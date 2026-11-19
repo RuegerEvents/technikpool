@@ -348,6 +348,20 @@
 		else selectedKeys.add(key);
 	}
 
+	/** The lines of a section that can be picked: equipment not already folded into one. */
+	function selectableKeys(lines: LineGroup<BillingItem>[]): string[] {
+		return lines.flatMap((line) =>
+			line.groupKey && !line.service && !line.collective ? [line.groupKey] : []
+		);
+	}
+
+	function toggleSection(keys: string[], select: boolean) {
+		for (const key of keys) {
+			if (select) selectedKeys.add(key);
+			else selectedKeys.delete(key);
+		}
+	}
+
 	function toggleExpanded(id: string) {
 		if (expandedGroups.has(id)) expandedGroups.delete(id);
 		else expandedGroups.add(id);
@@ -442,10 +456,23 @@
 					<tbody>
 						{#each groups as group (group.key)}
 							{@const categoryRate = categoryRateById.get(group.key)}
+							{@const sectionKeys = selectableKeys(group.lines)}
+							{@const sectionPicked = sectionKeys.filter((key) => selectedKeys.has(key)).length}
 							<tr class="border-b bg-muted/20">
 								<td colspan="6" class="px-4 py-2 text-xs font-semibold tracking-wide">
 									<div class="flex flex-wrap items-center justify-between gap-2">
 										<span class="inline-flex items-center gap-1.5">
+											{#if canGroup && sectionKeys.length > 0}
+												<input
+													type="checkbox"
+													class="mr-1 shrink-0"
+													aria-label="Select the whole section"
+													checked={sectionPicked === sectionKeys.length}
+													indeterminate={sectionPicked > 0 && sectionPicked < sectionKeys.length}
+													onchange={() =>
+														toggleSection(sectionKeys, sectionPicked < sectionKeys.length)}
+												/>
+											{/if}
 											<span
 												class="h-2 w-2 shrink-0 rounded-full"
 												style="background-color: {group.color ?? '#a1a1aa'}"

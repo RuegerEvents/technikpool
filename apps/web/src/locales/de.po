@@ -14997,3 +14997,7 @@ msgstr "PDF und E-Rechnung zeigen eine Position mit der Summe, den Inhalt klein 
 #: src/lib/components/ui/billing-document/line-group-modal.svelte
 msgid "Cables and power distribution, for example"
 msgstr "z. B. Kabel & Stromverteilung"
+
+#: src/lib/components/ui/billing-document/billing-document.svelte
+msgid "Select the whole section"
+msgstr "Ganzen Abschnitt auswählen"

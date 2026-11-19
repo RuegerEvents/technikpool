@@ -14997,3 +14997,7 @@ msgstr "The PDF and the e-invoice show one line with the sum, and what is in it 
 #: src/lib/components/ui/billing-document/line-group-modal.svelte
 msgid "Cables and power distribution, for example"
 msgstr "Cables and power distribution, for example"
+
+#: src/lib/components/ui/billing-document/billing-document.svelte
+msgid "Select the whole section"
+msgstr "Select the whole section"
