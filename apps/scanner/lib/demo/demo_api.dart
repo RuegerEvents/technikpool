@@ -219,6 +219,7 @@ class DemoBackend {
     final locationId = query['locationId'] as String?;
     final productionId = query['productionId'] as String?;
     final productId = query['productId'] as String?;
+    final out = _outFilter(query);
 
     // Every unit, the untagged cables included: the Inventory tab counts
     // them by product, and a drawer of cables is stock like any other.
@@ -227,6 +228,7 @@ class DemoBackend {
       if (categoryId != null && asset.product.category.id != categoryId) return false;
       if (locationId != null && asset.location.id != locationId) return false;
       if (productionId != null && _checkedOutTo[asset.id]?.id != productionId) return false;
+      if (out != null && _checkedOutTo.containsKey(asset.id) != out) return false;
       if (search == null || search.isEmpty) return true;
       return '${asset.product.manufacturerName ?? ''} ${asset.product.name} '
               '${asset.assetTag ?? ''} ${asset.serialNumber ?? ''}'
@@ -238,8 +240,22 @@ class DemoBackend {
     // which is a valid last page, not a special case for the client.
     final limit = int.tryParse('${query['limit'] ?? ''}') ?? 50;
     if (matches.length > limit) matches = matches.sublist(0, limit);
-    return AssetPage(items: matches, nextCursor: null);
+    return AssetPage(items: matches.map(_withCheckedOutTo).toList(), nextCursor: null);
   }
+
+  /// `out` as a server reads it: `true`, `false`, or absent for both.
+  bool? _outFilter(Map<String, dynamic> query) => switch ('${query['out']}') {
+    'true' => true,
+    'false' => false,
+    _ => null,
+  };
+
+  /// [asset] as listAssets sends it: with the production it is out on. Through
+  /// JSON, since the generated models have no copyWith.
+  Asset _withCheckedOutTo(Asset asset) => Asset.fromJson({
+    ...jsonDecode(jsonEncode(asset)) as Map<String, dynamic>,
+    'checkedOutTo': _checkedOutTo[asset.id]?.name,
+  });
 
   Response<dynamic> _byTag(RequestOptions options, String tag) {
     final match = _resolve(tag);
@@ -288,6 +304,7 @@ class DemoBackend {
     final locationId = query['locationId'] as String?;
     final categoryId = query['categoryId'] as String?;
     final looseOnly = '${query['looseOnly']}' == 'true';
+    final out = _outFilter(query);
     final groups = <String, List<Asset>>{};
     for (final a in _units) {
       if (a.status == AssetStatus.sold || a.status == AssetStatus.decommissioned) continue;
@@ -295,6 +312,7 @@ class DemoBackend {
       if (locationId != null && a.location.id != locationId) continue;
       if (categoryId != null && a.product.category.id != categoryId) continue;
       if (looseOnly && a.bundleId != null) continue;
+      if (out != null && _checkedOutTo.containsKey(a.id) != out) continue;
       if (q.isNotEmpty && !_matches(a.product, q)) continue;
       groups.putIfAbsent('${a.product.id}|${a.organization.id}', () => []).add(a);
     }
@@ -309,6 +327,7 @@ class DemoBackend {
               .where((u) => u.status == AssetStatus.available && !_checkedOutTo.containsKey(u.id))
               .length,
           untagged: units.where((u) => u.assetTag == null).length,
+          out: units.where((u) => _checkedOutTo.containsKey(u.id)).length,
         ),
     ]..sort((a, b) => naturalCompare(a.product.name, b.product.name));
   }
@@ -2263,6 +2282,14 @@ class DemoBackend {
           organizationId: kit.organization.id,
           location: _kitLocation(kit),
           unitCount: _units.where((a) => a.bundleId == kit.id).length,
+          outCount: _units
+              .where((a) => a.bundleId == kit.id && _checkedOutTo.containsKey(a.id))
+              .length,
+          checkedOutTo: _units
+              .where((a) => a.bundleId == kit.id)
+              .map((a) => _checkedOutTo[a.id]?.name)
+              .nonNulls
+              .firstOrNull,
           parentBundle: _parentRef(kit),
         ),
     ];

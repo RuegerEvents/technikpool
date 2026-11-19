@@ -27,6 +27,8 @@ class BundleDetail {
     required this.units,
     required this.innerBundles,
     required this.canEdit,
+    this.outCount,
+    this.checkedOutTo,
     this.caseUnitId,
     this.number,
     this.numberFromCase,
@@ -50,6 +52,16 @@ class BundleDetail {
 
   /// Units in it, not counting accessories or the units of kits inside it.
   final int unitCount;
+
+  /// Of `unitCount`, how many are out on a production right now. Not.
+  /// required, so an older client keeps compiling.
+  ///
+  final int? outCount;
+
+  /// The production most of those are out on, named as on `Asset`; null.
+  /// when none is out. Not required, so an older client keeps compiling.
+  ///
+  final String? checkedOutTo;
 
   /// The kit this one sits inside, if any. Kits nest one level deep.
   final KitRef? parentBundle;

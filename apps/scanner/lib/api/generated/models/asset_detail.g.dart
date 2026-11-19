@@ -24,6 +24,7 @@ AssetDetail _$AssetDetailFromJson(Map<String, dynamic> json) => AssetDetail(
   serialNumber: json['serialNumber'] as String?,
   orgIndex: (json['orgIndex'] as num?)?.toInt(),
   bundleId: json['bundleId'] as String?,
+  checkedOutTo: json['checkedOutTo'] as String?,
   parentAssetId: json['parentAssetId'] as String?,
   kit: json['kit'] == null
       ? null
@@ -55,6 +56,7 @@ Map<String, dynamic> _$AssetDetailToJson(AssetDetail instance) =>
       'location': instance.location,
       'organization': instance.organization,
       'bundleId': ?instance.bundleId,
+      'checkedOutTo': ?instance.checkedOutTo,
       'parentAssetId': ?instance.parentAssetId,
       'currentProduction': ?instance.currentProduction,
       'kit': ?instance.kit,

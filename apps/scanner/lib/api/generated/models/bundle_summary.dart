@@ -22,6 +22,8 @@ class BundleSummary {
     required this.location,
     required this.unitCount,
     required this.parentBundle,
+    this.outCount,
+    this.checkedOutTo,
   });
   
   factory BundleSummary.fromJson(Map<String, Object?> json) => _$BundleSummaryFromJson(json);
@@ -41,6 +43,16 @@ class BundleSummary {
 
   /// Units in it, not counting accessories or the units of kits inside it.
   final int unitCount;
+
+  /// Of `unitCount`, how many are out on a production right now. Not.
+  /// required, so an older client keeps compiling.
+  ///
+  final int? outCount;
+
+  /// The production most of those are out on, named as on `Asset`; null.
+  /// when none is out. Not required, so an older client keeps compiling.
+  ///
+  final String? checkedOutTo;
 
   /// The kit this one sits inside, if any. Kits nest one level deep.
   final KitRef? parentBundle;

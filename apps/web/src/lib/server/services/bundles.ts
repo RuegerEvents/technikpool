@@ -5,7 +5,8 @@ import { bundleCaseUnit, bundleNumber, extraCases } from '#lib/bundle-case.js';
 import { ROLE_FOR, roleAtLeast } from '#lib/roles.js';
 import { searchMatcher } from '#lib/search.js';
 import { naturalCompare } from '#lib/sort.js';
-import { isSystemAdmin, orgRole, userOrgIds } from './access';
+import { isSystemAdmin, orgRole, productionVisibility, userOrgIds } from './access';
+import { CHECKED_OUT_TO_INCLUDE, checkedOutTo } from './checked-out-to';
 import { syncAccessories } from './accessories';
 import { bundleByCode, resolveScannedCode } from './asset-lookup';
 import { assertAdditionsFitType, assertNewInstanceMatchesType } from './bundle-spec';
@@ -693,11 +694,13 @@ export async function listBundles(userId: string, organizationId?: string, text?
 							name: true,
 							manufacturer: { select: { name: true } }
 						}
-					}
+					},
+					...CHECKED_OUT_TO_INCLUDE
 				}
 			}
 		}
 	});
+	const named = checkedOutTo(await productionVisibility(userId));
 	// The scanner reads kits only through here, so a stale picture is redrawn
 	// on its reads as on the web's.
 	for (const bundle of bundles) bundleImageForRead(bundle);
@@ -713,7 +716,20 @@ export async function listBundles(userId: string, organizationId?: string, text?
 				)
 		)
 		.sort((a, b) => naturalCompare(a.template.name, b.template.name))
-		.map((b) => ({ ...b, unitCount: b.assets.filter((a) => !a.parentAssetId).length }));
+		.map((b) => {
+			const units = b.assets.filter((a) => !a.parentAssetId).map(named);
+			// Where the kit is when it is not on its shelf: the production most
+			// of its units are out on, which is also all of them as a rule.
+			const tally = new Map<string, number>();
+			for (const unit of units) {
+				if (unit.checkedOutTo) {
+					tally.set(unit.checkedOutTo.name, (tally.get(unit.checkedOutTo.name) ?? 0) + 1);
+				}
+			}
+			const outCount = [...tally.values()].reduce((sum, n) => sum + n, 0);
+			const awayOn = [...tally].sort((x, y) => y[1] - x[1])[0]?.[0] ?? null;
+			return { ...b, unitCount: units.length, outCount, checkedOutTo: awayOn };
+		});
 }
 
 /** One kit with its units and their accessories, and whether this user may change it. */

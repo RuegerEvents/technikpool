@@ -141,6 +141,7 @@ class _InventoryClient implements InventoryClient {
   Future<AssetPage> listAssets({
     int? limit = 50,
     String? locationId,
+    bool? out,
     String? productionId,
     String? categoryId,
     String? productId,
@@ -151,6 +152,7 @@ class _InventoryClient implements InventoryClient {
     final queryParameters = <String, dynamic>{
       r'limit': limit,
       r'locationId': locationId,
+      r'out': out,
       r'productionId': productionId,
       r'categoryId': categoryId,
       r'productId': productId,
@@ -331,6 +333,7 @@ class _InventoryClient implements InventoryClient {
     String? locationId,
     String? categoryId,
     bool? looseOnly,
+    bool? out,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -339,6 +342,7 @@ class _InventoryClient implements InventoryClient {
       r'locationId': locationId,
       r'categoryId': categoryId,
       r'looseOnly': looseOnly,
+      r'out': out,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};

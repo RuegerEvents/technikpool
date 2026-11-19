@@ -214,6 +214,30 @@ class SDe extends S {
   String get filterByCategory => 'Kategorie';
 
   @override
+  String get inventoryShow => 'Zeigen';
+
+  @override
+  String get inventoryHere => 'Im Lager';
+
+  @override
+  String get inventoryOut => 'Unterwegs';
+
+  @override
+  String inventoryAwayOn(String production) {
+    return 'Unterwegs · $production';
+  }
+
+  @override
+  String inventoryOutCount(int count) {
+    return '$count unterwegs';
+  }
+
+  @override
+  String inventoryKitPartlyOut(int out, int total) {
+    return '$out von $total unterwegs';
+  }
+
+  @override
   String get all => 'Alle';
 
   @override

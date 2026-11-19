@@ -1805,6 +1805,13 @@ export interface components {
             organization: components["schemas"]["Organization"];
             bundleId?: string | null;
             /**
+             * @description The production the unit is out on right now, if any; its `location`
+             *     stays the shelf it goes back to. A production the caller may not
+             *     open is named by its organization instead. Sent by listAssets; not
+             *     required, so an older client keeps compiling.
+             */
+            checkedOutTo?: string | null;
+            /**
              * @description Set when this unit is an accessory of another — its case, its power
              *     supply, its brackets. An accessory travels with its parent: it is
              *     booked, moved and returned whenever the parent is, and is never
@@ -3376,6 +3383,16 @@ export interface components {
             location: components["schemas"]["LocationRef"] | null;
             /** @description Units in it, not counting accessories or the units of kits inside it. */
             unitCount: number;
+            /**
+             * @description Of `unitCount`, how many are out on a production right now. Not
+             *     required, so an older client keeps compiling.
+             */
+            outCount?: number;
+            /**
+             * @description The production most of those are out on, named as on `Asset`; null
+             *     when none is out. Not required, so an older client keeps compiling.
+             */
+            checkedOutTo?: string | null;
             /** @description The kit this one sits inside, if any. Kits nest one level deep. */
             parentBundle: components["schemas"]["KitRef"] | null;
         };
@@ -3539,6 +3556,11 @@ export interface components {
             available: number;
             /** @description Of those, how many carry no tag. */
             untagged: number;
+            /**
+             * @description Of those, how many are out on a production right now. Not required,
+             *     so an older client keeps compiling.
+             */
+            out?: number;
         };
     };
     responses: {
@@ -4357,8 +4379,19 @@ export interface operations {
     listAssets: {
         parameters: {
             query?: {
-                /** @description Only assets currently at this location. */
+                /**
+                 * @description Only assets kept at this location — those out on a production
+                 *     included, since that is where they go back to (see `out` and
+                 *     `checkedOutTo`).
+                 */
                 locationId?: string;
+                /**
+                 * @description `true`: only units out on a production right now (an open
+                 *     `CHECKED_OUT` booking); `false`: only units that are not. Left out,
+                 *     both. A unit out on a production keeps its `location` — the shelf
+                 *     it goes back to — so a location filter alone lists both.
+                 */
+                out?: boolean;
                 /** @description Only assets booked to this production. Listing a production's kit is a read of that production, so a caller who may not open it is refused (`403`) rather than handed an empty page, and an id that names nothing answers `404 production_not_found`. */
                 productionId?: string;
                 /** @description Only assets whose product is in this category. */
@@ -5851,6 +5884,13 @@ export interface operations {
                 locationId?: string;
                 categoryId?: string;
                 looseOnly?: boolean;
+                /**
+                 * @description `true`: only units out on a production right now (an open
+                 *     `CHECKED_OUT` booking); `false`: only units that are not. Left out,
+                 *     both. A unit out on a production keeps its `location` — the shelf
+                 *     it goes back to — so a location filter alone lists both.
+                 */
+                out?: boolean;
             };
             header?: never;
             path?: never;

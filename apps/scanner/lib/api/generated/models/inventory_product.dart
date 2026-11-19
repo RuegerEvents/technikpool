@@ -17,6 +17,7 @@ class InventoryProduct {
     required this.count,
     required this.available,
     required this.untagged,
+    this.out,
   });
   
   factory InventoryProduct.fromJson(Map<String, Object?> json) => _$InventoryProductFromJson(json);
@@ -35,6 +36,11 @@ class InventoryProduct {
 
   /// Of those, how many carry no tag.
   final int untagged;
+
+  /// Of those, how many are out on a production right now. Not required,.
+  /// so an older client keeps compiling.
+  ///
+  final int? out;
 
   Map<String, Object?> toJson() => _$InventoryProductToJson(this);
 }

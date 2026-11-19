@@ -95,6 +95,16 @@
   "@filterByCategory": {
     "description": "A dropdown label sitting beside the location filter; both are half-width, so keep it to one word."
   },
+  "inventoryShow": "Show",
+  "@inventoryShow": {"description": "Label of the third filter beside location and category: all, only what is on the shelf, only what is out on a production. One short word."},
+  "inventoryHere": "Here",
+  "inventoryOut": "Out",
+  "inventoryAwayOn": "Out · {production}",
+  "@inventoryAwayOn": {"placeholders": {"production": {"type": "String"}}},
+  "inventoryOutCount": "{count} out",
+  "@inventoryOutCount": {"placeholders": {"count": {"type": "int"}}},
+  "inventoryKitPartlyOut": "{out} of {total} out",
+  "@inventoryKitPartlyOut": {"placeholders": {"out": {"type": "int"}, "total": {"type": "int"}}},
   "all": "All",
   "loadMore": "Load more",
   "settings": "Settings",

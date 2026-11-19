@@ -27,6 +27,16 @@ export const CHECKED_OUT_TO_INCLUDE = {
 	}
 } as const;
 
+/**
+ * Prisma `where` for "out on a production right now" (`true`), "not"
+ * (`false`), or no filter (`null`): the open `CHECKED_OUT` item, as above.
+ */
+export function outWhere(out: boolean | null) {
+	if (out === null) return {};
+	const item = { productionItems: { some: { status: 'CHECKED_OUT' } } };
+	return out ? item : { NOT: item };
+}
+
 type ProductionName = {
 	id: string;
 	name: string;

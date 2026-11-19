@@ -5,6 +5,7 @@ import { isSystemAdmin, userOrgIds } from '#lib/server/services/access.js';
 import { CABLE_ENDS } from '#lib/server/services/cable-ends.js';
 import { toProduct } from '#lib/server/services/api-mappers.js';
 import { ACTIVE_ASSET_WHERE } from '#lib/asset-status.js';
+import { outWhere } from '#lib/server/services/checked-out-to.js';
 import { searchMatcher } from '#lib/search.js';
 import { naturalCompare } from '#lib/sort.js';
 import { orgLabel } from '#lib/utils.js';
@@ -25,6 +26,11 @@ export const GET: RequestHandler = ({ locals, url }) =>
 		const locationId = url.searchParams.get('locationId');
 		const categoryId = url.searchParams.get('categoryId');
 		const looseOnly = url.searchParams.get('looseOnly') === 'true';
+		const outParam = url.searchParams.get('out');
+		if (outParam !== null && outParam !== 'true' && outParam !== 'false') {
+			throw new ApiResponse(apiError(400, 'invalid_out', 'out must be true or false.'));
+		}
+		const out = outParam === null ? null : outParam === 'true';
 
 		const units = await prisma.asset.findMany({
 			where: {
@@ -32,9 +38,18 @@ export const GET: RequestHandler = ({ locals, url }) =>
 				...ACTIVE_ASSET_WHERE,
 				...(locationId ? { locationId } : {}),
 				...(categoryId ? { product: { categoryId } } : {}),
-				...(looseOnly ? { bundleId: null } : {})
+				...(looseOnly ? { bundleId: null } : {}),
+				...outWhere(out)
 			},
-			select: { productId: true, organizationId: true, status: true, assetTag: true }
+			select: {
+				productId: true,
+				organizationId: true,
+				status: true,
+				assetTag: true,
+				// Out on a production right now: still counted on its shelf, which
+				// is where it goes back to, and counted apart as `out`.
+				productionItems: { where: { status: 'CHECKED_OUT' }, select: { id: true }, take: 1 }
+			}
 		});
 
 		type Row = {
@@ -43,6 +58,7 @@ export const GET: RequestHandler = ({ locals, url }) =>
 			count: number;
 			available: number;
 			untagged: number;
+			out: number;
 		};
 		const rows = new Map<string, Row>();
 		for (const unit of units) {
@@ -52,11 +68,13 @@ export const GET: RequestHandler = ({ locals, url }) =>
 				organizationId: unit.organizationId,
 				count: 0,
 				available: 0,
-				untagged: 0
+				untagged: 0,
+				out: 0
 			};
 			row.count += 1;
 			if (unit.status === 'AVAILABLE') row.available += 1;
 			if (!unit.assetTag) row.untagged += 1;
+			if (unit.productionItems.length > 0) row.out += 1;
 			rows.set(key, row);
 		}
 
@@ -98,7 +116,8 @@ export const GET: RequestHandler = ({ locals, url }) =>
 						organizationName: orgLabel(org),
 						count: row.count,
 						available: row.available,
-						untagged: row.untagged
+						untagged: row.untagged,
+						out: row.out
 					}
 				];
 			})

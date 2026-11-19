@@ -14,6 +14,7 @@ InventoryProduct _$InventoryProductFromJson(Map<String, dynamic> json) =>
       count: (json['count'] as num).toInt(),
       available: (json['available'] as num).toInt(),
       untagged: (json['untagged'] as num).toInt(),
+      out: (json['out'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$InventoryProductToJson(InventoryProduct instance) =>
@@ -24,4 +25,5 @@ Map<String, dynamic> _$InventoryProductToJson(InventoryProduct instance) =>
       'count': instance.count,
       'available': instance.available,
       'untagged': instance.untagged,
+      'out': ?instance.out,
     };

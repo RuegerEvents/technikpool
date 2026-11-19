@@ -165,6 +165,29 @@ void main() {
     expect(detail.history.first.action, 'CHECKED_OUT');
   });
 
+  test('a unit out on a production is listed on its shelf, saying so', () async {
+    final production = (await api.inventory.listProductions()).first;
+    await api.scanning.createScan(
+      body: ScanRequest(
+        assetTag: '40000001',
+        targetType: ScanRequestTargetType.production,
+        targetId: production.id,
+      ),
+    );
+    final out = await api.inventory.listAssets(out: true);
+    expect(out.items.map((a) => a.assetTag), ['40000001']);
+    expect(out.items.single.checkedOutTo, production.name);
+    final here = await api.inventory.listAssets(out: false);
+    expect(here.items.map((a) => a.assetTag), isNot(contains('40000001')));
+    final all = await api.inventory.listAssets();
+    final unit = all.items.firstWhere((a) => a.assetTag == '40000001');
+    expect(unit.location.id, out.items.single.location.id);
+
+    final counts = await api.inventory.listInventoryProducts();
+    final row = counts.firstWhere((c) => c.product.id == unit.product.id);
+    expect(row.out, 1);
+  });
+
   test('putting it on a shelf returns it from the production', () async {
     final production = (await api.inventory.listProductions()).first;
     final shelf = (await api.inventory.listLocations()).first;

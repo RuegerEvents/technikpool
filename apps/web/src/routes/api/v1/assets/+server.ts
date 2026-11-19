@@ -12,11 +12,18 @@ import { toAsset } from '#lib/server/services/api-mappers.js';
 import { ApiResponse } from '#lib/server/api.js';
 import type { Prisma } from '#lib/prisma/client.js';
 import { ACTIVE_ASSET_WHERE } from '#lib/asset-status.js';
+import {
+	CHECKED_OUT_TO_INCLUDE,
+	checkedOutTo,
+	outWhere
+} from '#lib/server/services/checked-out-to.js';
 
 const DEFAULT_LIMIT = 50;
 const MAX_LIMIT = 200;
 
-const ASSET_INCLUDE = API_ASSET_INCLUDE;
+// Where each unit is besides its shelf: a list filtered by location would
+// otherwise show a unit out on a production as if it stood there.
+const ASSET_INCLUDE = { ...API_ASSET_INCLUDE, ...CHECKED_OUT_TO_INCLUDE };
 
 export const GET: RequestHandler = ({ locals, url }) =>
 	handleApi(async () => {
@@ -38,6 +45,7 @@ export const GET: RequestHandler = ({ locals, url }) =>
 		const productId = url.searchParams.get('productId');
 		const q = url.searchParams.get('q')?.trim();
 		const cursor = url.searchParams.get('cursor');
+		const out = booleanParam(url, 'out');
 
 		// Filtering by production is a read *of* that production — the same read
 		// the web gates with `requireProductionRead` before it will list a
@@ -70,6 +78,7 @@ export const GET: RequestHandler = ({ locals, url }) =>
 			// Sold and decommissioned units are out of the pool — see openapi.yaml.
 			...ACTIVE_ASSET_WHERE,
 			...(locationId ? { locationId } : {}),
+			...outWhere(out),
 			// "Booked to this production" means an item row that hasn't come back yet.
 			...(productionId
 				? {
@@ -103,13 +112,24 @@ export const GET: RequestHandler = ({ locals, url }) =>
 			...(cursor ? { cursor: { id: cursor }, skip: 1 } : {})
 		});
 
-		const items = rows.slice(0, limit);
+		const items = rows.slice(0, limit).map(checkedOutTo(await productionVisibility(user.id)));
 		const body: Schemas['AssetPage'] = {
-			items: items.map(toAsset),
+			items: items.map((asset) => ({
+				...toAsset(asset),
+				checkedOutTo: asset.checkedOutTo?.name ?? null
+			})),
 			nextCursor: rows.length > limit ? (items.at(-1)?.id ?? null) : null
 		};
 		return apiJson('AssetPage', body);
 	});
+
+/** `true`, `false`, or null when the parameter is absent; anything else is a 400. */
+function booleanParam(url: URL, name: string): boolean | null {
+	const value = url.searchParams.get(name);
+	if (value === null) return null;
+	if (value === 'true' || value === 'false') return value === 'true';
+	throw new ApiResponse(apiError(400, `invalid_${name}`, `${name} must be true or false.`));
+}
 
 export const POST: RequestHandler = ({ locals, request }) =>
 	handleApi(async () => {

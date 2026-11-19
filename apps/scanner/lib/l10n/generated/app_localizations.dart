@@ -481,6 +481,42 @@ abstract class S {
   /// **'Category'**
   String get filterByCategory;
 
+  /// Label of the third filter beside location and category: all, only what is on the shelf, only what is out on a production. One short word.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get inventoryShow;
+
+  /// No description provided for @inventoryHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Here'**
+  String get inventoryHere;
+
+  /// No description provided for @inventoryOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Out'**
+  String get inventoryOut;
+
+  /// No description provided for @inventoryAwayOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Out · {production}'**
+  String inventoryAwayOn(String production);
+
+  /// No description provided for @inventoryOutCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} out'**
+  String inventoryOutCount(int count);
+
+  /// No description provided for @inventoryKitPartlyOut.
+  ///
+  /// In en, this message translates to:
+  /// **'{out} of {total} out'**
+  String inventoryKitPartlyOut(int out, int total);
+
   /// No description provided for @all.
   ///
   /// In en, this message translates to:

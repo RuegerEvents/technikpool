@@ -17,6 +17,7 @@ import '../product_label.dart';
 import '../scan/camera_scan_screen.dart';
 import '../scan/scan_tones.dart';
 import '../state/providers.dart';
+import '../theme.dart';
 import '../widgets/cable_color_dot.dart';
 import '../widgets/category_pill.dart';
 import '../widgets/product_thumb.dart';
@@ -41,6 +42,11 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
 
   String? _locationId;
   String? _categoryId;
+
+  /// Out on a production right now: `true` only those, `false` only what is
+  /// not, null both. A unit out keeps its shelf as its location, so a location
+  /// filter alone lists it as if it stood there; the rows say so instead.
+  bool? _out;
 
   /// The cable colour schemes, as of the last build. Kept here because the
   /// rows are built lazily, outside build, where nothing may be watched.
@@ -254,6 +260,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
           locationId: _locationId,
           categoryId: _categoryId,
           looseOnly: _grouping == InventoryGrouping.bundles,
+          out: _out,
         );
         if (!mounted || seq != _seq) return;
         setState(() => _counts = counts);
@@ -273,6 +280,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
         locationId: _locationId,
         categoryId: _categoryId,
         q: _query.isEmpty ? null : _query,
+        out: _out,
         cursor: cursor,
       );
 
@@ -512,6 +520,37 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
                   },
                 ),
               ),
+              Expanded(
+                child: DropdownButtonFormField<bool?>(
+                  initialValue: _out,
+                  isExpanded: true,
+                  decoration: InputDecoration(
+                    labelText: l10n.inventoryShow,
+                    isDense: true,
+                  ),
+                  items: [
+                    DropdownMenuItem(value: null, child: Text(l10n.all)),
+                    DropdownMenuItem(
+                      value: false,
+                      child: Text(
+                        l10n.inventoryHere,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    DropdownMenuItem(
+                      value: true,
+                      child: Text(
+                        l10n.inventoryOut,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                  onChanged: (v) {
+                    _out = v;
+                    _load(reset: true);
+                  },
+                ),
+              ),
             ],
           ),
         ),
@@ -565,7 +604,13 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
     return _list(l10n, _assets.length, (i) {
       final asset = _assets[i];
       final tag = asset.assetTag;
+      final awayOn = asset.checkedOutTo;
       return ListTile(
+        // Out on a production: listed with its shelf, which it goes back to,
+        // but greyed and saying where it is, as on the web's board.
+        textColor: awayOn == null
+            ? null
+            : Theme.of(context).colorScheme.onSurfaceVariant,
         leading: ProductThumb(url: asset.product.imageUrl, size: 40),
         // Its detail, as a scan of it in Lookup would show — by id, so a unit
         // without a tag opens as well.
@@ -617,6 +662,9 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
             ],
           ),
         ),
+        trailing: awayOn == null
+            ? null
+            : _AwayBadge(l10n.inventoryAwayOn(awayOn)),
       );
     }, tail: _assets.isEmpty ? null : tail);
   }
@@ -637,7 +685,13 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
         .where(
           (k) =>
               (_locationId == null || k.location?.id == _locationId) &&
-              (category == null || k.categoryName == category.name),
+              (category == null || k.categoryName == category.name) &&
+              // A kit partly out is both: some of it here, some of it away.
+              switch (_out) {
+                null => true,
+                true => (k.outCount ?? 0) > 0,
+                false => (k.outCount ?? 0) < k.unitCount,
+              },
         )
         .toList();
     final rows = _counts == null
@@ -675,6 +729,9 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
   }
 
   Widget _kitTile(S l10n, BundleSummary kit) => ListTile(
+    textColor: (kit.outCount ?? 0) > 0 && kit.outCount! >= kit.unitCount
+        ? Theme.of(context).colorScheme.onSurfaceVariant
+        : null,
     leading: ProductThumb(url: kit.imageUrl, size: 40),
     onTap: () => _open(BundleScreen(bundleId: kit.id, name: kit.name)),
     title: Text(
@@ -690,7 +747,14 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
       ].join(' · '),
       overflow: TextOverflow.ellipsis,
     ),
-    trailing: const Icon(Icons.inventory_2_outlined),
+    trailing: switch ((kit.outCount ?? 0, kit.checkedOutTo)) {
+      (0, _) || (_, null) => const Icon(Icons.inventory_2_outlined),
+      (final out, final awayOn?) => _AwayBadge(
+        out >= kit.unitCount
+            ? l10n.inventoryAwayOn(awayOn)
+            : l10n.inventoryKitPartlyOut(out, kit.unitCount),
+      ),
+    },
   );
 
   /// [orgs] is how many organizations the list spans: only then does a row
@@ -724,6 +788,9 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
             child: Text(
               [
                 l10n.bundleUnitCount(row.counts.count),
+                // With "only out" picked every unit counted is out anyway.
+                if ((row.counts.out ?? 0) > 0 && _out != true)
+                  l10n.inventoryOutCount(row.counts.out!),
                 if (orgs > 1) row.counts.organizationName,
                 if (row.product.cable case final cable?) ...[
                   cableConnectors(cable),
@@ -734,6 +801,30 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
             ),
           ),
         ],
+      ),
+    ),
+  );
+}
+
+/// "Unterwegs · Sommerfest" at the end of a row: out on a production, in the
+/// one colour that means "not here" — the same amber the web's board uses.
+class _AwayBadge extends StatelessWidget {
+  const _AwayBadge(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(maxWidth: 120),
+    child: Text(
+      text,
+      textAlign: TextAlign.end,
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+        color: StatusColors.of(context).warning,
+        fontSize: 12,
+        fontWeight: FontWeight.w600,
       ),
     ),
   );

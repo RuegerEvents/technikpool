@@ -31,6 +31,7 @@ class AssetDetail {
     this.serialNumber,
     this.orgIndex,
     this.bundleId,
+    this.checkedOutTo,
     this.parentAssetId,
     this.kit,
     this.isBundleCase,
@@ -73,6 +74,13 @@ class AssetDetail {
   final Location location;
   final Organization organization;
   final String? bundleId;
+
+  /// The production the unit is out on right now, if any; its `location`.
+  /// stays the shelf it goes back to. A production the caller may not.
+  /// open is named by its organization instead. Sent by listAssets; not.
+  /// required, so an older client keeps compiling.
+  ///
+  final String? checkedOutTo;
 
   /// Set when this unit is an accessory of another — its case, its power.
   /// supply, its brackets. An accessory travels with its parent: it is.

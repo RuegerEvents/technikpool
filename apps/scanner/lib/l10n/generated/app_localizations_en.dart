@@ -214,6 +214,30 @@ class SEn extends S {
   String get filterByCategory => 'Category';
 
   @override
+  String get inventoryShow => 'Show';
+
+  @override
+  String get inventoryHere => 'Here';
+
+  @override
+  String get inventoryOut => 'Out';
+
+  @override
+  String inventoryAwayOn(String production) {
+    return 'Out · $production';
+  }
+
+  @override
+  String inventoryOutCount(int count) {
+    return '$count out';
+  }
+
+  @override
+  String inventoryKitPartlyOut(int out, int total) {
+    return '$out of $total out';
+  }
+
+  @override
   String get all => 'All';
 
   @override

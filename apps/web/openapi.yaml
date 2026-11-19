@@ -948,9 +948,22 @@ paths:
       parameters:
         - name: locationId
           in: query
-          description: Only assets currently at this location.
+          description: |
+            Only assets kept at this location — those out on a production
+            included, since that is where they go back to (see `out` and
+            `checkedOutTo`).
           schema:
             type: string
+        - name: out
+          in: query
+          required: false
+          description: |
+            `true`: only units out on a production right now (an open
+            `CHECKED_OUT` booking); `false`: only units that are not. Left out,
+            both. A unit out on a production keeps its `location` — the shelf
+            it goes back to — so a location filter alone lists both.
+          schema:
+            type: boolean
         - name: productionId
           in: query
           description: >-
@@ -2667,6 +2680,16 @@ paths:
           required: false
           schema:
             type: boolean
+        - name: out
+          in: query
+          required: false
+          description: |
+            `true`: only units out on a production right now (an open
+            `CHECKED_OUT` booking); `false`: only units that are not. Left out,
+            both. A unit out on a production keeps its `location` — the shelf
+            it goes back to — so a location filter alone lists both.
+          schema:
+            type: boolean
       responses:
         '200':
           description: Rows by product name
@@ -3179,6 +3202,13 @@ components:
           $ref: '#/components/schemas/Organization'
         bundleId:
           type: [string, 'null']
+        checkedOutTo:
+          type: [string, 'null']
+          description: |
+            The production the unit is out on right now, if any; its `location`
+            stays the shelf it goes back to. A production the caller may not
+            open is named by its organization instead. Sent by listAssets; not
+            required, so an older client keeps compiling.
         parentAssetId:
           type: [string, 'null']
           description: |
@@ -5839,6 +5869,16 @@ components:
         unitCount:
           type: integer
           description: Units in it, not counting accessories or the units of kits inside it.
+        outCount:
+          type: integer
+          description: |
+            Of `unitCount`, how many are out on a production right now. Not
+            required, so an older client keeps compiling.
+        checkedOutTo:
+          type: [string, 'null']
+          description: |
+            The production most of those are out on, named as on `Asset`; null
+            when none is out. Not required, so an older client keeps compiling.
         parentBundle:
           description: The kit this one sits inside, if any. Kits nest one level deep.
           oneOf:
@@ -6165,3 +6205,8 @@ components:
         untagged:
           type: integer
           description: Of those, how many carry no tag.
+        out:
+          type: integer
+          description: |
+            Of those, how many are out on a production right now. Not required,
+            so an older client keeps compiling.

@@ -70,7 +70,16 @@ abstract class InventoryClient {
   /// Sold and decommissioned assets are left out — this is the pool that can.
   /// still be worked with. Look one up by tag to see a retired unit.
   ///
-  /// [locationId] - Only assets currently at this location.
+  /// [locationId] - Only assets kept at this location — those out on a production.
+  /// included, since that is where they go back to (see `out` and.
+  /// `checkedOutTo`).
+  ///
+  ///
+  /// [out] - `true`: only units out on a production right now (an open.
+  /// `CHECKED_OUT` booking); `false`: only units that are not. Left out,.
+  /// both. A unit out on a production keeps its `location` — the shelf.
+  /// it goes back to — so a location filter alone lists both.
+  ///
   ///
   /// [productionId] - Only assets booked to this production. Listing a production's kit is a read of that production, so a caller who may not open it is refused (`403`) rather than handed an empty page, and an id that names nothing answers `404 production_not_found`.
   ///
@@ -85,6 +94,7 @@ abstract class InventoryClient {
   Future<AssetPage> listAssets({
     @Query('limit') int? limit = 50,
     @Query('locationId') String? locationId,
+    @Query('out') bool? out,
     @Query('productionId') String? productionId,
     @Query('categoryId') String? categoryId,
     @Query('productId') String? productId,
@@ -161,6 +171,11 @@ abstract class InventoryClient {
   /// Bundle View). `q` matches by the same rules as every search box.
   /// (product name, caption, manufacturer, cable ends). Sorted by product.
   /// name.
+  ///
+  /// [out] - `true`: only units out on a production right now (an open.
+  /// `CHECKED_OUT` booking); `false`: only units that are not. Left out,.
+  /// both. A unit out on a production keeps its `location` — the shelf.
+  /// it goes back to — so a location filter alone lists both.
   @GET('/api/v1/inventory/products')
   Future<List<InventoryProduct>> listInventoryProducts({
     @Query('q') String? q,
@@ -168,5 +183,6 @@ abstract class InventoryClient {
     @Query('locationId') String? locationId,
     @Query('categoryId') String? categoryId,
     @Query('looseOnly') bool? looseOnly,
+    @Query('out') bool? out,
   });
 }

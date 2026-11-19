@@ -22,6 +22,8 @@ BundleSummary _$BundleSummaryFromJson(Map<String, dynamic> json) =>
       parentBundle: json['parentBundle'] == null
           ? null
           : KitRef.fromJson(json['parentBundle'] as Map<String, dynamic>),
+      outCount: (json['outCount'] as num?)?.toInt(),
+      checkedOutTo: json['checkedOutTo'] as String?,
     );
 
 Map<String, dynamic> _$BundleSummaryToJson(BundleSummary instance) =>
@@ -35,5 +37,7 @@ Map<String, dynamic> _$BundleSummaryToJson(BundleSummary instance) =>
       'organizationId': instance.organizationId,
       'location': ?instance.location,
       'unitCount': instance.unitCount,
+      'outCount': ?instance.outCount,
+      'checkedOutTo': ?instance.checkedOutTo,
       'parentBundle': ?instance.parentBundle,
     };

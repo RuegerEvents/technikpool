@@ -14,7 +14,11 @@ export const GET: RequestHandler = ({ locals, url }) =>
 			url.searchParams.get('q') ?? undefined
 		);
 		return Response.json(
-			bundles.map((b) => toBundleSummary(b, b.unitCount)) satisfies Schemas['BundleSummary'][]
+			bundles.map((b) => ({
+				...toBundleSummary(b, b.unitCount),
+				outCount: b.outCount,
+				checkedOutTo: b.checkedOutTo
+			})) satisfies Schemas['BundleSummary'][]
 		);
 	});
 

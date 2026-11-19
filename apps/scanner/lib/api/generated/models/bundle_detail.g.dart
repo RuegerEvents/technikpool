@@ -28,6 +28,8 @@ BundleDetail _$BundleDetailFromJson(Map<String, dynamic> json) => BundleDetail(
       .map((e) => InnerBundle.fromJson(e as Map<String, dynamic>))
       .toList(),
   canEdit: json['canEdit'] as bool,
+  outCount: (json['outCount'] as num?)?.toInt(),
+  checkedOutTo: json['checkedOutTo'] as String?,
   caseUnitId: json['caseUnitId'] as String?,
   number: json['number'] as String?,
   numberFromCase: json['numberFromCase'] as bool?,
@@ -45,6 +47,8 @@ Map<String, dynamic> _$BundleDetailToJson(BundleDetail instance) =>
       'organizationId': instance.organizationId,
       'location': ?instance.location,
       'unitCount': instance.unitCount,
+      'outCount': ?instance.outCount,
+      'checkedOutTo': ?instance.checkedOutTo,
       'parentBundle': ?instance.parentBundle,
       'units': instance.units,
       'innerBundles': instance.innerBundles,
