@@ -5,7 +5,12 @@
 	import { Input } from '#lib/components/ui/input/index.js';
 	import { getErrorMessage, plural } from '#lib/utils.js';
 	import { toast } from 'svelte-sonner';
-	import { groupBillingItems, parseLineGroups, type LineGroup } from '#lib/billing-lines.js';
+	import {
+		groupBillingItems,
+		isServiceItem,
+		parseLineGroups,
+		type LineGroup
+	} from '#lib/billing-lines.js';
 	import { SvelteSet } from 'svelte/reactivity';
 	import { localizedName } from '#lib/category.js';
 	import { formatQuantity, serviceUnitShort } from '#lib/service-lines.svelte.js';
@@ -456,6 +461,19 @@
 					<tbody>
 						{#each groups as group (group.key)}
 							{@const categoryRate = categoryRateById.get(group.key)}
+							<!-- By item, not by line: a collective line has no rate of its own, and it may
+							hold lines of other sections, which keep their own category's rate. -->
+							{@const offRate =
+								categoryRate === undefined
+									? []
+									: group.lines
+											.flatMap((line) => line.items)
+											.filter(
+												(item) =>
+													!isServiceItem(item) &&
+													item.categoryId === group.key &&
+													Math.abs(Number(item.ratePercent) - categoryRate) > 0.000001
+											)}
 							{@const sectionKeys = selectableKeys(group.lines)}
 							{@const sectionPicked = sectionKeys.filter((key) => selectedKeys.has(key)).length}
 							<tr class="border-b bg-muted/20">
@@ -484,7 +502,7 @@
 												<span class="text-muted-foreground"
 													>Category rate: {categoryRate}% / day</span
 												>
-												{#if editable && group.lines.some((line) => Math.abs(line.ratePercent - categoryRate) > 0.000001)}
+												{#if editable && offRate.length > 0}
 													<Button
 														size="sm"
 														variant="outline"
@@ -492,7 +510,7 @@
 														onclick={() =>
 															applyCategoryRate(
 																group.key,
-																group.lines.flatMap((line) => line.items.map((item) => item.id)),
+																offRate.map((item) => item.id),
 																categoryRate
 															)}
 													>
