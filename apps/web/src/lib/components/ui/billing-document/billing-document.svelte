@@ -649,7 +649,9 @@
 		{/if}
 		{#if editable && serviceTarget}
 			<!-- Sticky, so the selection can be grouped from wherever the list was scrolled to. -->
-			<div class="sticky bottom-0 mt-3 flex flex-wrap items-center gap-2 bg-background py-2">
+			<div
+				class="sticky bottom-2 mt-3 flex flex-wrap items-center gap-2 rounded-md border bg-background px-3 py-2 shadow-sm"
+			>
 				<Button icon="add" variant="outline" size="sm" onclick={openAddService}>Add line</Button>
 				{#if selectedKeys.size > 0}
 					<Button size="sm" onclick={openGroupSelected}>
