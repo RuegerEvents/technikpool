@@ -368,8 +368,9 @@ function drawSquareSticker(
 	const matrixY = panel.y + (panel.h - matrixSize) / 2;
 	page.drawImage(matrixImage, { x: matrixX, y: matrixY, width: matrixSize, height: matrixSize });
 
+	const labelGap = h * SQUARE_STICKER.labelGapRatio;
 	drawVerticalLabel(page, sticker.label, font, {
-		x: panel.x + panel.w - quiet,
+		x: panel.x + panel.w - quiet + labelGap,
 		y: matrixY,
 		w: panel.x + panel.w - quiet - (matrixX + matrixSize),
 		h: matrixSize

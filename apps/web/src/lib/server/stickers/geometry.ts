@@ -188,5 +188,11 @@ export const SQUARE_STICKER = {
 	/** The panel's own corner radius, as a fraction of height — 0.7mm of 15mm. */
 	panelCornerRatio: 0.047,
 	/** Cap height of the org name in the band, as a fraction of height — 1.5mm of 15mm. */
-	bandCapHeightRatio: 0.1
+	bandCapHeightRatio: 0.1,
+	/**
+	 * Clear space between the Data Matrix and the number beside it, as a fraction of
+	 * height — 0.25mm of 15mm. Taken from the panel's right margin rather than from the
+	 * number, so the number keeps its size and only moves away from the code.
+	 */
+	labelGapRatio: 0.0167
 } as const;
