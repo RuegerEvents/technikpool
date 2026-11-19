@@ -21,6 +21,31 @@ void main() {
     });
   });
 
+  group('centredOnHead', () {
+    const small = '^XA\n^CI28\n^PW912\n^LL600\n^LH0,0\n^FO36,50^FDKiste^FS\n^XZ';
+
+    test('sets a narrow label across the head, moved in to where the roll sits', () {
+      final zpl = centredOnHead(small, 1280);
+      expect(zpl, contains('^PW1280'));
+      expect(zpl, contains('^LH184,0'));
+      // Fields stay where the server put them, relative to the label.
+      expect(zpl, contains('^FO36,50^FDKiste^FS'));
+    });
+
+    test('moves every label of a long list, and the large roll a little', () {
+      final two = small + small.replaceAll('912', '1200');
+      final zpl = centredOnHead(two, 1280);
+      expect(zpl, contains('^LH184,0'));
+      expect(zpl, contains('^LH40,0'));
+      expect(RegExp(r'\^PW1280').allMatches(zpl), hasLength(2));
+    });
+
+    test('leaves commands without a label width alone', () {
+      expect(centredOnHead('~JC', 1280), '~JC');
+      expect(centredOnHead(small, 912), small);
+    });
+  });
+
   test('sends the ZPL as UTF-8 over a raw socket', () async {
     final server = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
     final received = server.first.then((socket) => utf8.decodeStream(socket));

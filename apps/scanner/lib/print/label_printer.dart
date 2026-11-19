@@ -37,6 +37,10 @@ class LabelPrinterConfig {
   LabelPrinterConfig withDpmm(int dpmm) =>
       LabelPrinterConfig(host: host, port: port, dpmm: dpmm);
 
+  /// The print head's width in dots: the PC42E-T's 1280 at 300 dpi (as its
+  /// web page reports) and 832 (104 mm) at 203 dpi.
+  int get headDots => dpmm == 12 ? 1280 : 832;
+
   /// `host` or `host:port`, as typed into Settings. Null when there is no host.
   static LabelPrinterConfig? parse(String input) {
     final trimmed = input.trim();
@@ -81,7 +85,7 @@ Future<void> sendToPrinter(
   Socket? socket;
   try {
     socket = await Socket.connect(printer.host, printer.port, timeout: timeout);
-    socket.add(utf8.encode(zpl));
+    socket.add(utf8.encode(centredOnHead(zpl, printer.headDots)));
     await socket.flush().timeout(timeout);
   } on SocketException catch (e) {
     throw LabelPrintException(
@@ -93,6 +97,37 @@ Future<void> sendToPrinter(
   } finally {
     await socket?.close().timeout(timeout, onTimeout: () => socket?.destroy());
   }
+}
+
+/// [zpl] as the server sends it — each label as wide as the label (`^PW`),
+/// homed at its left edge — set across the whole print head and moved in by
+/// half the difference, where the roll sits.
+///
+/// The PC42E-T guides its roll to the middle of the head, and with the full
+/// head width (`^PW` = [headDots]) it counts x from the head's first dot: a
+/// 76 mm label lay at 15.5–91.1 mm of its 107 mm head, measured with a ruler
+/// label. Given a narrower `^PW` it puts the image somewhere of its own, and
+/// the small label came out 6–9 mm off centre with its code cut. So the
+/// server's ZPL stays label-sized — the previews draw it as it is — and the
+/// printer's half is done here, where the printer is known.
+///
+/// A label at least as wide as the head, and ZPL without `^PW` (`~JC`), go
+/// out unchanged.
+String centredOnHead(String zpl, int headDots) {
+  final width = RegExp(r'\^PW(\d+)');
+  return zpl
+      .split('^XZ')
+      .map((label) {
+        final match = width.firstMatch(label);
+        if (match == null) return label;
+        final labelDots = int.parse(match.group(1)!);
+        if (labelDots >= headDots) return label;
+        final inset = (headDots - labelDots) ~/ 2;
+        return label
+            .replaceFirst(width, '^PW$headDots')
+            .replaceFirst(RegExp(r'\^LH0,0'), '^LH$inset,0');
+      })
+      .join('^XZ');
 }
 
 /// A label that proves the connection and shows the printer's alignment: a

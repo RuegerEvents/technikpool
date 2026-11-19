@@ -469,7 +469,11 @@ renderer (see "Containers and pack cases").
 **Only the scanner prints**, because the server runs where the warehouse network cannot be
 reached. `GET /api/v1/case-checks/{kind}/{id}/label` hands over the ZPL, and the app writes it
 to the printer's raw port 9100 (`lib/print/label_printer.dart`, printer address under
-Settings, per device). The preview is Labelary: the app posts the ZPL to `api.labelary.com`
+Settings, per device). On the way it sets each label across the whole print head and moves it
+in to where the centred roll sits (`centredOnHead`: `^PW` = head width, `^LH` = half the
+difference): given a `^PW` narrower than its head the PC42E-T places the image somewhere of its
+own, and a small label came out 6–9 mm off with its code cut. The server's ZPL stays
+label-sized, so the previews need no such step. The preview is Labelary: the app posts the ZPL to `api.labelary.com`
 for a PNG, and `previewUrl` opens `labelary.com/viewer.html` with the ZPL in the query string.
 Both send the label's text to Labelary, which is why the screen says so — unless the server
 has **`LABEL_RENDER_URL`** (a zebrash-api, `deinticketshop/zebrash-api`, internal network only):
