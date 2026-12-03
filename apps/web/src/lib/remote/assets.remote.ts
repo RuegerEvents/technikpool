@@ -103,7 +103,7 @@ import {
 	mergeManufacturers as mergeManufacturersRecord,
 	updateManufacturer as updateManufacturerRecord
 } from '#lib/server/services/manufacturers.js';
-import { manufacturerControl } from '#lib/server/services/manufacturer-control.js';
+import { manufacturerControls } from '#lib/server/services/manufacturer-control.js';
 import {
 	createProduct as createProductRecord,
 	deleteProduct as deleteProductRecord,
@@ -348,20 +348,29 @@ export const getInventorySummary = query(
 export const getManufacturers = query(async () => {
 	const user = await requireAuth();
 	const manufacturers = await prisma.manufacturer.findMany({
-		include: { _count: { select: { products: true } } },
+		select: {
+			id: true,
+			name: true,
+			logoPath: true,
+			createdById: true,
+			_count: { select: { products: true } }
+		},
 		orderBy: { name: 'asc' }
 	});
-	// Whether the page may offer a rename. Only system admins and a row's own
-	// creator can, so only those rows cost a look at who uses them.
+	// Whether the page may offer a rename: system admins always, otherwise only
+	// a row's own creator while it is theirs alone. The creator itself is not
+	// passed on — every signed-in user reads this list.
 	const systemAdmin = await isSystemAdmin(user.id);
-	const own = systemAdmin ? [] : manufacturers.filter((m) => m.createdById === user.id);
-	const managed = own.length > 0 ? await managedOrgIds(user.id) : [];
-	const renamable = new Set<string>();
-	for (const m of own) {
-		const control = await manufacturerControl({ id: user.id, systemAdmin, managed }, m);
-		if (control.allowed) renamable.add(m.id);
-	}
-	return manufacturers.map((m) => ({ ...m, canRename: systemAdmin || renamable.has(m.id) }));
+	const ownsAny = manufacturers.some((m) => m.createdById === user.id);
+	const managed = systemAdmin || !ownsAny ? [] : await managedOrgIds(user.id);
+	const controls = await manufacturerControls({ id: user.id, systemAdmin, managed }, manufacturers);
+	return manufacturers.map((m) => ({
+		id: m.id,
+		name: m.name,
+		logoPath: m.logoPath,
+		_count: m._count,
+		canRename: controls.get(m.id)?.allowed ?? false
+	}));
 });
 
 const updateManufacturerSchema = v.object({

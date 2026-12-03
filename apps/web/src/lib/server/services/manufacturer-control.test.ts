@@ -1,8 +1,14 @@
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('#lib/server/auth.js', () => ({ prisma: {} }));
+const prisma = {
+	asset: { findMany: vi.fn() },
+	product: { findMany: vi.fn() },
+	organization: { findMany: vi.fn() }
+};
+vi.mock('#lib/server/auth.js', () => ({ prisma }));
 
-const { decideManufacturerControl } = await import('./manufacturer-control.ts');
+const { decideManufacturerControl, manufacturerControls } =
+	await import('./manufacturer-control.ts');
 
 const names: Record<string, string> = { org_a: 'Org A', org_b: 'Org B', org_c: 'Org C' };
 const orgNames = async (ids: string[]) => ids.map((id) => names[id] ?? id);
@@ -74,5 +80,55 @@ describe('decideManufacturerControl', () => {
 		expect(
 			await decideManufacturerControl(creator, { createdById: 'usr_1' }, use, orgNames)
 		).toEqual({ allowed: false, reason: 'foreign_products', productNames: 'Theirs, Old' });
+	});
+});
+
+describe('manufacturerControls', () => {
+	it('answers for many manufacturers in a fixed number of queries', async () => {
+		prisma.asset.findMany.mockReset().mockResolvedValue([
+			{ organizationId: 'org_a', product: { manufacturerId: 'mf_mine' } },
+			{ organizationId: 'org_b', product: { manufacturerId: 'mf_shared' } }
+		]);
+		prisma.product.findMany
+			.mockReset()
+			.mockResolvedValue([{ manufacturerId: 'mf_taken', name: 'Theirs', createdById: 'usr_2' }]);
+		prisma.organization.findMany.mockReset().mockResolvedValue([{ id: 'org_b', name: 'Org B' }]);
+
+		const own = Array.from({ length: 50 }, (_, i) => ({ id: `mf_${i}`, createdById: 'usr_1' }));
+		const controls = await manufacturerControls(creator, [
+			...own,
+			{ id: 'mf_mine', createdById: 'usr_1' },
+			{ id: 'mf_shared', createdById: 'usr_1' },
+			{ id: 'mf_taken', createdById: 'usr_1' },
+			{ id: 'mf_other', createdById: 'usr_2' },
+			{ id: 'mf_old', createdById: null }
+		]);
+
+		expect(prisma.asset.findMany).toHaveBeenCalledTimes(1);
+		expect(prisma.product.findMany).toHaveBeenCalledTimes(1);
+		expect(prisma.organization.findMany).toHaveBeenCalledTimes(1);
+		expect(controls.get('mf_0')).toEqual({ allowed: true });
+		expect(controls.get('mf_mine')).toEqual({ allowed: true });
+		expect(controls.get('mf_shared')).toEqual({
+			allowed: false,
+			reason: 'foreign_units',
+			orgNames: 'Org B'
+		});
+		expect(controls.get('mf_taken')).toEqual({
+			allowed: false,
+			reason: 'foreign_products',
+			productNames: 'Theirs'
+		});
+		expect(controls.get('mf_other')).toEqual({ allowed: false, reason: 'not_creator' });
+		expect(controls.get('mf_old')).toEqual({ allowed: false, reason: 'not_creator' });
+	});
+
+	it('asks the database nothing when the user created none of them', async () => {
+		prisma.asset.findMany.mockReset();
+		prisma.product.findMany.mockReset();
+		const controls = await manufacturerControls(creator, [{ id: 'mf_x', createdById: 'usr_2' }]);
+		expect(controls.get('mf_x')).toEqual({ allowed: false, reason: 'not_creator' });
+		expect(prisma.asset.findMany).not.toHaveBeenCalled();
+		expect(prisma.product.findMany).not.toHaveBeenCalled();
 	});
 });

@@ -1,4 +1,5 @@
 import { prisma } from '#lib/server/auth.js';
+import { naturalCompare } from '#lib/sort.js';
 
 export type ManufacturerControl =
 	| { allowed: true }
@@ -65,38 +66,68 @@ export async function decideManufacturerControl(
  *
  * Merging is not covered: it deletes a manufacturer and moves its products,
  * and stays system-admin territory.
+ *
+ * Answers for many manufacturers at once in a fixed number of queries, however
+ * many of them the user created: `getManufacturers` asks for every row.
  */
-export async function manufacturerControl(
+export async function manufacturerControls(
 	user: { id: string; systemAdmin: boolean; managed: string[] },
-	manufacturer: { id: string; createdById: string | null }
-): Promise<ManufacturerControl> {
-	if (user.systemAdmin) return { allowed: true };
-	if (manufacturer.createdById !== user.id) return { allowed: false, reason: 'not_creator' };
+	manufacturers: { id: string; createdById: string | null }[]
+): Promise<Map<string, ManufacturerControl>> {
+	const result = new Map<string, ManufacturerControl>();
+	const own = manufacturers.filter((m) => m.createdById === user.id);
+	for (const m of manufacturers) {
+		if (user.systemAdmin) result.set(m.id, { allowed: true });
+		else if (m.createdById !== user.id) result.set(m.id, { allowed: false, reason: 'not_creator' });
+	}
+	if (user.systemAdmin || own.length === 0) return result;
 
-	const [units, unownedProducts] = await Promise.all([
+	const ids = own.map((m) => m.id);
+	const [units, unowned] = await Promise.all([
 		prisma.asset.findMany({
-			where: { product: { manufacturerId: manufacturer.id } },
-			select: { organizationId: true },
-			distinct: ['organizationId']
+			where: { product: { manufacturerId: { in: ids } } },
+			select: { organizationId: true, product: { select: { manufacturerId: true } } },
+			distinct: ['organizationId', 'productId']
 		}),
 		prisma.product.findMany({
-			where: { manufacturerId: manufacturer.id, assets: { none: {} } },
-			select: { name: true, createdById: true },
+			where: { manufacturerId: { in: ids }, assets: { none: {} } },
+			select: { manufacturerId: true, name: true, createdById: true },
 			orderBy: { name: 'asc' }
 		})
 	]);
 
-	return decideManufacturerControl(
-		user,
-		manufacturer,
-		{ unitOrgIds: units.map((u) => u.organizationId), unownedProducts },
-		async (ids) =>
-			(
-				await prisma.organization.findMany({
-					where: { id: { in: ids } },
-					select: { name: true },
-					orderBy: { name: 'asc' }
-				})
-			).map((o) => o.name)
+	const foreign = [
+		...new Set(units.map((u) => u.organizationId).filter((id) => !user.managed.includes(id)))
+	];
+	const orgName = new Map(
+		foreign.length === 0
+			? []
+			: (
+					await prisma.organization.findMany({
+						where: { id: { in: foreign } },
+						select: { id: true, name: true }
+					})
+				).map((o) => [o.id, o.name] as const)
 	);
+	const orgNames = async (orgIds: string[]) =>
+		orgIds.map((id) => orgName.get(id) ?? id).sort(naturalCompare);
+
+	for (const m of own) {
+		const use: ManufacturerUse = {
+			unitOrgIds: units
+				.filter((u) => u.product.manufacturerId === m.id)
+				.map((u) => u.organizationId),
+			unownedProducts: unowned.filter((p) => p.manufacturerId === m.id)
+		};
+		result.set(m.id, await decideManufacturerControl(user, m, use, orgNames));
+	}
+	return result;
+}
+
+/** `manufacturerControls` for a single manufacturer. */
+export async function manufacturerControl(
+	user: { id: string; systemAdmin: boolean; managed: string[] },
+	manufacturer: { id: string; createdById: string | null }
+): Promise<ManufacturerControl> {
+	return (await manufacturerControls(user, [manufacturer])).get(manufacturer.id)!;
 }

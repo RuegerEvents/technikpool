@@ -96,7 +96,8 @@
 	{#if !canMerge}
 		<div class="rounded-md border border-dashed p-4 text-sm text-muted-foreground">
 			Manufacturers are shared across all organizations. You can rename one you added yourself as
-			long as only your organizations use it; everything else is reserved for system administrators.
+			long as only organizations you administer use it; everything else is reserved for system
+			administrators.
 		</div>
 	{/if}
 

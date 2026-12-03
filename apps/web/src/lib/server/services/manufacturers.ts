@@ -58,10 +58,11 @@ export async function updateManufacturer(
 ) {
 	const name = input.name.trim();
 	if (!name) appError(400, 'manufacturer_name_required');
-	const previous = await prisma.manufacturer.findUniqueOrThrow({
+	const previous = await prisma.manufacturer.findUnique({
 		where: { id: input.manufacturerId },
 		select: { name: true, createdById: true }
 	});
+	if (!previous) appError(404, 'record_not_found');
 	const systemAdmin = await isSystemAdmin(userId);
 	const control = await manufacturerControl(
 		{ id: userId, systemAdmin, managed: systemAdmin ? [] : await managedOrgIds(userId) },

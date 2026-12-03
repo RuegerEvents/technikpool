@@ -15012,10 +15012,10 @@ msgstr "Units by this manufacturer belong to {0}. Only a system admin can rename
 msgid "Other people's products are filed under this manufacturer ({0}). Only a system admin can rename it now."
 msgstr "Other people's products are filed under this manufacturer ({0}). Only a system admin can rename it now."
 
-#: src/routes/manufacturers/+page.svelte
-msgid "Manufacturers are shared across all organizations. You can rename one you added yourself as long as only your organizations use it; everything else is reserved for system administrators."
-msgstr "Manufacturers are shared across all organizations. You can rename one you added yourself as long as only your organizations use it; everything else is reserved for system administrators."
-
 #: src/routes/admin/catalog-log/+page.svelte
 msgid "Manufacturer added"
 msgstr "Manufacturer added"
+
+#: src/routes/manufacturers/+page.svelte
+msgid "Manufacturers are shared across all organizations. You can rename one you added yourself as long as only organizations you administer use it; everything else is reserved for system administrators."
+msgstr "Manufacturers are shared across all organizations. You can rename one you added yourself as long as only organizations you administer use it; everything else is reserved for system administrators."
