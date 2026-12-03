@@ -1,5 +1,21 @@
 [
 	{
+		"version": "0.41.1",
+		"date": "2026-12-03",
+		"en": [
+			"An accessory stays in its unit's bundle. Taking it out of the bundle on its own is refused, and retiring a unit takes its accessories out of the bundle with it. Before, an accessory could stay behind and be missing when the bundle was booked.",
+			"A unit's history shows when it was put in a bundle or taken out of one.",
+			"Offers and invoices: a whole section can be selected at once, a collective line no longer asks to apply the category rate, an invoiced production leads to its invoice, and a draft PDF is named _Entwurf.",
+			"The square sticker leaves a little room between the code and the number."
+		],
+		"de": [
+			"Zubehör bleibt im Bundle seines Geräts. Allein aus dem Bundle nehmen lässt es sich nicht mehr, und wer ein Gerät ausmustert, nimmt sein Zubehör mit aus dem Bundle. Bisher konnte Zubehör zurückbleiben und fehlte dann, wenn das Bundle gebucht wurde.",
+			"Der Verlauf einer Einheit zeigt, wann sie in ein Bundle gelegt oder herausgenommen wurde.",
+			"Angebote und Rechnungen: ein ganzer Abschnitt lässt sich auf einmal auswählen, eine Sammelposition fragt nicht mehr nach dem Kategoriesatz, eine abgerechnete Produktion führt zu ihrer Rechnung, und ein Entwurfs-PDF heißt _Entwurf.",
+			"Der quadratische Sticker lässt etwas Platz zwischen Code und Nummer."
+		]
+	},
+	{
 		"version": "0.41.0",
 		"date": "2026-11-19",
 		"en": [
