@@ -9,6 +9,7 @@ import { getNextAssetTag, getOrgEquipmentValue } from './orgs.remote';
 import type { FieldChange } from '#lib/types/asset-transaction.js';
 import {
 	isSystemAdmin,
+	managedOrgIds,
 	productionVisibility,
 	readableOrgIds,
 	readsOrgRecords,
@@ -98,9 +99,11 @@ import {
 import { appError } from '#lib/errors.js';
 import { productLabel, withCaption } from '#lib/product-label.js';
 import {
+	createManufacturer as createManufacturerRecord,
 	mergeManufacturers as mergeManufacturersRecord,
 	updateManufacturer as updateManufacturerRecord
 } from '#lib/server/services/manufacturers.js';
+import { manufacturerControl } from '#lib/server/services/manufacturer-control.js';
 import {
 	createProduct as createProductRecord,
 	deleteProduct as deleteProductRecord,
@@ -343,11 +346,22 @@ export const getInventorySummary = query(
 );
 
 export const getManufacturers = query(async () => {
-	await requireAuth();
-	return await prisma.manufacturer.findMany({
+	const user = await requireAuth();
+	const manufacturers = await prisma.manufacturer.findMany({
 		include: { _count: { select: { products: true } } },
 		orderBy: { name: 'asc' }
 	});
+	// Whether the page may offer a rename. Only system admins and a row's own
+	// creator can, so only those rows cost a look at who uses them.
+	const systemAdmin = await isSystemAdmin(user.id);
+	const own = systemAdmin ? [] : manufacturers.filter((m) => m.createdById === user.id);
+	const managed = own.length > 0 ? await managedOrgIds(user.id) : [];
+	const renamable = new Set<string>();
+	for (const m of own) {
+		const control = await manufacturerControl({ id: user.id, systemAdmin, managed }, m);
+		if (control.allowed) renamable.add(m.id);
+	}
+	return manufacturers.map((m) => ({ ...m, canRename: systemAdmin || renamable.has(m.id) }));
 });
 
 const updateManufacturerSchema = v.object({
@@ -1061,8 +1075,9 @@ async function resolveProductRef(
 			(await prisma.manufacturer.findFirst({
 				where: { name: { equals: name, mode: 'insensitive' } }
 			})) ??
-			(await prisma.manufacturer.create({
-				data: { name, logoPath: data.newManufacturerLogoPath?.trim() || null }
+			(await createManufacturerRecord(userId, {
+				name,
+				logoPath: data.newManufacturerLogoPath?.trim() || null
 			}));
 		manufacturerId = m.id;
 		await getManufacturers().refresh();
@@ -4560,7 +4575,7 @@ export const importAssets = command(importAssetsSchema, async (data): Promise<Im
 		let m = await prisma.manufacturer.findFirst({
 			where: { name: { equals: row.manufacturerName.trim(), mode: 'insensitive' } }
 		});
-		if (!m) m = await prisma.manufacturer.create({ data: { name: row.manufacturerName.trim() } });
+		if (!m) m = await createManufacturerRecord(user.id, { name: row.manufacturerName.trim() });
 		manufacturerCache.set(key, m.id);
 	}
 	// A blank manufacturer column is a product with no maker, not a missing one.

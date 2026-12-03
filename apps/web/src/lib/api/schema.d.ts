@@ -420,7 +420,12 @@ export interface paths {
         head?: never;
         /**
          * Rename a manufacturer
-         * @description System admins only. A name another manufacturer has is refused (`409`).
+         * @description System admins, and whoever added the manufacturer while it is still
+         *     theirs alone: every organization holding units of its products is one
+         *     they administer, and every product filed under it that nobody holds
+         *     units of is one they added. Manufacturers added before this rule have
+         *     no recorded creator and stay with system admins (`403`). A name another
+         *     manufacturer has is refused (`409`).
          */
         patch: operations["updateManufacturer"];
         trace?: never;
@@ -2114,8 +2119,9 @@ export interface components {
             /**
              * @description `PRODUCT_UPDATED`, `PRODUCT_DELETED`, `PRODUCT_MERGED`,
              *     `PRODUCT_PRICE_SET`, `PRODUCT_DOCUMENT_ADDED`,
-             *     `PRODUCT_DOCUMENT_REMOVED`, `MANUFACTURER_UPDATED`,
-             *     `MANUFACTURER_MERGED` or `CATEGORY_UPDATED`. Only a
+             *     `PRODUCT_DOCUMENT_REMOVED`, `MANUFACTURER_CREATED`,
+             *     `MANUFACTURER_UPDATED`, `MANUFACTURER_MERGED` or
+             *     `CATEGORY_UPDATED`. Only a
              *     `PRODUCT_UPDATED` entry can be reverted.
              */
             action: string;

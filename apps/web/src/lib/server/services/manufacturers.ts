@@ -1,16 +1,41 @@
 import { prisma } from '#lib/server/auth.js';
 import { appError } from '#lib/errors.js';
-import { isSystemAdmin, writableOrgIds } from '#lib/server/services/access.js';
+import { isSystemAdmin, managedOrgIds, writableOrgIds } from '#lib/server/services/access.js';
 import { fieldChanges, logCatalogChange } from '#lib/server/services/catalog-log.js';
+import { manufacturerControl } from '#lib/server/services/manufacturer-control.js';
 
 // Manufacturers are global rows shared by every org, and editing or merging
 // one rewrites labels on other orgs' inventory and future documents — so,
-// like categories, they are system-admin territory. Creating one stays open
-// to anyone who works in an org (the asset wizard has to register gear nobody
-// has catalogued yet). Shared by the web's remote functions and `/api/v1`.
+// like categories, they are system-admin territory. Two exceptions: creating
+// one stays open to anyone who works in an org (the asset wizard has to
+// register gear nobody has catalogued yet), and whoever created one may rename
+// it while it is still theirs alone (`manufacturerControl`). Shared by the
+// web's remote functions and `/api/v1`.
 
 async function requireSystemAdminId(userId: string) {
 	if (!(await isSystemAdmin(userId))) appError(403, 'admin_required');
+}
+
+/**
+ * Creates a manufacturer as `userId`'s, which is what lets them fix its name
+ * later. Every path that adds one goes through here; callers have already
+ * checked that no manufacturer of that name exists and that the user may add
+ * gear at all.
+ */
+export async function createManufacturer(
+	userId: string,
+	input: { name: string; logoPath?: string | null }
+) {
+	const manufacturer = await prisma.manufacturer.create({
+		data: { name: input.name, logoPath: input.logoPath ?? null, createdById: userId }
+	});
+	await logCatalogChange({
+		userId,
+		action: 'MANUFACTURER_CREATED',
+		manufacturerId: manufacturer.id,
+		data: { name: manufacturer.name }
+	});
+	return manufacturer;
 }
 
 /** The manufacturer of this name, ignoring case and blanks, else a new one. */
@@ -24,30 +49,43 @@ export async function findOrCreateManufacturer(userId: string, rawName: string) 
 	if (!(await isSystemAdmin(userId)) && (await writableOrgIds(userId)).length === 0) {
 		appError(403, 'product_edit_forbidden');
 	}
-	return { manufacturer: await prisma.manufacturer.create({ data: { name } }), created: true };
+	return { manufacturer: await createManufacturer(userId, { name }), created: true };
 }
 
 export async function updateManufacturer(
 	userId: string,
 	input: { manufacturerId: string; name: string }
 ) {
-	await requireSystemAdminId(userId);
 	const name = input.name.trim();
 	if (!name) appError(400, 'manufacturer_name_required');
+	const previous = await prisma.manufacturer.findUniqueOrThrow({
+		where: { id: input.manufacturerId },
+		select: { name: true, createdById: true }
+	});
+	const systemAdmin = await isSystemAdmin(userId);
+	const control = await manufacturerControl(
+		{ id: userId, systemAdmin, managed: systemAdmin ? [] : await managedOrgIds(userId) },
+		{ id: input.manufacturerId, createdById: previous.createdById }
+	);
+	if (!control.allowed) {
+		if (control.reason === 'foreign_units') {
+			appError(403, 'manufacturer_units_other_orgs', [control.orgNames]);
+		}
+		if (control.reason === 'foreign_products') {
+			appError(403, 'manufacturer_products_others', [control.productNames]);
+		}
+		appError(403, 'manufacturer_not_creator', [previous.name]);
+	}
 	const clash = await prisma.manufacturer.findFirst({
 		where: { name: { equals: name, mode: 'insensitive' }, id: { not: input.manufacturerId } },
 		select: { id: true }
 	});
 	if (clash) appError(409, 'manufacturer_exists');
-	const previous = await prisma.manufacturer.findUniqueOrThrow({
-		where: { id: input.manufacturerId },
-		select: { name: true }
-	});
 	const manufacturer = await prisma.manufacturer.update({
 		where: { id: input.manufacturerId },
 		data: { name }
 	});
-	const changes = fieldChanges(previous, { name });
+	const changes = fieldChanges({ name: previous.name }, { name });
 	if (changes.length > 0) {
 		await logCatalogChange({
 			userId,

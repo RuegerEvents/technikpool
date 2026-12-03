@@ -320,6 +320,7 @@ export const ManufacturerScalarFieldEnum = {
 	id: 'id',
 	name: 'name',
 	logoPath: 'logoPath',
+	createdById: 'createdById',
 	createdAt: 'createdAt',
 	updatedAt: 'updatedAt'
 } as const;

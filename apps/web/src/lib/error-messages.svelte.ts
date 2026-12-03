@@ -87,6 +87,12 @@ export function messageForErrorCode(code: AppErrorCode, params: ErrorParams = []
 			return `Both manufacturers have a product called ${p0}. Merge those products first.`;
 		case 'manufacturer_merge_self':
 			return 'A manufacturer cannot be merged into itself.';
+		case 'manufacturer_not_creator':
+			return `Manufacturers are shared by every organization, so only whoever added "${p0}" or a system admin can rename it.`;
+		case 'manufacturer_units_other_orgs':
+			return `Units by this manufacturer belong to ${p0}. Only a system admin can rename it now.`;
+		case 'manufacturer_products_others':
+			return `Other people's products are filed under this manufacturer (${p0}). Only a system admin can rename it now.`;
 		case 'category_name_required':
 			return 'A category needs an English name.';
 		case 'category_required':

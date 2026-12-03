@@ -5806,9 +5806,8 @@ msgstr "Rechnung {0} <0/>"
 msgid "Rechnungen — numbered by hand, following your organization's own scheme."
 msgstr "Rechnungen — manuell nummeriert, nach dem eigenen Schema Ihrer Organisation."
 
-#: src/routes/manufacturers/+page.svelte
-msgid "Manufacturers are shared across all organizations, so renaming or merging them is reserved for system administrators."
-msgstr "Hersteller werden von allen Organisationen gemeinsam genutzt — Umbenennen und Zusammenführen ist deshalb Systemadministratoren vorbehalten."
+#~ msgid "Manufacturers are shared across all organizations, so renaming or merging them is reserved for system administrators."
+#~ msgstr "Hersteller werden von allen Organisationen gemeinsam genutzt — Umbenennen und Zusammenführen ist deshalb Systemadministratoren vorbehalten."
 
 #: src/routes/admin/catalog-log/+page.svelte
 msgid "Catalog Log"
@@ -8785,7 +8784,7 @@ msgstr "Diesen leeren Bundle-Typ löschen"
 #~ msgstr "Löschen lässt sich nur ein Produkt, von dem niemand Einheiten hält. Lösche oder mustere zuerst seine Einheiten aus, oder führe es mit dem Produkt zusammen, das es doppelt."
 
 #~ msgid "Only whoever added this product, an admin of every organization holding units of it, or a system admin can delete it."
-#~ msgstr "Löschen kann dieses Produkt nur, wer es angelegt hat, ein Admin jeder Organisation mit Einheiten davon, oder ein Systemadmin."
+#~ msgstr "Löschen kann dieses Produkt nur, wer es angelegt hat, ein Admin jeder Organisation mit Einheiten davon, oder ein System-Admin."
 
 #~ msgid "Delete this product from the catalog."
 #~ msgstr "Dieses Produkt aus dem Katalog löschen."
@@ -9121,7 +9120,7 @@ msgstr "Ein neuer Katalogeintrag als Kopie von <0/>."
 
 #: src/lib/components/ui/product-editor/product-editor.svelte
 msgid "Only whoever added it, an admin of every organization holding it, or a system admin."
-msgstr "Nur wer es angelegt hat, ein Admin jeder Organisation mit Einheiten davon oder ein Systemadmin."
+msgstr "Nur wer es angelegt hat, ein Admin jeder Organisation mit Einheiten davon oder ein System-Admin."
 
 #: src/lib/components/ui/product-editor/product-actions.svelte
 msgid "<0/> Merge duplicate…"
@@ -14997,3 +14996,26 @@ msgstr "PDF und E-Rechnung zeigen eine Position mit der Summe, den Inhalt klein 
 #: src/lib/components/ui/billing-document/line-group-modal.svelte
 msgid "Cables and power distribution, for example"
 msgstr "z. B. Kabel & Stromverteilung"
+
+#. 0: p0
+#: src/lib/error-messages.svelte.ts
+msgid "Manufacturers are shared by every organization, so only whoever added \"{0}\" or a system admin can rename it."
+msgstr "Hersteller werden von allen Organisationen gemeinsam genutzt. „{0}“ kann deshalb nur umbenennen, wer ihn angelegt hat, oder ein System-Admin."
+
+#. 0: p0
+#: src/lib/error-messages.svelte.ts
+msgid "Units by this manufacturer belong to {0}. Only a system admin can rename it now."
+msgstr "Geräte dieses Herstellers gehören zu {0}. Umbenennen kann ihn jetzt nur noch ein System-Admin."
+
+#. 0: p0
+#: src/lib/error-messages.svelte.ts
+msgid "Other people's products are filed under this manufacturer ({0}). Only a system admin can rename it now."
+msgstr "Unter diesem Hersteller stehen Produkte, die andere angelegt haben ({0}). Umbenennen kann ihn jetzt nur noch ein System-Admin."
+
+#: src/routes/manufacturers/+page.svelte
+msgid "Manufacturers are shared across all organizations. You can rename one you added yourself as long as only your organizations use it; everything else is reserved for system administrators."
+msgstr "Hersteller werden von allen Organisationen gemeinsam genutzt. Einen selbst angelegten Hersteller kannst du umbenennen, solange ihn nur deine Organisationen verwenden. Alles andere ist Systemadministratoren vorbehalten."
+
+#: src/routes/admin/catalog-log/+page.svelte
+msgid "Manufacturer added"
+msgstr "Hersteller angelegt"
