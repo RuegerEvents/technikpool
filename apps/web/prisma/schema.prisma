@@ -28,10 +28,11 @@ model User {
   sessions Session[]
   accounts Account[]
 
-  catalogTransactions CatalogTransaction[]
-  createdProducts     Product[]            @relation("ProductCreator")
-  productDocuments    ProductDocument[]
-  sentInvitations     Invitation[]
+  catalogTransactions  CatalogTransaction[]
+  createdProducts      Product[]            @relation("ProductCreator")
+  createdManufacturers Manufacturer[]       @relation("ManufacturerCreator")
+  productDocuments     ProductDocument[]
+  sentInvitations      Invitation[]
 
   // App-specific relations
   homeOrgId              String?
@@ -385,12 +386,19 @@ model Invitation {
 }
 
 model Manufacturer {
-  id        String    @id @default(cuid())
-  name      String
+  id       String  @id @default(cuid())
+  name     String
   // The object key in the S3-compatible store, not an address: see
   // src/lib/images.ts. A stored URL would pin the row to whichever host the
   // store was on when it was uploaded.
-  logoPath  String?
+  logoPath String?
+
+  /// Who added the row. They may fix its name for as long as nobody else's
+  /// gear or products are filed under it — see `manufacturerControl`. Null on
+  /// everything older than the column, which leaves those to system admins.
+  createdById String?
+  createdBy   User?   @relation("ManufacturerCreator", fields: [createdById], references: [id], onDelete: SetNull)
+
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
   products  Product[]

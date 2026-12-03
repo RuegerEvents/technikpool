@@ -54,6 +54,7 @@
 		PRODUCT_PRICE_SET: 'Price set',
 		PRODUCT_DOCUMENT_ADDED: 'PDF added',
 		PRODUCT_DOCUMENT_REMOVED: 'PDF removed',
+		MANUFACTURER_CREATED: 'Manufacturer added',
 		MANUFACTURER_UPDATED: 'Manufacturer updated',
 		MANUFACTURER_MERGED: 'Manufacturers merged',
 		CATEGORY_UPDATED: 'Category updated'

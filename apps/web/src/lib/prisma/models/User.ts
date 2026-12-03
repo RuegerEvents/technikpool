@@ -256,6 +256,7 @@ export type UserWhereInput = {
 	accounts?: Prisma.AccountListRelationFilter;
 	catalogTransactions?: Prisma.CatalogTransactionListRelationFilter;
 	createdProducts?: Prisma.ProductListRelationFilter;
+	createdManufacturers?: Prisma.ManufacturerListRelationFilter;
 	productDocuments?: Prisma.ProductDocumentListRelationFilter;
 	sentInvitations?: Prisma.InvitationListRelationFilter;
 	homeOrg?: Prisma.XOR<
@@ -300,6 +301,7 @@ export type UserOrderByWithRelationInput = {
 	accounts?: Prisma.AccountOrderByRelationAggregateInput;
 	catalogTransactions?: Prisma.CatalogTransactionOrderByRelationAggregateInput;
 	createdProducts?: Prisma.ProductOrderByRelationAggregateInput;
+	createdManufacturers?: Prisma.ManufacturerOrderByRelationAggregateInput;
 	productDocuments?: Prisma.ProductDocumentOrderByRelationAggregateInput;
 	sentInvitations?: Prisma.InvitationOrderByRelationAggregateInput;
 	homeOrg?: Prisma.OrganizationOrderByWithRelationInput;
@@ -345,6 +347,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<
 		accounts?: Prisma.AccountListRelationFilter;
 		catalogTransactions?: Prisma.CatalogTransactionListRelationFilter;
 		createdProducts?: Prisma.ProductListRelationFilter;
+		createdManufacturers?: Prisma.ManufacturerListRelationFilter;
 		productDocuments?: Prisma.ProductDocumentListRelationFilter;
 		sentInvitations?: Prisma.InvitationListRelationFilter;
 		homeOrg?: Prisma.XOR<
@@ -424,6 +427,7 @@ export type UserCreateInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -465,6 +469,7 @@ export type UserUncheckedCreateInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -504,6 +509,7 @@ export type UserUpdateInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -545,6 +551,7 @@ export type UserUncheckedUpdateInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -910,6 +917,34 @@ export type UserUpdateOneRequiredWithoutSentInvitationsNestedInput = {
 			Prisma.UserUpdateWithoutSentInvitationsInput
 		>,
 		Prisma.UserUncheckedUpdateWithoutSentInvitationsInput
+	>;
+};
+
+export type UserCreateNestedOneWithoutCreatedManufacturersInput = {
+	create?: Prisma.XOR<
+		Prisma.UserCreateWithoutCreatedManufacturersInput,
+		Prisma.UserUncheckedCreateWithoutCreatedManufacturersInput
+	>;
+	connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedManufacturersInput;
+	connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneWithoutCreatedManufacturersNestedInput = {
+	create?: Prisma.XOR<
+		Prisma.UserCreateWithoutCreatedManufacturersInput,
+		Prisma.UserUncheckedCreateWithoutCreatedManufacturersInput
+	>;
+	connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedManufacturersInput;
+	upsert?: Prisma.UserUpsertWithoutCreatedManufacturersInput;
+	disconnect?: Prisma.UserWhereInput | boolean;
+	delete?: Prisma.UserWhereInput | boolean;
+	connect?: Prisma.UserWhereUniqueInput;
+	update?: Prisma.XOR<
+		Prisma.XOR<
+			Prisma.UserUpdateToOneWithWhereWithoutCreatedManufacturersInput,
+			Prisma.UserUpdateWithoutCreatedManufacturersInput
+		>,
+		Prisma.UserUncheckedUpdateWithoutCreatedManufacturersInput
 	>;
 };
 
@@ -1538,6 +1573,7 @@ export type UserCreateWithoutSessionsInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -1578,6 +1614,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -1644,6 +1681,7 @@ export type UserUpdateWithoutSessionsInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -1684,6 +1722,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -1722,6 +1761,7 @@ export type UserCreateWithoutAccountsInput = {
 	sessions?: Prisma.SessionCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -1762,6 +1802,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
 	sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -1828,6 +1869,7 @@ export type UserUpdateWithoutAccountsInput = {
 	sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -1868,6 +1910,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
 	sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -1907,6 +1950,7 @@ export type UserCreateWithoutHomeOrgInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipCreateNestedManyWithoutUserInput;
@@ -1946,6 +1990,7 @@ export type UserUncheckedCreateWithoutHomeOrgInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -2042,6 +2087,7 @@ export type UserCreateWithoutMembershipsInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -2082,6 +2128,7 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	transactions?: Prisma.AssetTransactionUncheckedCreateNestedManyWithoutUserInput;
@@ -2148,6 +2195,7 @@ export type UserUpdateWithoutMembershipsInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -2188,6 +2236,7 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	transactions?: Prisma.AssetTransactionUncheckedUpdateManyWithoutUserNestedInput;
@@ -2226,6 +2275,7 @@ export type UserCreateWithoutDpaAcceptancesInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -2266,6 +2316,7 @@ export type UserUncheckedCreateWithoutDpaAcceptancesInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -2332,6 +2383,7 @@ export type UserUpdateWithoutDpaAcceptancesInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -2372,6 +2424,7 @@ export type UserUncheckedUpdateWithoutDpaAcceptancesInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -2410,6 +2463,7 @@ export type UserCreateWithoutSentInvitationsInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
 	memberships?: Prisma.OrgMembershipCreateNestedManyWithoutUserInput;
@@ -2450,6 +2504,7 @@ export type UserUncheckedCreateWithoutSentInvitationsInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
 	transactions?: Prisma.AssetTransactionUncheckedCreateNestedManyWithoutUserInput;
@@ -2516,6 +2571,7 @@ export type UserUpdateWithoutSentInvitationsInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
 	memberships?: Prisma.OrgMembershipUpdateManyWithoutUserNestedInput;
@@ -2556,7 +2612,196 @@ export type UserUncheckedUpdateWithoutSentInvitationsInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
+	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
+	transactions?: Prisma.AssetTransactionUncheckedUpdateManyWithoutUserNestedInput;
+	crewAssignments?: Prisma.ProductionCrewUncheckedUpdateManyWithoutUserNestedInput;
+	cancelledProductions?: Prisma.ProductionUncheckedUpdateManyWithoutCancelledByNestedInput;
+	stocktakesStarted?: Prisma.StocktakeUncheckedUpdateManyWithoutCreatedByNestedInput;
+	stocktakesClosed?: Prisma.StocktakeUncheckedUpdateManyWithoutClosedByNestedInput;
+	stocktakeFinds?: Prisma.StocktakeItemUncheckedUpdateManyWithoutFoundByNestedInput;
+	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutUserNestedInput;
+	stocktakeEvents?: Prisma.StocktakeEventUncheckedUpdateManyWithoutUserNestedInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionUncheckedUpdateManyWithoutCreatedByNestedInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
+	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
+	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
+	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
+	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
+	loanRequests?: Prisma.LoanRequestUncheckedUpdateManyWithoutRequestedByNestedInput;
+	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
+	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
+	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+};
+
+export type UserCreateWithoutCreatedManufacturersInput = {
+	id?: string;
+	email: string;
+	name?: string | null;
+	emailVerified?: boolean;
+	image?: string | null;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	isAdmin?: boolean;
+	calendarFeedVersion?: number;
+	sessions?: Prisma.SessionCreateNestedManyWithoutUserInput;
+	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
+	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
+	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
+	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
+	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
+	memberships?: Prisma.OrgMembershipCreateNestedManyWithoutUserInput;
+	transactions?: Prisma.AssetTransactionCreateNestedManyWithoutUserInput;
+	crewAssignments?: Prisma.ProductionCrewCreateNestedManyWithoutUserInput;
+	cancelledProductions?: Prisma.ProductionCreateNestedManyWithoutCancelledByInput;
+	stocktakesStarted?: Prisma.StocktakeCreateNestedManyWithoutCreatedByInput;
+	stocktakesClosed?: Prisma.StocktakeCreateNestedManyWithoutClosedByInput;
+	stocktakeFinds?: Prisma.StocktakeItemCreateNestedManyWithoutFoundByInput;
+	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutUserInput;
+	stocktakeEvents?: Prisma.StocktakeEventCreateNestedManyWithoutUserInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceCreateNestedManyWithoutUserInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionCreateNestedManyWithoutCreatedByInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
+	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
+	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
+	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
+	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
+	loanRequests?: Prisma.LoanRequestCreateNestedManyWithoutRequestedByInput;
+	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
+	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
+	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+};
+
+export type UserUncheckedCreateWithoutCreatedManufacturersInput = {
+	id?: string;
+	email: string;
+	name?: string | null;
+	emailVerified?: boolean;
+	image?: string | null;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	isAdmin?: boolean;
+	calendarFeedVersion?: number;
+	homeOrgId?: string | null;
+	sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput;
+	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
+	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
+	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
+	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
+	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
+	transactions?: Prisma.AssetTransactionUncheckedCreateNestedManyWithoutUserInput;
+	crewAssignments?: Prisma.ProductionCrewUncheckedCreateNestedManyWithoutUserInput;
+	cancelledProductions?: Prisma.ProductionUncheckedCreateNestedManyWithoutCancelledByInput;
+	stocktakesStarted?: Prisma.StocktakeUncheckedCreateNestedManyWithoutCreatedByInput;
+	stocktakesClosed?: Prisma.StocktakeUncheckedCreateNestedManyWithoutClosedByInput;
+	stocktakeFinds?: Prisma.StocktakeItemUncheckedCreateNestedManyWithoutFoundByInput;
+	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutUserInput;
+	stocktakeEvents?: Prisma.StocktakeEventUncheckedCreateNestedManyWithoutUserInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceUncheckedCreateNestedManyWithoutUserInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionUncheckedCreateNestedManyWithoutCreatedByInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
+	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
+	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
+	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
+	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
+	loanRequests?: Prisma.LoanRequestUncheckedCreateNestedManyWithoutRequestedByInput;
+	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
+	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
+	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+};
+
+export type UserCreateOrConnectWithoutCreatedManufacturersInput = {
+	where: Prisma.UserWhereUniqueInput;
+	create: Prisma.XOR<
+		Prisma.UserCreateWithoutCreatedManufacturersInput,
+		Prisma.UserUncheckedCreateWithoutCreatedManufacturersInput
+	>;
+};
+
+export type UserUpsertWithoutCreatedManufacturersInput = {
+	update: Prisma.XOR<
+		Prisma.UserUpdateWithoutCreatedManufacturersInput,
+		Prisma.UserUncheckedUpdateWithoutCreatedManufacturersInput
+	>;
+	create: Prisma.XOR<
+		Prisma.UserCreateWithoutCreatedManufacturersInput,
+		Prisma.UserUncheckedCreateWithoutCreatedManufacturersInput
+	>;
+	where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutCreatedManufacturersInput = {
+	where?: Prisma.UserWhereInput;
+	data: Prisma.XOR<
+		Prisma.UserUpdateWithoutCreatedManufacturersInput,
+		Prisma.UserUncheckedUpdateWithoutCreatedManufacturersInput
+	>;
+};
+
+export type UserUpdateWithoutCreatedManufacturersInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	email?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	calendarFeedVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+	sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput;
+	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
+	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
+	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
+	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
+	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
+	memberships?: Prisma.OrgMembershipUpdateManyWithoutUserNestedInput;
+	transactions?: Prisma.AssetTransactionUpdateManyWithoutUserNestedInput;
+	crewAssignments?: Prisma.ProductionCrewUpdateManyWithoutUserNestedInput;
+	cancelledProductions?: Prisma.ProductionUpdateManyWithoutCancelledByNestedInput;
+	stocktakesStarted?: Prisma.StocktakeUpdateManyWithoutCreatedByNestedInput;
+	stocktakesClosed?: Prisma.StocktakeUpdateManyWithoutClosedByNestedInput;
+	stocktakeFinds?: Prisma.StocktakeItemUpdateManyWithoutFoundByNestedInput;
+	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutUserNestedInput;
+	stocktakeEvents?: Prisma.StocktakeEventUpdateManyWithoutUserNestedInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceUpdateManyWithoutUserNestedInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionUpdateManyWithoutCreatedByNestedInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
+	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
+	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
+	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
+	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
+	loanRequests?: Prisma.LoanRequestUpdateManyWithoutRequestedByNestedInput;
+	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
+	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
+	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutCreatedManufacturersInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	email?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	calendarFeedVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+	homeOrgId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput;
+	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
+	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
+	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
+	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
 	transactions?: Prisma.AssetTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	crewAssignments?: Prisma.ProductionCrewUncheckedUpdateManyWithoutUserNestedInput;
@@ -2593,6 +2838,7 @@ export type UserCreateWithoutCreatedProductsInput = {
 	sessions?: Prisma.SessionCreateNestedManyWithoutUserInput;
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -2633,6 +2879,7 @@ export type UserUncheckedCreateWithoutCreatedProductsInput = {
 	sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput;
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -2699,6 +2946,7 @@ export type UserUpdateWithoutCreatedProductsInput = {
 	sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput;
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -2739,6 +2987,7 @@ export type UserUncheckedUpdateWithoutCreatedProductsInput = {
 	sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput;
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -2778,6 +3027,7 @@ export type UserCreateWithoutDefaultLocationsInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -2818,6 +3068,7 @@ export type UserUncheckedCreateWithoutDefaultLocationsInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -2884,6 +3135,7 @@ export type UserUpdateWithoutDefaultLocationsInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -2924,6 +3176,7 @@ export type UserUncheckedUpdateWithoutDefaultLocationsInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -2962,6 +3215,7 @@ export type UserCreateWithoutCancelledProductionsInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -3002,6 +3256,7 @@ export type UserUncheckedCreateWithoutCancelledProductionsInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -3068,6 +3323,7 @@ export type UserUpdateWithoutCancelledProductionsInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -3108,6 +3364,7 @@ export type UserUncheckedUpdateWithoutCancelledProductionsInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -3146,6 +3403,7 @@ export type UserCreateWithoutItemsReceivedInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -3186,6 +3444,7 @@ export type UserUncheckedCreateWithoutItemsReceivedInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -3232,6 +3491,7 @@ export type UserCreateWithoutReturnsReportedInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -3272,6 +3532,7 @@ export type UserUncheckedCreateWithoutReturnsReportedInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -3338,6 +3599,7 @@ export type UserUpdateWithoutItemsReceivedInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -3378,6 +3640,7 @@ export type UserUncheckedUpdateWithoutItemsReceivedInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -3436,6 +3699,7 @@ export type UserUpdateWithoutReturnsReportedInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -3476,6 +3740,7 @@ export type UserUncheckedUpdateWithoutReturnsReportedInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -3514,6 +3779,7 @@ export type UserCreateWithoutLoanRequestsInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -3554,6 +3820,7 @@ export type UserUncheckedCreateWithoutLoanRequestsInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -3620,6 +3887,7 @@ export type UserUpdateWithoutLoanRequestsInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -3660,6 +3928,7 @@ export type UserUncheckedUpdateWithoutLoanRequestsInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -3698,6 +3967,7 @@ export type UserCreateWithoutRentalTermsVersionsInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -3738,6 +4008,7 @@ export type UserUncheckedCreateWithoutRentalTermsVersionsInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -3804,6 +4075,7 @@ export type UserUpdateWithoutRentalTermsVersionsInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -3844,6 +4116,7 @@ export type UserUncheckedUpdateWithoutRentalTermsVersionsInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -3882,6 +4155,7 @@ export type UserCreateWithoutRentalTermsAcceptancesInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -3922,6 +4196,7 @@ export type UserUncheckedCreateWithoutRentalTermsAcceptancesInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -3988,6 +4263,7 @@ export type UserUpdateWithoutRentalTermsAcceptancesInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -4028,6 +4304,7 @@ export type UserUncheckedUpdateWithoutRentalTermsAcceptancesInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -4066,6 +4343,7 @@ export type UserCreateWithoutChecksStartedInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -4106,6 +4384,7 @@ export type UserUncheckedCreateWithoutChecksStartedInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -4152,6 +4431,7 @@ export type UserCreateWithoutChecksClosedInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -4192,6 +4472,7 @@ export type UserUncheckedCreateWithoutChecksClosedInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -4258,6 +4539,7 @@ export type UserUpdateWithoutChecksStartedInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -4298,6 +4580,7 @@ export type UserUncheckedUpdateWithoutChecksStartedInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -4356,6 +4639,7 @@ export type UserUpdateWithoutChecksClosedInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -4396,6 +4680,7 @@ export type UserUncheckedUpdateWithoutChecksClosedInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -4434,6 +4719,7 @@ export type UserCreateWithoutCheckTicksInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -4474,6 +4760,7 @@ export type UserUncheckedCreateWithoutCheckTicksInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -4540,6 +4827,7 @@ export type UserUpdateWithoutCheckTicksInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -4580,6 +4868,7 @@ export type UserUncheckedUpdateWithoutCheckTicksInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -4618,6 +4907,7 @@ export type UserCreateWithoutCrewAssignmentsInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -4658,6 +4948,7 @@ export type UserUncheckedCreateWithoutCrewAssignmentsInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -4724,6 +5015,7 @@ export type UserUpdateWithoutCrewAssignmentsInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -4764,6 +5056,7 @@ export type UserUncheckedUpdateWithoutCrewAssignmentsInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -4802,6 +5095,7 @@ export type UserCreateWithoutTransactionsInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -4842,6 +5136,7 @@ export type UserUncheckedCreateWithoutTransactionsInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -4908,6 +5203,7 @@ export type UserUpdateWithoutTransactionsInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -4948,6 +5244,7 @@ export type UserUncheckedUpdateWithoutTransactionsInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -4986,6 +5283,7 @@ export type UserCreateWithoutInspectionsRecordedInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -5026,6 +5324,7 @@ export type UserUncheckedCreateWithoutInspectionsRecordedInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -5092,6 +5391,7 @@ export type UserUpdateWithoutInspectionsRecordedInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -5132,6 +5432,7 @@ export type UserUncheckedUpdateWithoutInspectionsRecordedInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -5169,6 +5470,7 @@ export type UserCreateWithoutCatalogTransactionsInput = {
 	sessions?: Prisma.SessionCreateNestedManyWithoutUserInput;
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -5209,6 +5511,7 @@ export type UserUncheckedCreateWithoutCatalogTransactionsInput = {
 	sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput;
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -5275,6 +5578,7 @@ export type UserUpdateWithoutCatalogTransactionsInput = {
 	sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput;
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -5315,6 +5619,7 @@ export type UserUncheckedUpdateWithoutCatalogTransactionsInput = {
 	sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput;
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -5354,6 +5659,7 @@ export type UserCreateWithoutStocktakesStartedInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -5394,6 +5700,7 @@ export type UserUncheckedCreateWithoutStocktakesStartedInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -5440,6 +5747,7 @@ export type UserCreateWithoutStocktakesClosedInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -5480,6 +5788,7 @@ export type UserUncheckedCreateWithoutStocktakesClosedInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -5546,6 +5855,7 @@ export type UserUpdateWithoutStocktakesStartedInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -5586,6 +5896,7 @@ export type UserUncheckedUpdateWithoutStocktakesStartedInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -5644,6 +5955,7 @@ export type UserUpdateWithoutStocktakesClosedInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -5684,6 +5996,7 @@ export type UserUncheckedUpdateWithoutStocktakesClosedInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -5722,6 +6035,7 @@ export type UserCreateWithoutStocktakeFindsInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -5762,6 +6076,7 @@ export type UserUncheckedCreateWithoutStocktakeFindsInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -5828,6 +6143,7 @@ export type UserUpdateWithoutStocktakeFindsInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -5868,6 +6184,7 @@ export type UserUncheckedUpdateWithoutStocktakeFindsInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -5906,6 +6223,7 @@ export type UserCreateWithoutStocktakeCountsInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -5946,6 +6264,7 @@ export type UserUncheckedCreateWithoutStocktakeCountsInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -6012,6 +6331,7 @@ export type UserUpdateWithoutStocktakeCountsInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -6052,6 +6372,7 @@ export type UserUncheckedUpdateWithoutStocktakeCountsInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -6090,6 +6411,7 @@ export type UserCreateWithoutStocktakeEventsInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -6130,6 +6452,7 @@ export type UserUncheckedCreateWithoutStocktakeEventsInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -6196,6 +6519,7 @@ export type UserUpdateWithoutStocktakeEventsInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -6236,6 +6560,7 @@ export type UserUncheckedUpdateWithoutStocktakeEventsInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -6274,6 +6599,7 @@ export type UserCreateWithoutProductDocumentsInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
 	memberships?: Prisma.OrgMembershipCreateNestedManyWithoutUserInput;
@@ -6314,6 +6640,7 @@ export type UserUncheckedCreateWithoutProductDocumentsInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
 	transactions?: Prisma.AssetTransactionUncheckedCreateNestedManyWithoutUserInput;
@@ -6380,6 +6707,7 @@ export type UserUpdateWithoutProductDocumentsInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
 	memberships?: Prisma.OrgMembershipUpdateManyWithoutUserNestedInput;
@@ -6420,6 +6748,7 @@ export type UserUncheckedUpdateWithoutProductDocumentsInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
 	transactions?: Prisma.AssetTransactionUncheckedUpdateManyWithoutUserNestedInput;
@@ -6458,6 +6787,7 @@ export type UserCreateWithoutBillingDismissalsInput = {
 	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
 	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
@@ -6498,6 +6828,7 @@ export type UserUncheckedCreateWithoutBillingDismissalsInput = {
 	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
 	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
 	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
 	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
@@ -6564,6 +6895,7 @@ export type UserUpdateWithoutBillingDismissalsInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
@@ -6604,6 +6936,7 @@ export type UserUncheckedUpdateWithoutBillingDismissalsInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -6654,6 +6987,7 @@ export type UserUpdateWithoutHomeOrgInput = {
 	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUpdateManyWithoutUserNestedInput;
@@ -6693,6 +7027,7 @@ export type UserUncheckedUpdateWithoutHomeOrgInput = {
 	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
 	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
 	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	createdManufacturers?: Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput;
 	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
 	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
 	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
@@ -6739,6 +7074,7 @@ export type UserCountOutputType = {
 	accounts: number;
 	catalogTransactions: number;
 	createdProducts: number;
+	createdManufacturers: number;
 	productDocuments: number;
 	sentInvitations: number;
 	memberships: number;
@@ -6771,6 +7107,7 @@ export type UserCountOutputTypeSelect<
 	accounts?: boolean | UserCountOutputTypeCountAccountsArgs;
 	catalogTransactions?: boolean | UserCountOutputTypeCountCatalogTransactionsArgs;
 	createdProducts?: boolean | UserCountOutputTypeCountCreatedProductsArgs;
+	createdManufacturers?: boolean | UserCountOutputTypeCountCreatedManufacturersArgs;
 	productDocuments?: boolean | UserCountOutputTypeCountProductDocumentsArgs;
 	sentInvitations?: boolean | UserCountOutputTypeCountSentInvitationsArgs;
 	memberships?: boolean | UserCountOutputTypeCountMembershipsArgs;
@@ -6842,6 +7179,15 @@ export type UserCountOutputTypeCountCreatedProductsArgs<
 	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
 > = {
 	where?: Prisma.ProductWhereInput;
+};
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedManufacturersArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	where?: Prisma.ManufacturerWhereInput;
 };
 
 /**
@@ -7069,6 +7415,7 @@ export type UserSelect<
 		accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>;
 		catalogTransactions?: boolean | Prisma.User$catalogTransactionsArgs<ExtArgs>;
 		createdProducts?: boolean | Prisma.User$createdProductsArgs<ExtArgs>;
+		createdManufacturers?: boolean | Prisma.User$createdManufacturersArgs<ExtArgs>;
 		productDocuments?: boolean | Prisma.User$productDocumentsArgs<ExtArgs>;
 		sentInvitations?: boolean | Prisma.User$sentInvitationsArgs<ExtArgs>;
 		homeOrg?: boolean | Prisma.User$homeOrgArgs<ExtArgs>;
@@ -7171,6 +7518,7 @@ export type UserInclude<
 	accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>;
 	catalogTransactions?: boolean | Prisma.User$catalogTransactionsArgs<ExtArgs>;
 	createdProducts?: boolean | Prisma.User$createdProductsArgs<ExtArgs>;
+	createdManufacturers?: boolean | Prisma.User$createdManufacturersArgs<ExtArgs>;
 	productDocuments?: boolean | Prisma.User$productDocumentsArgs<ExtArgs>;
 	sentInvitations?: boolean | Prisma.User$sentInvitationsArgs<ExtArgs>;
 	homeOrg?: boolean | Prisma.User$homeOrgArgs<ExtArgs>;
@@ -7217,6 +7565,7 @@ export type $UserPayload<
 		accounts: Prisma.$AccountPayload<ExtArgs>[];
 		catalogTransactions: Prisma.$CatalogTransactionPayload<ExtArgs>[];
 		createdProducts: Prisma.$ProductPayload<ExtArgs>[];
+		createdManufacturers: Prisma.$ManufacturerPayload<ExtArgs>[];
 		productDocuments: Prisma.$ProductDocumentPayload<ExtArgs>[];
 		sentInvitations: Prisma.$InvitationPayload<ExtArgs>[];
 		homeOrg: Prisma.$OrganizationPayload<ExtArgs> | null;
@@ -7802,6 +8151,17 @@ export interface Prisma__UserClient<
 	): Prisma.PrismaPromise<
 		| runtime.Types.Result.GetResult<
 				Prisma.$ProductPayload<ExtArgs>,
+				T,
+				'findMany',
+				GlobalOmitOptions
+		  >
+		| Null
+	>;
+	createdManufacturers<T extends Prisma.User$createdManufacturersArgs<ExtArgs> = {}>(
+		args?: Prisma.Subset<T, Prisma.User$createdManufacturersArgs<ExtArgs>>
+	): Prisma.PrismaPromise<
+		| runtime.Types.Result.GetResult<
+				Prisma.$ManufacturerPayload<ExtArgs>,
 				T,
 				'findMany',
 				GlobalOmitOptions
@@ -8646,6 +9006,33 @@ export type User$createdProductsArgs<
 	take?: number;
 	skip?: number;
 	distinct?: Prisma.ProductScalarFieldEnum | Prisma.ProductScalarFieldEnum[];
+};
+
+/**
+ * User.createdManufacturers
+ */
+export type User$createdManufacturersArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	/**
+	 * Select specific fields to fetch from the Manufacturer
+	 */
+	select?: Prisma.ManufacturerSelect<ExtArgs> | null;
+	/**
+	 * Omit specific fields from the Manufacturer
+	 */
+	omit?: Prisma.ManufacturerOmit<ExtArgs> | null;
+	/**
+	 * Choose, which related nodes to fetch as well
+	 */
+	include?: Prisma.ManufacturerInclude<ExtArgs> | null;
+	where?: Prisma.ManufacturerWhereInput;
+	orderBy?:
+		Prisma.ManufacturerOrderByWithRelationInput | Prisma.ManufacturerOrderByWithRelationInput[];
+	cursor?: Prisma.ManufacturerWhereUniqueInput;
+	take?: number;
+	skip?: number;
+	distinct?: Prisma.ManufacturerScalarFieldEnum | Prisma.ManufacturerScalarFieldEnum[];
 };
 
 /**

@@ -27,6 +27,7 @@ export type ManufacturerMinAggregateOutputType = {
 	id: string | null;
 	name: string | null;
 	logoPath: string | null;
+	createdById: string | null;
 	createdAt: Date | null;
 	updatedAt: Date | null;
 };
@@ -35,6 +36,7 @@ export type ManufacturerMaxAggregateOutputType = {
 	id: string | null;
 	name: string | null;
 	logoPath: string | null;
+	createdById: string | null;
 	createdAt: Date | null;
 	updatedAt: Date | null;
 };
@@ -43,6 +45,7 @@ export type ManufacturerCountAggregateOutputType = {
 	id: number;
 	name: number;
 	logoPath: number;
+	createdById: number;
 	createdAt: number;
 	updatedAt: number;
 	_all: number;
@@ -52,6 +55,7 @@ export type ManufacturerMinAggregateInputType = {
 	id?: true;
 	name?: true;
 	logoPath?: true;
+	createdById?: true;
 	createdAt?: true;
 	updatedAt?: true;
 };
@@ -60,6 +64,7 @@ export type ManufacturerMaxAggregateInputType = {
 	id?: true;
 	name?: true;
 	logoPath?: true;
+	createdById?: true;
 	createdAt?: true;
 	updatedAt?: true;
 };
@@ -68,6 +73,7 @@ export type ManufacturerCountAggregateInputType = {
 	id?: true;
 	name?: true;
 	logoPath?: true;
+	createdById?: true;
 	createdAt?: true;
 	updatedAt?: true;
 	_all?: true;
@@ -153,6 +159,7 @@ export type ManufacturerGroupByOutputType = {
 	id: string;
 	name: string;
 	logoPath: string | null;
+	createdById: string | null;
 	createdAt: Date;
 	updatedAt: Date;
 	_count: ManufacturerCountAggregateOutputType | null;
@@ -179,8 +186,10 @@ export type ManufacturerWhereInput = {
 	id?: Prisma.StringFilter<'Manufacturer'> | string;
 	name?: Prisma.StringFilter<'Manufacturer'> | string;
 	logoPath?: Prisma.StringNullableFilter<'Manufacturer'> | string | null;
+	createdById?: Prisma.StringNullableFilter<'Manufacturer'> | string | null;
 	createdAt?: Prisma.DateTimeFilter<'Manufacturer'> | Date | string;
 	updatedAt?: Prisma.DateTimeFilter<'Manufacturer'> | Date | string;
+	createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null;
 	products?: Prisma.ProductListRelationFilter;
 };
 
@@ -188,8 +197,10 @@ export type ManufacturerOrderByWithRelationInput = {
 	id?: Prisma.SortOrder;
 	name?: Prisma.SortOrder;
 	logoPath?: Prisma.SortOrderInput | Prisma.SortOrder;
+	createdById?: Prisma.SortOrderInput | Prisma.SortOrder;
 	createdAt?: Prisma.SortOrder;
 	updatedAt?: Prisma.SortOrder;
+	createdBy?: Prisma.UserOrderByWithRelationInput;
 	products?: Prisma.ProductOrderByRelationAggregateInput;
 };
 
@@ -201,8 +212,10 @@ export type ManufacturerWhereUniqueInput = Prisma.AtLeast<
 		NOT?: Prisma.ManufacturerWhereInput | Prisma.ManufacturerWhereInput[];
 		name?: Prisma.StringFilter<'Manufacturer'> | string;
 		logoPath?: Prisma.StringNullableFilter<'Manufacturer'> | string | null;
+		createdById?: Prisma.StringNullableFilter<'Manufacturer'> | string | null;
 		createdAt?: Prisma.DateTimeFilter<'Manufacturer'> | Date | string;
 		updatedAt?: Prisma.DateTimeFilter<'Manufacturer'> | Date | string;
+		createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null;
 		products?: Prisma.ProductListRelationFilter;
 	},
 	'id'
@@ -212,6 +225,7 @@ export type ManufacturerOrderByWithAggregationInput = {
 	id?: Prisma.SortOrder;
 	name?: Prisma.SortOrder;
 	logoPath?: Prisma.SortOrderInput | Prisma.SortOrder;
+	createdById?: Prisma.SortOrderInput | Prisma.SortOrder;
 	createdAt?: Prisma.SortOrder;
 	updatedAt?: Prisma.SortOrder;
 	_count?: Prisma.ManufacturerCountOrderByAggregateInput;
@@ -230,6 +244,7 @@ export type ManufacturerScalarWhereWithAggregatesInput = {
 	id?: Prisma.StringWithAggregatesFilter<'Manufacturer'> | string;
 	name?: Prisma.StringWithAggregatesFilter<'Manufacturer'> | string;
 	logoPath?: Prisma.StringNullableWithAggregatesFilter<'Manufacturer'> | string | null;
+	createdById?: Prisma.StringNullableWithAggregatesFilter<'Manufacturer'> | string | null;
 	createdAt?: Prisma.DateTimeWithAggregatesFilter<'Manufacturer'> | Date | string;
 	updatedAt?: Prisma.DateTimeWithAggregatesFilter<'Manufacturer'> | Date | string;
 };
@@ -240,6 +255,7 @@ export type ManufacturerCreateInput = {
 	logoPath?: string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
+	createdBy?: Prisma.UserCreateNestedOneWithoutCreatedManufacturersInput;
 	products?: Prisma.ProductCreateNestedManyWithoutManufacturerInput;
 };
 
@@ -247,6 +263,7 @@ export type ManufacturerUncheckedCreateInput = {
 	id?: string;
 	name: string;
 	logoPath?: string | null;
+	createdById?: string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
 	products?: Prisma.ProductUncheckedCreateNestedManyWithoutManufacturerInput;
@@ -258,6 +275,7 @@ export type ManufacturerUpdateInput = {
 	logoPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	createdBy?: Prisma.UserUpdateOneWithoutCreatedManufacturersNestedInput;
 	products?: Prisma.ProductUpdateManyWithoutManufacturerNestedInput;
 };
 
@@ -265,6 +283,7 @@ export type ManufacturerUncheckedUpdateInput = {
 	id?: Prisma.StringFieldUpdateOperationsInput | string;
 	name?: Prisma.StringFieldUpdateOperationsInput | string;
 	logoPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	products?: Prisma.ProductUncheckedUpdateManyWithoutManufacturerNestedInput;
@@ -274,6 +293,7 @@ export type ManufacturerCreateManyInput = {
 	id?: string;
 	name: string;
 	logoPath?: string | null;
+	createdById?: string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
 };
@@ -290,14 +310,26 @@ export type ManufacturerUncheckedUpdateManyInput = {
 	id?: Prisma.StringFieldUpdateOperationsInput | string;
 	name?: Prisma.StringFieldUpdateOperationsInput | string;
 	logoPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type ManufacturerListRelationFilter = {
+	every?: Prisma.ManufacturerWhereInput;
+	some?: Prisma.ManufacturerWhereInput;
+	none?: Prisma.ManufacturerWhereInput;
+};
+
+export type ManufacturerOrderByRelationAggregateInput = {
+	_count?: Prisma.SortOrder;
 };
 
 export type ManufacturerCountOrderByAggregateInput = {
 	id?: Prisma.SortOrder;
 	name?: Prisma.SortOrder;
 	logoPath?: Prisma.SortOrder;
+	createdById?: Prisma.SortOrder;
 	createdAt?: Prisma.SortOrder;
 	updatedAt?: Prisma.SortOrder;
 };
@@ -306,6 +338,7 @@ export type ManufacturerMaxOrderByAggregateInput = {
 	id?: Prisma.SortOrder;
 	name?: Prisma.SortOrder;
 	logoPath?: Prisma.SortOrder;
+	createdById?: Prisma.SortOrder;
 	createdAt?: Prisma.SortOrder;
 	updatedAt?: Prisma.SortOrder;
 };
@@ -314,6 +347,7 @@ export type ManufacturerMinOrderByAggregateInput = {
 	id?: Prisma.SortOrder;
 	name?: Prisma.SortOrder;
 	logoPath?: Prisma.SortOrder;
+	createdById?: Prisma.SortOrder;
 	createdAt?: Prisma.SortOrder;
 	updatedAt?: Prisma.SortOrder;
 };
@@ -321,6 +355,92 @@ export type ManufacturerMinOrderByAggregateInput = {
 export type ManufacturerNullableScalarRelationFilter = {
 	is?: Prisma.ManufacturerWhereInput | null;
 	isNot?: Prisma.ManufacturerWhereInput | null;
+};
+
+export type ManufacturerCreateNestedManyWithoutCreatedByInput = {
+	create?:
+		| Prisma.XOR<
+				Prisma.ManufacturerCreateWithoutCreatedByInput,
+				Prisma.ManufacturerUncheckedCreateWithoutCreatedByInput
+		  >
+		| Prisma.ManufacturerCreateWithoutCreatedByInput[]
+		| Prisma.ManufacturerUncheckedCreateWithoutCreatedByInput[];
+	connectOrCreate?:
+		| Prisma.ManufacturerCreateOrConnectWithoutCreatedByInput
+		| Prisma.ManufacturerCreateOrConnectWithoutCreatedByInput[];
+	createMany?: Prisma.ManufacturerCreateManyCreatedByInputEnvelope;
+	connect?: Prisma.ManufacturerWhereUniqueInput | Prisma.ManufacturerWhereUniqueInput[];
+};
+
+export type ManufacturerUncheckedCreateNestedManyWithoutCreatedByInput = {
+	create?:
+		| Prisma.XOR<
+				Prisma.ManufacturerCreateWithoutCreatedByInput,
+				Prisma.ManufacturerUncheckedCreateWithoutCreatedByInput
+		  >
+		| Prisma.ManufacturerCreateWithoutCreatedByInput[]
+		| Prisma.ManufacturerUncheckedCreateWithoutCreatedByInput[];
+	connectOrCreate?:
+		| Prisma.ManufacturerCreateOrConnectWithoutCreatedByInput
+		| Prisma.ManufacturerCreateOrConnectWithoutCreatedByInput[];
+	createMany?: Prisma.ManufacturerCreateManyCreatedByInputEnvelope;
+	connect?: Prisma.ManufacturerWhereUniqueInput | Prisma.ManufacturerWhereUniqueInput[];
+};
+
+export type ManufacturerUpdateManyWithoutCreatedByNestedInput = {
+	create?:
+		| Prisma.XOR<
+				Prisma.ManufacturerCreateWithoutCreatedByInput,
+				Prisma.ManufacturerUncheckedCreateWithoutCreatedByInput
+		  >
+		| Prisma.ManufacturerCreateWithoutCreatedByInput[]
+		| Prisma.ManufacturerUncheckedCreateWithoutCreatedByInput[];
+	connectOrCreate?:
+		| Prisma.ManufacturerCreateOrConnectWithoutCreatedByInput
+		| Prisma.ManufacturerCreateOrConnectWithoutCreatedByInput[];
+	upsert?:
+		| Prisma.ManufacturerUpsertWithWhereUniqueWithoutCreatedByInput
+		| Prisma.ManufacturerUpsertWithWhereUniqueWithoutCreatedByInput[];
+	createMany?: Prisma.ManufacturerCreateManyCreatedByInputEnvelope;
+	set?: Prisma.ManufacturerWhereUniqueInput | Prisma.ManufacturerWhereUniqueInput[];
+	disconnect?: Prisma.ManufacturerWhereUniqueInput | Prisma.ManufacturerWhereUniqueInput[];
+	delete?: Prisma.ManufacturerWhereUniqueInput | Prisma.ManufacturerWhereUniqueInput[];
+	connect?: Prisma.ManufacturerWhereUniqueInput | Prisma.ManufacturerWhereUniqueInput[];
+	update?:
+		| Prisma.ManufacturerUpdateWithWhereUniqueWithoutCreatedByInput
+		| Prisma.ManufacturerUpdateWithWhereUniqueWithoutCreatedByInput[];
+	updateMany?:
+		| Prisma.ManufacturerUpdateManyWithWhereWithoutCreatedByInput
+		| Prisma.ManufacturerUpdateManyWithWhereWithoutCreatedByInput[];
+	deleteMany?: Prisma.ManufacturerScalarWhereInput | Prisma.ManufacturerScalarWhereInput[];
+};
+
+export type ManufacturerUncheckedUpdateManyWithoutCreatedByNestedInput = {
+	create?:
+		| Prisma.XOR<
+				Prisma.ManufacturerCreateWithoutCreatedByInput,
+				Prisma.ManufacturerUncheckedCreateWithoutCreatedByInput
+		  >
+		| Prisma.ManufacturerCreateWithoutCreatedByInput[]
+		| Prisma.ManufacturerUncheckedCreateWithoutCreatedByInput[];
+	connectOrCreate?:
+		| Prisma.ManufacturerCreateOrConnectWithoutCreatedByInput
+		| Prisma.ManufacturerCreateOrConnectWithoutCreatedByInput[];
+	upsert?:
+		| Prisma.ManufacturerUpsertWithWhereUniqueWithoutCreatedByInput
+		| Prisma.ManufacturerUpsertWithWhereUniqueWithoutCreatedByInput[];
+	createMany?: Prisma.ManufacturerCreateManyCreatedByInputEnvelope;
+	set?: Prisma.ManufacturerWhereUniqueInput | Prisma.ManufacturerWhereUniqueInput[];
+	disconnect?: Prisma.ManufacturerWhereUniqueInput | Prisma.ManufacturerWhereUniqueInput[];
+	delete?: Prisma.ManufacturerWhereUniqueInput | Prisma.ManufacturerWhereUniqueInput[];
+	connect?: Prisma.ManufacturerWhereUniqueInput | Prisma.ManufacturerWhereUniqueInput[];
+	update?:
+		| Prisma.ManufacturerUpdateWithWhereUniqueWithoutCreatedByInput
+		| Prisma.ManufacturerUpdateWithWhereUniqueWithoutCreatedByInput[];
+	updateMany?:
+		| Prisma.ManufacturerUpdateManyWithWhereWithoutCreatedByInput
+		| Prisma.ManufacturerUpdateManyWithWhereWithoutCreatedByInput[];
+	deleteMany?: Prisma.ManufacturerScalarWhereInput | Prisma.ManufacturerScalarWhereInput[];
 };
 
 export type ManufacturerCreateNestedOneWithoutProductsInput = {
@@ -351,18 +471,91 @@ export type ManufacturerUpdateOneWithoutProductsNestedInput = {
 	>;
 };
 
+export type ManufacturerCreateWithoutCreatedByInput = {
+	id?: string;
+	name: string;
+	logoPath?: string | null;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	products?: Prisma.ProductCreateNestedManyWithoutManufacturerInput;
+};
+
+export type ManufacturerUncheckedCreateWithoutCreatedByInput = {
+	id?: string;
+	name: string;
+	logoPath?: string | null;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	products?: Prisma.ProductUncheckedCreateNestedManyWithoutManufacturerInput;
+};
+
+export type ManufacturerCreateOrConnectWithoutCreatedByInput = {
+	where: Prisma.ManufacturerWhereUniqueInput;
+	create: Prisma.XOR<
+		Prisma.ManufacturerCreateWithoutCreatedByInput,
+		Prisma.ManufacturerUncheckedCreateWithoutCreatedByInput
+	>;
+};
+
+export type ManufacturerCreateManyCreatedByInputEnvelope = {
+	data: Prisma.ManufacturerCreateManyCreatedByInput | Prisma.ManufacturerCreateManyCreatedByInput[];
+	skipDuplicates?: boolean;
+};
+
+export type ManufacturerUpsertWithWhereUniqueWithoutCreatedByInput = {
+	where: Prisma.ManufacturerWhereUniqueInput;
+	update: Prisma.XOR<
+		Prisma.ManufacturerUpdateWithoutCreatedByInput,
+		Prisma.ManufacturerUncheckedUpdateWithoutCreatedByInput
+	>;
+	create: Prisma.XOR<
+		Prisma.ManufacturerCreateWithoutCreatedByInput,
+		Prisma.ManufacturerUncheckedCreateWithoutCreatedByInput
+	>;
+};
+
+export type ManufacturerUpdateWithWhereUniqueWithoutCreatedByInput = {
+	where: Prisma.ManufacturerWhereUniqueInput;
+	data: Prisma.XOR<
+		Prisma.ManufacturerUpdateWithoutCreatedByInput,
+		Prisma.ManufacturerUncheckedUpdateWithoutCreatedByInput
+	>;
+};
+
+export type ManufacturerUpdateManyWithWhereWithoutCreatedByInput = {
+	where: Prisma.ManufacturerScalarWhereInput;
+	data: Prisma.XOR<
+		Prisma.ManufacturerUpdateManyMutationInput,
+		Prisma.ManufacturerUncheckedUpdateManyWithoutCreatedByInput
+	>;
+};
+
+export type ManufacturerScalarWhereInput = {
+	AND?: Prisma.ManufacturerScalarWhereInput | Prisma.ManufacturerScalarWhereInput[];
+	OR?: Prisma.ManufacturerScalarWhereInput[];
+	NOT?: Prisma.ManufacturerScalarWhereInput | Prisma.ManufacturerScalarWhereInput[];
+	id?: Prisma.StringFilter<'Manufacturer'> | string;
+	name?: Prisma.StringFilter<'Manufacturer'> | string;
+	logoPath?: Prisma.StringNullableFilter<'Manufacturer'> | string | null;
+	createdById?: Prisma.StringNullableFilter<'Manufacturer'> | string | null;
+	createdAt?: Prisma.DateTimeFilter<'Manufacturer'> | Date | string;
+	updatedAt?: Prisma.DateTimeFilter<'Manufacturer'> | Date | string;
+};
+
 export type ManufacturerCreateWithoutProductsInput = {
 	id?: string;
 	name: string;
 	logoPath?: string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
+	createdBy?: Prisma.UserCreateNestedOneWithoutCreatedManufacturersInput;
 };
 
 export type ManufacturerUncheckedCreateWithoutProductsInput = {
 	id?: string;
 	name: string;
 	logoPath?: string | null;
+	createdById?: string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
 };
@@ -401,9 +594,45 @@ export type ManufacturerUpdateWithoutProductsInput = {
 	logoPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	createdBy?: Prisma.UserUpdateOneWithoutCreatedManufacturersNestedInput;
 };
 
 export type ManufacturerUncheckedUpdateWithoutProductsInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	logoPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type ManufacturerCreateManyCreatedByInput = {
+	id?: string;
+	name: string;
+	logoPath?: string | null;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+};
+
+export type ManufacturerUpdateWithoutCreatedByInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	logoPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	products?: Prisma.ProductUpdateManyWithoutManufacturerNestedInput;
+};
+
+export type ManufacturerUncheckedUpdateWithoutCreatedByInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	logoPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	products?: Prisma.ProductUncheckedUpdateManyWithoutManufacturerNestedInput;
+};
+
+export type ManufacturerUncheckedUpdateManyWithoutCreatedByInput = {
 	id?: Prisma.StringFieldUpdateOperationsInput | string;
 	name?: Prisma.StringFieldUpdateOperationsInput | string;
 	logoPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -453,8 +682,10 @@ export type ManufacturerSelect<
 		id?: boolean;
 		name?: boolean;
 		logoPath?: boolean;
+		createdById?: boolean;
 		createdAt?: boolean;
 		updatedAt?: boolean;
+		createdBy?: boolean | Prisma.Manufacturer$createdByArgs<ExtArgs>;
 		products?: boolean | Prisma.Manufacturer$productsArgs<ExtArgs>;
 		_count?: boolean | Prisma.ManufacturerCountOutputTypeDefaultArgs<ExtArgs>;
 	},
@@ -468,8 +699,10 @@ export type ManufacturerSelectCreateManyAndReturn<
 		id?: boolean;
 		name?: boolean;
 		logoPath?: boolean;
+		createdById?: boolean;
 		createdAt?: boolean;
 		updatedAt?: boolean;
+		createdBy?: boolean | Prisma.Manufacturer$createdByArgs<ExtArgs>;
 	},
 	ExtArgs['result']['manufacturer']
 >;
@@ -481,8 +714,10 @@ export type ManufacturerSelectUpdateManyAndReturn<
 		id?: boolean;
 		name?: boolean;
 		logoPath?: boolean;
+		createdById?: boolean;
 		createdAt?: boolean;
 		updatedAt?: boolean;
+		createdBy?: boolean | Prisma.Manufacturer$createdByArgs<ExtArgs>;
 	},
 	ExtArgs['result']['manufacturer']
 >;
@@ -491,6 +726,7 @@ export type ManufacturerSelectScalar = {
 	id?: boolean;
 	name?: boolean;
 	logoPath?: boolean;
+	createdById?: boolean;
 	createdAt?: boolean;
 	updatedAt?: boolean;
 };
@@ -498,27 +734,33 @@ export type ManufacturerSelectScalar = {
 export type ManufacturerOmit<
 	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
 > = runtime.Types.Extensions.GetOmit<
-	'id' | 'name' | 'logoPath' | 'createdAt' | 'updatedAt',
+	'id' | 'name' | 'logoPath' | 'createdById' | 'createdAt' | 'updatedAt',
 	ExtArgs['result']['manufacturer']
 >;
 export type ManufacturerInclude<
 	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
 > = {
+	createdBy?: boolean | Prisma.Manufacturer$createdByArgs<ExtArgs>;
 	products?: boolean | Prisma.Manufacturer$productsArgs<ExtArgs>;
 	_count?: boolean | Prisma.ManufacturerCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type ManufacturerIncludeCreateManyAndReturn<
 	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
-> = {};
+> = {
+	createdBy?: boolean | Prisma.Manufacturer$createdByArgs<ExtArgs>;
+};
 export type ManufacturerIncludeUpdateManyAndReturn<
 	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
-> = {};
+> = {
+	createdBy?: boolean | Prisma.Manufacturer$createdByArgs<ExtArgs>;
+};
 
 export type $ManufacturerPayload<
 	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
 > = {
 	name: 'Manufacturer';
 	objects: {
+		createdBy: Prisma.$UserPayload<ExtArgs> | null;
 		products: Prisma.$ProductPayload<ExtArgs>[];
 	};
 	scalars: runtime.Types.Extensions.GetPayloadResult<
@@ -526,6 +768,12 @@ export type $ManufacturerPayload<
 			id: string;
 			name: string;
 			logoPath: string | null;
+			/**
+			 * Who added the row. They may fix its name for as long as nobody else's
+			 * gear or products are filed under it — see `manufacturerControl`. Null on
+			 * everything older than the column, which leaves those to system admins.
+			 */
+			createdById: string | null;
 			createdAt: Date;
 			updatedAt: Date;
 		},
@@ -1066,6 +1314,19 @@ export interface Prisma__ManufacturerClient<
 	GlobalOmitOptions = {}
 > extends Prisma.PrismaPromise<T> {
 	readonly [Symbol.toStringTag]: 'PrismaPromise';
+	createdBy<T extends Prisma.Manufacturer$createdByArgs<ExtArgs> = {}>(
+		args?: Prisma.Subset<T, Prisma.Manufacturer$createdByArgs<ExtArgs>>
+	): Prisma.Prisma__UserClient<
+		runtime.Types.Result.GetResult<
+			Prisma.$UserPayload<ExtArgs>,
+			T,
+			'findUniqueOrThrow',
+			GlobalOmitOptions
+		> | null,
+		null,
+		ExtArgs,
+		GlobalOmitOptions
+	>;
 	products<T extends Prisma.Manufacturer$productsArgs<ExtArgs> = {}>(
 		args?: Prisma.Subset<T, Prisma.Manufacturer$productsArgs<ExtArgs>>
 	): Prisma.PrismaPromise<
@@ -1111,6 +1372,7 @@ export interface ManufacturerFieldRefs {
 	readonly id: Prisma.FieldRef<'Manufacturer', 'String'>;
 	readonly name: Prisma.FieldRef<'Manufacturer', 'String'>;
 	readonly logoPath: Prisma.FieldRef<'Manufacturer', 'String'>;
+	readonly createdById: Prisma.FieldRef<'Manufacturer', 'String'>;
 	readonly createdAt: Prisma.FieldRef<'Manufacturer', 'DateTime'>;
 	readonly updatedAt: Prisma.FieldRef<'Manufacturer', 'DateTime'>;
 }
@@ -1385,6 +1647,10 @@ export type ManufacturerCreateManyAndReturnArgs<
 	 */
 	data: Prisma.ManufacturerCreateManyInput | Prisma.ManufacturerCreateManyInput[];
 	skipDuplicates?: boolean;
+	/**
+	 * Choose, which related nodes to fetch as well
+	 */
+	include?: Prisma.ManufacturerIncludeCreateManyAndReturn<ExtArgs> | null;
 };
 
 /**
@@ -1467,6 +1733,10 @@ export type ManufacturerUpdateManyAndReturnArgs<
 	 * Limit how many Manufacturers to update.
 	 */
 	limit?: number;
+	/**
+	 * Choose, which related nodes to fetch as well
+	 */
+	include?: Prisma.ManufacturerIncludeUpdateManyAndReturn<ExtArgs> | null;
 };
 
 /**
@@ -1539,6 +1809,27 @@ export type ManufacturerDeleteManyArgs<
 	 * Limit how many Manufacturers to delete.
 	 */
 	limit?: number;
+};
+
+/**
+ * Manufacturer.createdBy
+ */
+export type Manufacturer$createdByArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	/**
+	 * Select specific fields to fetch from the User
+	 */
+	select?: Prisma.UserSelect<ExtArgs> | null;
+	/**
+	 * Omit specific fields from the User
+	 */
+	omit?: Prisma.UserOmit<ExtArgs> | null;
+	/**
+	 * Choose, which related nodes to fetch as well
+	 */
+	include?: Prisma.UserInclude<ExtArgs> | null;
+	where?: Prisma.UserWhereInput;
 };
 
 /**

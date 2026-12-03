@@ -20,7 +20,9 @@
 	// Manufacturers are global rows shared by every org — renaming or merging
 	// one rewrites labels on other orgs' inventory, so it's system-admin
 	// territory (creating one from the asset wizard stays open to everyone).
-	let canEdit = $derived(data.isAdmin);
+	// Whoever added one may still rename it while it is theirs alone: the
+	// server says which rows that is (`canRename`, see `manufacturerControl`).
+	let canMerge = $derived(data.isAdmin);
 	let search = $state('');
 	let visible = $derived(
 		manufacturers.filter((manufacturer) => matchesSearch(search, manufacturer.name))
@@ -91,10 +93,11 @@
 
 	<Input type="search" bind:value={search} placeholder="Search manufacturers…" class="max-w-sm" />
 
-	{#if !canEdit}
+	{#if !canMerge}
 		<div class="rounded-md border border-dashed p-4 text-sm text-muted-foreground">
-			Manufacturers are shared across all organizations, so renaming or merging them is reserved for
-			system administrators.
+			Manufacturers are shared across all organizations. You can rename one you added yourself as
+			long as only organizations you administer use it; everything else is reserved for system
+			administrators.
 		</div>
 	{/if}
 
@@ -109,7 +112,7 @@
 				>
 					<Input
 						value={draftFor(manufacturer).name}
-						disabled={!canEdit}
+						disabled={!manufacturer.canRename}
 						oninput={(event) =>
 							changeName(manufacturer, (event.currentTarget as HTMLInputElement).value)}
 					/>
@@ -120,14 +123,16 @@
 						<Button
 							size="sm"
 							variant="outline"
-							disabled={!canEdit || !dirty(manufacturer) || saving === manufacturer.id}
+							disabled={!manufacturer.canRename ||
+								!dirty(manufacturer) ||
+								saving === manufacturer.id}
 							onclick={() => save(manufacturer)}
 							>{saving === manufacturer.id ? 'Saving…' : 'Save'}</Button
 						>
 						<Button
 							size="sm"
 							variant="outline"
-							disabled={!canEdit || manufacturers.length < 2}
+							disabled={!canMerge || manufacturers.length < 2}
 							onclick={() => {
 								mergeSource = manufacturer;
 								mergeTargetId = '';

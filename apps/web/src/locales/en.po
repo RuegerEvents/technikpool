@@ -5806,9 +5806,8 @@ msgstr "Invoice {0} <0/>"
 msgid "Rechnungen — numbered by hand, following your organization's own scheme."
 msgstr "Rechnungen — numbered by hand, following your organization's own scheme."
 
-#: src/routes/manufacturers/+page.svelte
-msgid "Manufacturers are shared across all organizations, so renaming or merging them is reserved for system administrators."
-msgstr "Manufacturers are shared across all organizations, so renaming or merging them is reserved for system administrators."
+#~ msgid "Manufacturers are shared across all organizations, so renaming or merging them is reserved for system administrators."
+#~ msgstr "Manufacturers are shared across all organizations, so renaming or merging them is reserved for system administrators."
 
 #: src/routes/admin/catalog-log/+page.svelte
 msgid "Catalog Log"
@@ -14997,3 +14996,26 @@ msgstr "The PDF and the e-invoice show one line with the sum, and what is in it 
 #: src/lib/components/ui/billing-document/line-group-modal.svelte
 msgid "Cables and power distribution, for example"
 msgstr "Cables and power distribution, for example"
+
+#. 0: p0
+#: src/lib/error-messages.svelte.ts
+msgid "Manufacturers are shared by every organization, so only whoever added \"{0}\" or a system admin can rename it."
+msgstr "Manufacturers are shared by every organization, so only whoever added \"{0}\" or a system admin can rename it."
+
+#. 0: p0
+#: src/lib/error-messages.svelte.ts
+msgid "Units by this manufacturer belong to {0}. Only a system admin can rename it now."
+msgstr "Units by this manufacturer belong to {0}. Only a system admin can rename it now."
+
+#. 0: p0
+#: src/lib/error-messages.svelte.ts
+msgid "Other people's products are filed under this manufacturer ({0}). Only a system admin can rename it now."
+msgstr "Other people's products are filed under this manufacturer ({0}). Only a system admin can rename it now."
+
+#: src/routes/admin/catalog-log/+page.svelte
+msgid "Manufacturer added"
+msgstr "Manufacturer added"
+
+#: src/routes/manufacturers/+page.svelte
+msgid "Manufacturers are shared across all organizations. You can rename one you added yourself as long as only organizations you administer use it; everything else is reserved for system administrators."
+msgstr "Manufacturers are shared across all organizations. You can rename one you added yourself as long as only organizations you administer use it; everything else is reserved for system administrators."
