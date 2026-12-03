@@ -937,6 +937,18 @@ abstract class S {
   /// **'Accessory detached'**
   String get actionAccessoryDetached;
 
+  /// No description provided for @actionBundleJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Put in bundle'**
+  String get actionBundleJoined;
+
+  /// No description provided for @actionBundleLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken out of bundle'**
+  String get actionBundleLeft;
+
   /// No description provided for @actionCredentialsSet.
   ///
   /// In en, this message translates to:

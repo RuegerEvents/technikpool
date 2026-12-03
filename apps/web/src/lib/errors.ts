@@ -127,6 +127,7 @@ export type AppErrorCode =
 	| 'bundle_category_required'
 	| 'bundle_type_required'
 	| 'bundle_accessory_member'
+	| 'bundle_accessory_remove'
 	| 'bundle_too_small'
 	| 'bundle_main_not_member'
 	| 'bundle_main_is_accessory'

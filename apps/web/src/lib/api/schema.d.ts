@@ -1515,7 +1515,9 @@ export interface paths {
         post?: never;
         /**
          * Take a unit out of the kit
-         * @description Its accessories leave with it. The unit stays where it is.
+         * @description Its accessories leave with it. The unit stays where it is. An accessory
+         *     is in the kit through the unit it hangs off and cannot be taken out on
+         *     its own (409); detach it first.
          */
         delete: operations["removeFromBundle"];
         options?: never;
@@ -5792,6 +5794,7 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
         };
     };
     removeBundleFromBundle: {

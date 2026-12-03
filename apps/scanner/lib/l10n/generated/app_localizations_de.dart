@@ -463,6 +463,12 @@ class SDe extends S {
   String get actionAccessoryDetached => 'Zubehör abgehängt';
 
   @override
+  String get actionBundleJoined => 'In Bundle gelegt';
+
+  @override
+  String get actionBundleLeft => 'Aus Bundle genommen';
+
+  @override
   String get actionCredentialsSet => 'Zugangsdaten gespeichert';
 
   @override

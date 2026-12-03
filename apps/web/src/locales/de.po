@@ -15011,3 +15011,27 @@ msgstr "Finalisiert am {0} — diese Rechnung ist unveränderbar. Die PDF wurde 
 #: src/routes/productions/[id]/production-detail.svelte
 msgid "Open Invoice"
 msgstr "Rechnung öffnen"
+
+#: src/lib/error-messages.svelte.ts
+msgid "This unit is an accessory and leaves the bundle with the unit it is attached to. Detach it first to take it out on its own."
+msgstr "Diese Einheit ist Zubehör und verlässt das Bundle mit dem Gerät, an dem sie hängt. Häng sie zuerst ab, um sie allein herauszunehmen."
+
+#: src/routes/assets/[id]/asset-detail.svelte
+msgid "· with the unit it is attached to"
+msgstr "· mit dem Gerät, an dem es hängt"
+
+#: src/routes/assets/[id]/asset-detail.svelte
+msgid "Put in bundle <0/> <1/>"
+msgstr "In Bundle <0/> gelegt <1/>"
+
+#: src/routes/assets/[id]/asset-detail.svelte
+msgid "· bundle deleted"
+msgstr "· Bundle gelöscht"
+
+#: src/routes/assets/[id]/asset-detail.svelte
+msgid "· with the unit it was attached to"
+msgstr "· mit dem Gerät, an dem es hing"
+
+#: src/routes/assets/[id]/asset-detail.svelte
+msgid "Taken out of bundle <0/> <1/>"
+msgstr "Aus Bundle <0/> genommen <1/>"

@@ -462,6 +462,12 @@ class SEn extends S {
   String get actionAccessoryDetached => 'Accessory detached';
 
   @override
+  String get actionBundleJoined => 'Put in bundle';
+
+  @override
+  String get actionBundleLeft => 'Taken out of bundle';
+
+  @override
   String get actionCredentialsSet => 'Credentials saved';
 
   @override

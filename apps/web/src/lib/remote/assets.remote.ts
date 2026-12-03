@@ -6,7 +6,7 @@ import * as v from 'valibot';
 import { ORG_SUMMARY_SELECT } from '#lib/server/services/org-summary.js';
 import { NO_TIMESTAMPS, shareRepeated } from '#lib/server/services/share-repeated.js';
 import { getNextAssetTag, getOrgEquipmentValue } from './orgs.remote';
-import type { FieldChange } from '#lib/types/asset-transaction.js';
+import type { AccessoryDetachedData, FieldChange } from '#lib/types/asset-transaction.js';
 import {
 	isSystemAdmin,
 	productionVisibility,
@@ -39,6 +39,7 @@ import {
 } from '#lib/asset-status.js';
 import { bundleCaseUnit, bundleNumber, extraCases } from '#lib/bundle-case.js';
 import { syncAccessories } from '#lib/server/services/accessories.js';
+import { accessoryIdsFor, kitName, logKitMoves } from '#lib/server/services/bundle-history.js';
 import {
 	addToBundle,
 	assertBundleTagAvailable,
@@ -1582,7 +1583,7 @@ export const updateAsset = command(updateAssetSchema, async (input) => {
 		where: { id: input.assetId },
 		include: {
 			location: true,
-			product: true,
+			product: { include: { manufacturer: true } },
 			bundle: { include: { template: true } },
 			accessories: { select: { id: true } }
 		}
@@ -1708,10 +1709,7 @@ export const updateAsset = command(updateAssetSchema, async (input) => {
 			}
 		});
 		if (detachingAccessories.length > 0) {
-			await tx.asset.updateMany({
-				where: { id: { in: detachingAccessories } },
-				data: { parentAssetId: null }
-			});
+			await releaseAccessoriesOf(tx, user.id, [{ id: asset.id, label: assetLabel(asset) }]);
 		} else if (updateData.locationId) {
 			// Whatever is attached to this unit is physically wherever it is.
 			await syncAccessories(tx, asset.id, { locationId: updateData.locationId });
@@ -1745,6 +1743,48 @@ export const updateAsset = command(updateAssetSchema, async (input) => {
 	return updated;
 });
 
+/**
+ * A retired unit stops holding its accessories: they are detached, and leave
+ * the kit they were only in through it. Left in the kit, a cable would hang off
+ * nothing and still be booked with the kit, without anyone having put it there.
+ */
+async function releaseAccessoriesOf(
+	tx: AssetTx,
+	userId: string,
+	parents: { id: string; label: string }[]
+) {
+	if (parents.length === 0) return;
+	const labels = new Map(parents.map((p) => [p.id, p.label]));
+	const orphans = await tx.asset.findMany({
+		where: { parentAssetId: { in: [...labels.keys()] } },
+		select: { id: true, parentAssetId: true, bundleId: true }
+	});
+	if (orphans.length === 0) return;
+	await tx.asset.updateMany({
+		where: { id: { in: orphans.map((o) => o.id) } },
+		data: { parentAssetId: null, bundleId: null }
+	});
+	await tx.assetTransaction.createMany({
+		data: orphans.map((o) => {
+			const data: AccessoryDetachedData = {
+				type: 'ACCESSORY_DETACHED',
+				parentAssetId: o.parentAssetId!,
+				parentLabel: labels.get(o.parentAssetId!) ?? ''
+			};
+			return { assetId: o.id, userId, action: data.type, data };
+		})
+	});
+	const byKit = new Map<string, string[]>();
+	for (const o of orphans) {
+		if (!o.bundleId) continue;
+		byKit.set(o.bundleId, [...(byKit.get(o.bundleId) ?? []), o.id]);
+	}
+	// Not `withParent`: the parent stayed behind, retired, and this one went.
+	for (const [kitId, assetIds] of byKit) {
+		await logKitMoves(tx, userId, 'left', { id: kitId }, { assetIds });
+	}
+}
+
 const bulkUpdateAssetStatusSchema = v.object({
 	assetIds: v.array(v.string()),
 	status: v.picklist(ASSET_STATUSES)
@@ -1773,6 +1813,8 @@ export const bulkUpdateAssetStatus = command(bulkUpdateAssetStatusSchema, async 
 			organizationId: true,
 			bundleId: true,
 			parentAssetId: true,
+			assetTag: true,
+			product: { select: { name: true, manufacturer: { select: { name: true } } } },
 			bundle: { select: { template: { select: { name: true } } } }
 		}
 	});
@@ -1825,7 +1867,7 @@ export const bulkUpdateAssetStatus = command(bulkUpdateAssetStatusSchema, async 
 	const unbundling = retiring.filter((a) => a.bundleId);
 	// The same for accessories, in both directions — see `updateAsset`.
 	const detaching = retiring.filter((a) => a.parentAssetId);
-	const orphaning = retiring.map((a) => a.id);
+	const orphaning = retiring;
 
 	if (changing.length > 0) {
 		await prisma.$transaction(async (tx) => {
@@ -1845,12 +1887,11 @@ export const bulkUpdateAssetStatus = command(bulkUpdateAssetStatusSchema, async 
 					data: { parentAssetId: null }
 				});
 			}
-			if (orphaning.length > 0) {
-				await tx.asset.updateMany({
-					where: { parentAssetId: { in: orphaning } },
-					data: { parentAssetId: null }
-				});
-			}
+			await releaseAccessoriesOf(
+				tx,
+				user.id,
+				orphaning.map((a) => ({ id: a.id, label: assetLabel(a) }))
+			);
 			const unbundledIds = new Set(unbundling.map((a) => a.id));
 			const detachedIds = new Set(detaching.map((a) => a.id));
 			await tx.assetTransaction.createMany({
@@ -1938,6 +1979,9 @@ const UNUSED_ASSET_ACTIONS = [
 	'LOCATION_ASSIGNED',
 	'ACCESSORY_ATTACHED',
 	'ACCESSORY_DETACHED',
+	// Putting a unit in a case and taking it out again is setting it up too.
+	'BUNDLE_JOINED',
+	'BUNDLE_LEFT',
 	// Storing a licence key is setting the unit up, not using it. Revealing one
 	// is use, and deliberately not in this list: deleting the unit would take
 	// the record of who saw the key with it.
@@ -3085,7 +3129,21 @@ export const deleteBundle = command(deleteBundleSchema, async ({ bundleId, asset
 		} else {
 			// Every member's `bundleId` is nulled, accessories included, which is
 			// what `syncAccessories` would have done one parent at a time.
+			const left = await tx.asset.findMany({
+				where: { bundleId },
+				select: { id: true, parentAssetId: true }
+			});
 			await tx.asset.updateMany({ where: { bundleId }, data: { bundleId: null } });
+			await logKitMoves(
+				tx,
+				user.id,
+				'left',
+				{ id: bundleId, name: await kitName(tx, bundleId), deleted: true },
+				{
+					assetIds: left.filter((a) => !a.parentAssetId).map((a) => a.id),
+					accessoryIds: left.filter((a) => a.parentAssetId).map((a) => a.id)
+				}
+			);
 		}
 		// The bookings that are left are finished ones. They keep their items and
 		// lose only the "this came out of case X" snapshot, which is what the FK
@@ -3575,6 +3633,7 @@ export const getBundleCopyPlan = query(bundleCopyPlanSchema, async ({ bundleId, 
  */
 async function claimIntoBundle(
 	tx: AssetTx,
+	userId: string,
 	unitId: string,
 	bundleId: string,
 	locationId: string
@@ -3586,6 +3645,13 @@ async function claimIntoBundle(
 	if (count !== 1) return false;
 	// Whatever is bolted to it comes along — the kit ships as one thing.
 	await syncAccessories(tx, unitId, { bundleId, locationId });
+	await logKitMoves(
+		tx,
+		userId,
+		'joined',
+		{ id: bundleId },
+		{ assetIds: [unitId], accessoryIds: await accessoryIdsFor(tx, [unitId]) }
+	);
 	return true;
 }
 
@@ -3713,7 +3779,10 @@ export const duplicateBundle = command(duplicateBundleSchema, async (data) => {
 					const locationId = bundleLocationId ?? entry.take?.locationId ?? entry.member.locationId;
 					let parent: AccessoryParent;
 
-					if (entry.take && (await claimIntoBundle(tx, entry.take.id, kitId, locationId))) {
+					if (
+						entry.take &&
+						(await claimIntoBundle(tx, user.id, entry.take.id, kitId, locationId))
+					) {
 						reused++;
 						touched.push(entry.take.id);
 						parent = { ...entry.take, locationId, bundleId: kitId };

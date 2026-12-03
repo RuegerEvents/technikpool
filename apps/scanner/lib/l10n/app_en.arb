@@ -204,6 +204,8 @@
   },
   "actionAccessoryAttached": "Accessory attached",
   "actionAccessoryDetached": "Accessory detached",
+  "actionBundleJoined": "Put in bundle",
+  "actionBundleLeft": "Taken out of bundle",
   "actionCredentialsSet": "Credentials saved",
   "actionCredentialsRemoved": "Credentials removed",
   "actionCredentialsRevealed": "Credentials viewed",

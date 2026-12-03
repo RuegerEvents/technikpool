@@ -8,6 +8,7 @@ import { naturalCompare } from '#lib/sort.js';
 import { isSystemAdmin, orgRole, productionVisibility, userOrgIds } from './access';
 import { CHECKED_OUT_TO_INCLUDE, checkedOutTo } from './checked-out-to';
 import { syncAccessories } from './accessories';
+import { accessoryIdsFor, logKitMoves } from './bundle-history';
 import { bundleByCode, resolveScannedCode } from './asset-lookup';
 import { assertAdditionsFitType, assertNewInstanceMatchesType } from './bundle-spec';
 import { bundleImageForRead } from './bundle-image';
@@ -86,6 +87,11 @@ export async function moveAssetIntoBundle(
 	await tx.asset.update({ where: { id: assetId }, data });
 	// Whatever is attached to it comes along — the kit ships as one thing.
 	await syncAccessories(tx, assetId, data);
+	if (asset.bundleId !== bundle.id) {
+		const moves = { assetIds: [assetId], accessoryIds: await accessoryIdsFor(tx, [assetId]) };
+		if (asset.bundleId) await logKitMoves(tx, userId, 'left', { id: asset.bundleId }, moves);
+		await logKitMoves(tx, userId, 'joined', { id: bundle.id }, moves);
+	}
 	return from ? { id: from.id, templateId: from.templateId } : null;
 }
 
@@ -271,12 +277,19 @@ export async function removeUnitFromBundle(userId: string, bundleId: string, ass
 	await requireBundleEditor(userId, bundle.template.organizationId);
 	const asset = await prisma.asset.findUniqueOrThrow({
 		where: { id: assetId },
-		select: { bundleId: true }
+		select: { bundleId: true, parentAssetId: true }
 	});
 	if (asset.bundleId !== bundleId) appError(404, 'assets_not_found');
+	// An accessory is in whatever kit its parent is in. Taken out on its own it
+	// would still hang off a unit in the kit and be missing from every booking
+	// of it — the page never offers this, but a page left open from before the
+	// unit was attached still can.
+	if (asset.parentAssetId) appError(409, 'bundle_accessory_remove');
 	await prisma.$transaction(async (tx) => {
+		const accessoryIds = await accessoryIdsFor(tx, [assetId]);
 		await tx.asset.update({ where: { id: assetId }, data: { bundleId: null } });
 		await syncAccessories(tx, assetId, { bundleId: null });
+		await logKitMoves(tx, userId, 'left', { id: bundleId }, { assetIds: [assetId], accessoryIds });
 	});
 	return bundle;
 }

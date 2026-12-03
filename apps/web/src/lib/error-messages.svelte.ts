@@ -246,6 +246,8 @@ export function messageForErrorCode(code: AppErrorCode, params: ErrorParams = []
 			return 'A bundle type is required.';
 		case 'bundle_accessory_member':
 			return 'This unit is an accessory — put the unit it is attached to in the bundle instead.';
+		case 'bundle_accessory_remove':
+			return 'This unit is an accessory and leaves the bundle with the unit it is attached to. Detach it first to take it out on its own.';
 		case 'bundle_too_small':
 			return 'A bundle needs at least two devices to be converted.';
 		case 'bundle_main_not_member':

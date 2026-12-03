@@ -153,6 +153,27 @@ export type AccessoryDetachedData = {
 	parentLabel: string;
 };
 
+/**
+ * This unit went into a kit, or left one — see services/bundle-history.ts.
+ * `withParent`: it is an accessory and moved because the unit it hangs off
+ * did. `bundleName` is the kit's name and number as it read at the time.
+ */
+export type BundleJoinedData = {
+	type: 'BUNDLE_JOINED';
+	bundleId: string;
+	bundleName: string;
+	withParent?: true;
+};
+
+export type BundleLeftData = {
+	type: 'BUNDLE_LEFT';
+	bundleId: string;
+	bundleName: string;
+	withParent?: true;
+	/** The kit itself was deleted, so there is no page left to link to. */
+	bundleDeleted?: true;
+};
+
 /** A licence's credentials were stored or replaced. The values never go in here. */
 export type CredentialsSetData = {
 	type: 'CREDENTIALS_SET';
@@ -264,6 +285,8 @@ export type TransactionData =
 	| KitReplacedData
 	| AccessoryAttachedData
 	| AccessoryDetachedData
+	| BundleJoinedData
+	| BundleLeftData
 	| CredentialsSetData
 	| CredentialsRemovedData
 	| CredentialsRevealedData

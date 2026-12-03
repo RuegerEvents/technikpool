@@ -1736,6 +1736,33 @@
 													href={resolve(`assets/${tx.parentAssetId}`)}
 													class="text-foreground underline underline-offset-2">{tx.parentLabel}</a
 												>
+											{:else if tx?.type === 'BUNDLE_JOINED'}
+												Put in bundle
+												<a
+													href={resolve(`assets/bundles/${tx.bundleId}`)}
+													class="text-foreground underline underline-offset-2">{tx.bundleName}</a
+												>
+												{#if tx.withParent}
+													<span class="font-normal text-muted-foreground"
+														>· with the unit it is attached to</span
+													>
+												{/if}
+											{:else if tx?.type === 'BUNDLE_LEFT'}
+												Taken out of bundle
+												{#if tx.bundleDeleted}
+													<span class="text-foreground">{tx.bundleName}</span>
+													<span class="font-normal text-muted-foreground">· bundle deleted</span>
+												{:else}
+													<a
+														href={resolve(`assets/bundles/${tx.bundleId}`)}
+														class="text-foreground underline underline-offset-2">{tx.bundleName}</a
+													>
+												{/if}
+												{#if tx.withParent}
+													<span class="font-normal text-muted-foreground"
+														>· with the unit it was attached to</span
+													>
+												{/if}
 											{:else}
 												{item.action}
 											{/if}

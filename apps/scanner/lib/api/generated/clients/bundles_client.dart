@@ -64,7 +64,9 @@ abstract class BundlesClient {
 
   /// Take a unit out of the kit.
   ///
-  /// Its accessories leave with it. The unit stays where it is.
+  /// Its accessories leave with it. The unit stays where it is. An accessory.
+  /// is in the kit through the unit it hangs off and cannot be taken out on.
+  /// its own (409); detach it first.
   @DELETE('/api/v1/bundles/{bundleId}/units/{assetId}')
   Future<BundleDetail> removeFromBundle({
     @Path('bundleId') required String bundleId,

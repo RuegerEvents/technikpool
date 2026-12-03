@@ -2533,7 +2533,10 @@ paths:
       operationId: removeFromBundle
       tags: [bundles]
       summary: Take a unit out of the kit
-      description: Its accessories leave with it. The unit stays where it is.
+      description: |
+        Its accessories leave with it. The unit stays where it is. An accessory
+        is in the kit through the unit it hangs off and cannot be taken out on
+        its own (409); detach it first.
       parameters:
         - $ref: '#/components/parameters/BundleId'
         - name: assetId
@@ -2554,6 +2557,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
 
   /api/v1/bundles/{bundleId}/bundles/{innerBundleId}:
     delete:

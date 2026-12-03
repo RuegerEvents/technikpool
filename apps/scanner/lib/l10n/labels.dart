@@ -44,6 +44,8 @@ class Labels {
     'KIT_REPLACED' => l10n.actionKitReplaced,
     'ACCESSORY_ATTACHED' => l10n.actionAccessoryAttached,
     'ACCESSORY_DETACHED' => l10n.actionAccessoryDetached,
+    'BUNDLE_JOINED' => l10n.actionBundleJoined,
+    'BUNDLE_LEFT' => l10n.actionBundleLeft,
     'CREDENTIALS_SET' => l10n.actionCredentialsSet,
     'CREDENTIALS_REMOVED' => l10n.actionCredentialsRemoved,
     'CREDENTIALS_REVEALED' => l10n.actionCredentialsRevealed,

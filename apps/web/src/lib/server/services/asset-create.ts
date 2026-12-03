@@ -47,6 +47,7 @@ export type UnitAccessoryProfile = {
 export type AssetTx = Pick<
 	typeof prisma,
 	| 'asset'
+	| 'assetBundle'
 	| 'organization'
 	| 'assetTransaction'
 	| 'assetInspectionSchedule'

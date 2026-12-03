@@ -15011,3 +15011,27 @@ msgstr "Finalized on {0} — this invoice is immutable. Its PDF has not been arc
 #: src/routes/productions/[id]/production-detail.svelte
 msgid "Open Invoice"
 msgstr "Open Invoice"
+
+#: src/lib/error-messages.svelte.ts
+msgid "This unit is an accessory and leaves the bundle with the unit it is attached to. Detach it first to take it out on its own."
+msgstr "This unit is an accessory and leaves the bundle with the unit it is attached to. Detach it first to take it out on its own."
+
+#: src/routes/assets/[id]/asset-detail.svelte
+msgid "· with the unit it is attached to"
+msgstr "· with the unit it is attached to"
+
+#: src/routes/assets/[id]/asset-detail.svelte
+msgid "Put in bundle <0/> <1/>"
+msgstr "Put in bundle <0/> <1/>"
+
+#: src/routes/assets/[id]/asset-detail.svelte
+msgid "· bundle deleted"
+msgstr "· bundle deleted"
+
+#: src/routes/assets/[id]/asset-detail.svelte
+msgid "· with the unit it was attached to"
+msgstr "· with the unit it was attached to"
+
+#: src/routes/assets/[id]/asset-detail.svelte
+msgid "Taken out of bundle <0/> <1/>"
+msgstr "Taken out of bundle <0/> <1/>"
