@@ -15035,3 +15035,8 @@ msgstr "· mit dem Gerät, an dem es hing"
 #: src/routes/assets/[id]/asset-detail.svelte
 msgid "Taken out of bundle <0/> <1/>"
 msgstr "Aus Bundle <0/> genommen <1/>"
+
+#. 0: p0
+#: src/lib/error-messages.svelte.ts
+msgid "An interval is a whole number of months from 1 to {0}."
+msgstr "Ein Intervall ist eine ganze Zahl von Monaten zwischen 1 und {0}."

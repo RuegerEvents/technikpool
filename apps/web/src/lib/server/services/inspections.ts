@@ -315,6 +315,55 @@ export async function reconcileSchedules(
 	return [...changed];
 }
 
+/** The longest interval a unit may be given, in months. */
+export const MAX_INTERVAL_MONTHS = 120;
+
+export type IntervalInput = {
+	assetIds: string[];
+	/** Absent: electrical. */
+	typeId?: string | null;
+	/** A unit's own interval in months, or null to hand it back to its organization's. */
+	intervalMonths: number | null;
+};
+
+/**
+ * Gives a selection of units their own interval for one type, or with `null`
+ * hands them back to whatever their organization's catalogue says
+ * (`setScheduleInterval` does the work). A unit not tracked for the type yet
+ * starts being tracked. Needs ADMIN+ of every organization whose units are
+ * named; sold and decommissioned units are skipped, and nothing left is
+ * `assets_not_found`. Shared by the web's `setInspectionInterval` and
+ * `POST /api/v1/inspection-intervals`.
+ */
+export async function setInspectionIntervals(userId: string, input: IntervalInput) {
+	const type = await requireInspectionType(input.typeId ?? DEFAULT_INSPECTION_TYPE_ID);
+	const months = input.intervalMonths;
+	if (
+		months !== null &&
+		!(Number.isInteger(months) && months >= 1 && months <= MAX_INTERVAL_MONTHS)
+	) {
+		appError(400, 'inspection_interval_invalid', [String(MAX_INTERVAL_MONTHS)]);
+	}
+	const assets = await prisma.asset.findMany({
+		where: { id: { in: input.assetIds }, ...ACTIVE_ASSET_WHERE },
+		select: { id: true, organizationId: true }
+	});
+	if (assets.length === 0) appError(404, 'assets_not_found');
+	for (const orgId of new Set(assets.map((a) => a.organizationId))) {
+		await requireOrgInventory(orgId);
+	}
+	const ids = await prisma.$transaction((tx) =>
+		setScheduleInterval(
+			tx,
+			userId,
+			assets.map((a) => a.id),
+			type.id,
+			months
+		)
+	);
+	return { ids, updated: ids.length, unchanged: assets.length - ids.length };
+}
+
 /**
  * A unit's own interval of one type for these units — the exception to what
  * its org gives it. Null drops it, so the unit follows its org again (and is

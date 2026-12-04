@@ -36,7 +36,8 @@ import {
 	reportDefect as reportDefectRecord,
 	recordInspections,
 	requireInspectionType,
-	setScheduleInterval
+	setInspectionIntervals,
+	MAX_INTERVAL_MONTHS
 } from '#lib/server/services/inspections.js';
 import { getCategories } from '#lib/remote/assets.remote.js';
 import { getDashboardStats } from '#lib/remote/productions.remote.js';
@@ -276,33 +277,17 @@ const setIntervalSchema = v.object({
 	assetIds: v.pipe(v.array(v.string()), v.minLength(1)),
 	/** Absent: electrical. */
 	typeId: v.optional(v.string()),
-	intervalMonths: v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(120)))
+	intervalMonths: v.nullable(
+		v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(MAX_INTERVAL_MONTHS))
+	)
 });
 
 /** The interval of one type for a selection of units; their due dates follow from it. */
 export const setInspectionInterval = command(setIntervalSchema, async (input) => {
 	const user = await requireAuth();
-	const type = await requireInspectionType(input.typeId ?? DEFAULT_INSPECTION_TYPE_ID);
-	const assets = await prisma.asset.findMany({
-		where: { id: { in: input.assetIds }, ...ACTIVE_ASSET_WHERE },
-		select: { id: true, organizationId: true }
-	});
-	if (assets.length === 0) appError(404, 'assets_not_found');
-	for (const orgId of new Set(assets.map((a) => a.organizationId))) {
-		await requireOrgInventory(orgId);
-	}
-
-	const ids = await prisma.$transaction((tx) =>
-		setScheduleInterval(
-			tx,
-			user.id,
-			assets.map((a) => a.id),
-			type.id,
-			input.intervalMonths
-		)
-	);
+	const { ids, updated, unchanged } = await setInspectionIntervals(user.id, input);
 	if (ids.length > 0) await refreshInspectionViews(ids, []);
-	return { updated: ids.length, unchanged: assets.length - ids.length };
+	return { updated, unchanged };
 });
 
 /**

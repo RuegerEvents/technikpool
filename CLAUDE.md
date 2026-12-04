@@ -633,7 +633,8 @@ default, `ProductInspectionType` (a row with `required`; no row = follow the cat
 it per type, and a licence needs none (`requiredInspectionTypes`). An org's interval per type is
 `OrgInspectionInterval` (no row = the type's `defaultIntervalMonths`; a row with null = track
 none), and `OrgProductInspectionInterval` sets it for one product (Kabeltrommeln every 6 months).
-A unit's own interval (`AssetInspectionSchedule.overrideMonths`) is the exception.
+A unit's own interval (`AssetInspectionSchedule.overrideMonths`) is the exception, set by
+`setInspectionIntervals` (the web's "Change interval" and `POST /api/v1/inspection-intervals`).
 `schedule.intervalMonths` is the one in force — own, else org+product, else org, else type —
 and `reconcileSchedules` is the one place that creates, moves or drops schedules: a unit has
 one exactly where its product needs the type and an interval applies, or it has its own. So a

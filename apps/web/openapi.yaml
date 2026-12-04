@@ -2246,6 +2246,45 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
 
+  /api/v1/inspection-intervals:
+    post:
+      operationId: setInspectionIntervals
+      tags: [inspection]
+      summary: Give units their own interval for one inspection type
+      description: |
+        What "Change interval" does on the web, for a selection of units:
+        each gets `intervalMonths` as its own interval for the type, which
+        wins over its organization's (`inspectionSchedules[].intervalMonths`
+        shows the one in force). A unit not tracked for the type yet starts
+        being tracked, and is due at once until an inspection of the type is
+        recorded. `intervalMonths: null` hands the units back to their
+        organization's interval, which may mean no longer tracking them.
+
+        Needs ADMIN or more of every organization whose units are named
+        (`403` otherwise, and nothing changes). Sold and decommissioned units
+        are skipped; when none is left the answer is `404`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InspectionIntervalRequest'
+      responses:
+        '200':
+          description: The intervals were set
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InspectionIntervalsSet'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
   /api/v1/inspections:
     post:
       operationId: recordInspection
@@ -4415,6 +4454,38 @@ components:
           description: The outside inspector's qualification. Ignored unless `external`.
         notes:
           type: string
+
+    InspectionIntervalRequest:
+      type: object
+      required: [assetIds, intervalMonths]
+      properties:
+        assetIds:
+          type: array
+          minItems: 1
+          description: Asset ids (`Asset.id`), not tags.
+          items:
+            type: string
+        typeId:
+          type: string
+          description: An inspection type's id. Absent means electrical (DGUV V3).
+        intervalMonths:
+          type: [integer, 'null']
+          minimum: 1
+          maximum: 120
+          description: |
+            The units' own interval in months, or null to follow their
+            organization's again.
+
+    InspectionIntervalsSet:
+      type: object
+      required: [updated, unchanged]
+      properties:
+        updated:
+          type: integer
+          description: Units whose interval or tracking for the type changed.
+        unchanged:
+          type: integer
+          description: Units that already had this interval.
 
     InspectionRecorded:
       type: object

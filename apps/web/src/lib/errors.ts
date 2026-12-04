@@ -67,6 +67,7 @@ export type AppErrorCode =
 	| 'asset_not_found'
 	| 'asset_serial_ambiguous'
 	| 'assets_not_found'
+	| 'inspection_interval_invalid'
 	| 'asset_tag_prefix_mismatch'
 	| 'asset_tag_required'
 	| 'asset_tag_in_use'
