@@ -1337,6 +1337,36 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/inspection-intervals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Give units their own interval for one inspection type
+         * @description What "Change interval" does on the web, for a selection of units:
+         *     each gets `intervalMonths` as its own interval for the type, which
+         *     wins over its organization's (`inspectionSchedules[].intervalMonths`
+         *     shows the one in force). A unit not tracked for the type yet starts
+         *     being tracked, and is due at once until an inspection of the type is
+         *     recorded. `intervalMonths: null` hands the units back to their
+         *     organization's interval, which may mean no longer tracking them.
+         *
+         *     Needs ADMIN or more of every organization whose units are named
+         *     (`403` otherwise, and nothing changes). Sold and decommissioned units
+         *     are skipped; when none is left the answer is `404`.
+         */
+        post: operations["setInspectionIntervals"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/inspections": {
         parameters: {
             query?: never;
@@ -2581,6 +2611,23 @@ export interface components {
             /** @description The outside inspector's qualification. Ignored unless `external`. */
             qualification?: string;
             notes?: string;
+        };
+        InspectionIntervalRequest: {
+            /** @description Asset ids (`Asset.id`), not tags. */
+            assetIds: string[];
+            /** @description An inspection type's id. Absent means electrical (DGUV V3). */
+            typeId?: string;
+            /**
+             * @description The units' own interval in months, or null to follow their
+             *     organization's again.
+             */
+            intervalMonths: number | null;
+        };
+        InspectionIntervalsSet: {
+            /** @description Units whose interval or tracking for the type changed. */
+            updated: number;
+            /** @description Units that already had this interval. */
+            unchanged: number;
         };
         InspectionRecorded: {
             inspection: components["schemas"]["Inspection"];
@@ -5520,6 +5567,34 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+        };
+    };
+    setInspectionIntervals: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InspectionIntervalRequest"];
+            };
+        };
+        responses: {
+            /** @description The intervals were set */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InspectionIntervalsSet"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     recordInspection: {

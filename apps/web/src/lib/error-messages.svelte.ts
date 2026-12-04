@@ -121,6 +121,8 @@ export function messageForErrorCode(code: AppErrorCode, params: ErrorParams = []
 			return `Serial number "${p0}" is on more than one unit. Scan the asset tag instead.`;
 		case 'assets_not_found':
 			return 'No assets found.';
+		case 'inspection_interval_invalid':
+			return `An interval is a whole number of months from 1 to ${p0}.`;
 		case 'asset_tag_prefix_mismatch':
 			return `Asset tag "${p0}" has to start with the org prefix "${p1}".`;
 		case 'asset_tag_required':
