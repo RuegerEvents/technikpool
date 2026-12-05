@@ -1,5 +1,17 @@
 [
 	{
+		"version": "0.42.0",
+		"date": "2026-12-05",
+		"en": [
+			"A lender can withdraw an approval it gave, as long as the units have not been handed out: select them on the production, choose \"Withdraw approval\" and give a reason. The borrowing organization is told by email, and each unit's history records it.",
+			"On the borrower's production, withdrawn units leave the equipment list. A note under the list says who withdrew how many and why, and shows them again on a click."
+		],
+		"de": [
+			"Ein Verleiher kann eine Zusage zurückziehen, solange die Geräte noch nicht ausgegeben sind: auf der Produktion auswählen, „Zusage zurückziehen“, Grund angeben. Die ausleihende Organisation bekommt eine E-Mail, und der Verlauf jedes Geräts hält es fest.",
+			"Bei der ausleihenden Produktion verschwinden zurückgezogene Geräte aus der Liste. Ein Hinweis darunter sagt, wer wie viele warum zurückgezogen hat, und blendet sie auf Klick wieder ein."
+		]
+	},
+	{
 		"version": "0.41.1",
 		"date": "2026-12-03",
 		"en": [
