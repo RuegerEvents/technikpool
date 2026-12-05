@@ -50,6 +50,7 @@ model User {
   rentalTermsAcceptances RentalTermsAcceptance[]
   itemsReceived          ProductionItem[]        @relation("ProductionItemReceiver")
   returnsReported        ProductionItem[]        @relation("ProductionItemReturnReporter")
+  approvalsWithdrawn     ProductionItem[]        @relation("ProductionItemWithdrawer")
   checksStarted          ProductionCheck[]       @relation("ProductionCheckStarter")
   checksClosed           ProductionCheck[]       @relation("ProductionCheckCloser")
   checkTicks             ProductionCheckTick[]
@@ -993,8 +994,15 @@ model ProductionItem {
   sourceParentAssetId String?
 
   // PENDING, APPROVED, CHECKED_OUT, RETURNED, DECLINED — and CANCELLED, a
-  // booking the production's cancellation released (see Production.cancelledAt).
+  // booking the production's cancellation released (see Production.cancelledAt),
+  // and WITHDRAWN, a lent unit whose lender took its approval back before it
+  // went out (the three columns below say who, when and why).
   status String @default("PENDING")
+
+  withdrawnAt      DateTime?
+  withdrawnById    String?
+  withdrawnBy      User?     @relation("ProductionItemWithdrawer", fields: [withdrawnById], references: [id], onDelete: SetNull)
+  withdrawalReason String?   @db.Text
 
   // The handover of a lent unit, from the borrower's side (see
   // services/production-check.ts). The lender's side needs no column: checking

@@ -38,6 +38,7 @@ class Labels {
     'ADDED_TO_PRODUCTION' => l10n.actionAddedToProduction,
     'APPROVED' => l10n.actionApproved,
     'DECLINED' => l10n.actionDeclined,
+    'APPROVAL_WITHDRAWN' => l10n.actionApprovalWithdrawn,
     'BOOKING_CANCELLED' => l10n.actionBookingCancelled,
     'BOOKING_REPLACED' => l10n.actionBookingReplaced,
     'SWAPPED' => l10n.actionSwapped,

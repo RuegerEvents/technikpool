@@ -2366,7 +2366,7 @@ export const getPriceReferences = query(
 		const lentItems = await prisma.productionItem.findMany({
 			where: {
 				production: { organizationId },
-				status: { notIn: ['DECLINED', 'CANCELLED', 'DRAFT'] },
+				status: { notIn: ['DECLINED', 'CANCELLED', 'WITHDRAWN', 'DRAFT'] },
 				asset: { productId: { in: productIds }, organizationId: { not: organizationId } }
 			},
 			select: { asset: { select: { productId: true, organizationId: true } } }
@@ -3004,7 +3004,7 @@ async function refreshBundleViews(
 /**
  * A booking that is still owed something — the three statuses the rest of this
  * file already reads as "spoken for" (see the retire guard in `updateAsset`).
- * RETURNED, DECLINED and CANCELLED are history and hold nothing back.
+ * RETURNED, DECLINED, CANCELLED and WITHDRAWN are history and hold nothing back.
  */
 const OPEN_BOOKING_STATUSES = ['PENDING', 'APPROVED', 'CHECKED_OUT'];
 

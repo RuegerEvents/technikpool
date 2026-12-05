@@ -31,6 +31,9 @@ export type ProductionItemMinAggregateOutputType = {
 	sourceBundleId: string | null;
 	sourceParentAssetId: string | null;
 	status: string | null;
+	withdrawnAt: Date | null;
+	withdrawnById: string | null;
+	withdrawalReason: string | null;
 	receivedAt: Date | null;
 	receivedById: string | null;
 	returnReportedAt: Date | null;
@@ -47,6 +50,9 @@ export type ProductionItemMaxAggregateOutputType = {
 	sourceBundleId: string | null;
 	sourceParentAssetId: string | null;
 	status: string | null;
+	withdrawnAt: Date | null;
+	withdrawnById: string | null;
+	withdrawalReason: string | null;
 	receivedAt: Date | null;
 	receivedById: string | null;
 	returnReportedAt: Date | null;
@@ -63,6 +69,9 @@ export type ProductionItemCountAggregateOutputType = {
 	sourceBundleId: number;
 	sourceParentAssetId: number;
 	status: number;
+	withdrawnAt: number;
+	withdrawnById: number;
+	withdrawalReason: number;
 	receivedAt: number;
 	receivedById: number;
 	returnReportedAt: number;
@@ -80,6 +89,9 @@ export type ProductionItemMinAggregateInputType = {
 	sourceBundleId?: true;
 	sourceParentAssetId?: true;
 	status?: true;
+	withdrawnAt?: true;
+	withdrawnById?: true;
+	withdrawalReason?: true;
 	receivedAt?: true;
 	receivedById?: true;
 	returnReportedAt?: true;
@@ -96,6 +108,9 @@ export type ProductionItemMaxAggregateInputType = {
 	sourceBundleId?: true;
 	sourceParentAssetId?: true;
 	status?: true;
+	withdrawnAt?: true;
+	withdrawnById?: true;
+	withdrawalReason?: true;
 	receivedAt?: true;
 	receivedById?: true;
 	returnReportedAt?: true;
@@ -112,6 +127,9 @@ export type ProductionItemCountAggregateInputType = {
 	sourceBundleId?: true;
 	sourceParentAssetId?: true;
 	status?: true;
+	withdrawnAt?: true;
+	withdrawnById?: true;
+	withdrawalReason?: true;
 	receivedAt?: true;
 	receivedById?: true;
 	returnReportedAt?: true;
@@ -205,6 +223,9 @@ export type ProductionItemGroupByOutputType = {
 	sourceBundleId: string | null;
 	sourceParentAssetId: string | null;
 	status: string;
+	withdrawnAt: Date | null;
+	withdrawnById: string | null;
+	withdrawalReason: string | null;
 	receivedAt: Date | null;
 	receivedById: string | null;
 	returnReportedAt: Date | null;
@@ -240,6 +261,9 @@ export type ProductionItemWhereInput = {
 	sourceBundleId?: Prisma.StringNullableFilter<'ProductionItem'> | string | null;
 	sourceParentAssetId?: Prisma.StringNullableFilter<'ProductionItem'> | string | null;
 	status?: Prisma.StringFilter<'ProductionItem'> | string;
+	withdrawnAt?: Prisma.DateTimeNullableFilter<'ProductionItem'> | Date | string | null;
+	withdrawnById?: Prisma.StringNullableFilter<'ProductionItem'> | string | null;
+	withdrawalReason?: Prisma.StringNullableFilter<'ProductionItem'> | string | null;
 	receivedAt?: Prisma.DateTimeNullableFilter<'ProductionItem'> | Date | string | null;
 	receivedById?: Prisma.StringNullableFilter<'ProductionItem'> | string | null;
 	returnReportedAt?: Prisma.DateTimeNullableFilter<'ProductionItem'> | Date | string | null;
@@ -253,6 +277,7 @@ export type ProductionItemWhereInput = {
 		Prisma.AssetBundleNullableScalarRelationFilter,
 		Prisma.AssetBundleWhereInput
 	> | null;
+	withdrawnBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null;
 	receivedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null;
 	returnReportedBy?: Prisma.XOR<
 		Prisma.UserNullableScalarRelationFilter,
@@ -276,6 +301,9 @@ export type ProductionItemOrderByWithRelationInput = {
 	sourceBundleId?: Prisma.SortOrderInput | Prisma.SortOrder;
 	sourceParentAssetId?: Prisma.SortOrderInput | Prisma.SortOrder;
 	status?: Prisma.SortOrder;
+	withdrawnAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+	withdrawnById?: Prisma.SortOrderInput | Prisma.SortOrder;
+	withdrawalReason?: Prisma.SortOrderInput | Prisma.SortOrder;
 	receivedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
 	receivedById?: Prisma.SortOrderInput | Prisma.SortOrder;
 	returnReportedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -286,6 +314,7 @@ export type ProductionItemOrderByWithRelationInput = {
 	production?: Prisma.ProductionOrderByWithRelationInput;
 	asset?: Prisma.AssetOrderByWithRelationInput;
 	sourceBundle?: Prisma.AssetBundleOrderByWithRelationInput;
+	withdrawnBy?: Prisma.UserOrderByWithRelationInput;
 	receivedBy?: Prisma.UserOrderByWithRelationInput;
 	returnReportedBy?: Prisma.UserOrderByWithRelationInput;
 	loanRequest?: Prisma.LoanRequestOrderByWithRelationInput;
@@ -305,6 +334,9 @@ export type ProductionItemWhereUniqueInput = Prisma.AtLeast<
 		sourceBundleId?: Prisma.StringNullableFilter<'ProductionItem'> | string | null;
 		sourceParentAssetId?: Prisma.StringNullableFilter<'ProductionItem'> | string | null;
 		status?: Prisma.StringFilter<'ProductionItem'> | string;
+		withdrawnAt?: Prisma.DateTimeNullableFilter<'ProductionItem'> | Date | string | null;
+		withdrawnById?: Prisma.StringNullableFilter<'ProductionItem'> | string | null;
+		withdrawalReason?: Prisma.StringNullableFilter<'ProductionItem'> | string | null;
 		receivedAt?: Prisma.DateTimeNullableFilter<'ProductionItem'> | Date | string | null;
 		receivedById?: Prisma.StringNullableFilter<'ProductionItem'> | string | null;
 		returnReportedAt?: Prisma.DateTimeNullableFilter<'ProductionItem'> | Date | string | null;
@@ -318,6 +350,7 @@ export type ProductionItemWhereUniqueInput = Prisma.AtLeast<
 			Prisma.AssetBundleNullableScalarRelationFilter,
 			Prisma.AssetBundleWhereInput
 		> | null;
+		withdrawnBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null;
 		receivedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null;
 		returnReportedBy?: Prisma.XOR<
 			Prisma.UserNullableScalarRelationFilter,
@@ -343,6 +376,9 @@ export type ProductionItemOrderByWithAggregationInput = {
 	sourceBundleId?: Prisma.SortOrderInput | Prisma.SortOrder;
 	sourceParentAssetId?: Prisma.SortOrderInput | Prisma.SortOrder;
 	status?: Prisma.SortOrder;
+	withdrawnAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+	withdrawnById?: Prisma.SortOrderInput | Prisma.SortOrder;
+	withdrawalReason?: Prisma.SortOrderInput | Prisma.SortOrder;
 	receivedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
 	receivedById?: Prisma.SortOrderInput | Prisma.SortOrder;
 	returnReportedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
@@ -369,6 +405,10 @@ export type ProductionItemScalarWhereWithAggregatesInput = {
 	sourceBundleId?: Prisma.StringNullableWithAggregatesFilter<'ProductionItem'> | string | null;
 	sourceParentAssetId?: Prisma.StringNullableWithAggregatesFilter<'ProductionItem'> | string | null;
 	status?: Prisma.StringWithAggregatesFilter<'ProductionItem'> | string;
+	withdrawnAt?:
+		Prisma.DateTimeNullableWithAggregatesFilter<'ProductionItem'> | Date | string | null;
+	withdrawnById?: Prisma.StringNullableWithAggregatesFilter<'ProductionItem'> | string | null;
+	withdrawalReason?: Prisma.StringNullableWithAggregatesFilter<'ProductionItem'> | string | null;
 	receivedAt?: Prisma.DateTimeNullableWithAggregatesFilter<'ProductionItem'> | Date | string | null;
 	receivedById?: Prisma.StringNullableWithAggregatesFilter<'ProductionItem'> | string | null;
 	returnReportedAt?:
@@ -383,12 +423,15 @@ export type ProductionItemCreateInput = {
 	id?: string;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	returnReportedAt?: Date | string | null;
 	freeOfCharge?: boolean;
 	production: Prisma.ProductionCreateNestedOneWithoutItemsInput;
 	asset: Prisma.AssetCreateNestedOneWithoutProductionItemsInput;
 	sourceBundle?: Prisma.AssetBundleCreateNestedOneWithoutProductionItemsInput;
+	withdrawnBy?: Prisma.UserCreateNestedOneWithoutApprovalsWithdrawnInput;
 	receivedBy?: Prisma.UserCreateNestedOneWithoutItemsReceivedInput;
 	returnReportedBy?: Prisma.UserCreateNestedOneWithoutReturnsReportedInput;
 	loanRequest?: Prisma.LoanRequestCreateNestedOneWithoutItemsInput;
@@ -403,6 +446,9 @@ export type ProductionItemUncheckedCreateInput = {
 	sourceBundleId?: string | null;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawnById?: string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	receivedById?: string | null;
 	returnReportedAt?: Date | string | null;
@@ -417,12 +463,15 @@ export type ProductionItemUpdateInput = {
 	id?: Prisma.StringFieldUpdateOperationsInput | string;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	production?: Prisma.ProductionUpdateOneRequiredWithoutItemsNestedInput;
 	asset?: Prisma.AssetUpdateOneRequiredWithoutProductionItemsNestedInput;
 	sourceBundle?: Prisma.AssetBundleUpdateOneWithoutProductionItemsNestedInput;
+	withdrawnBy?: Prisma.UserUpdateOneWithoutApprovalsWithdrawnNestedInput;
 	receivedBy?: Prisma.UserUpdateOneWithoutItemsReceivedNestedInput;
 	returnReportedBy?: Prisma.UserUpdateOneWithoutReturnsReportedNestedInput;
 	loanRequest?: Prisma.LoanRequestUpdateOneWithoutItemsNestedInput;
@@ -437,6 +486,9 @@ export type ProductionItemUncheckedUpdateInput = {
 	sourceBundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawnById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
@@ -454,6 +506,9 @@ export type ProductionItemCreateManyInput = {
 	sourceBundleId?: string | null;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawnById?: string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	receivedById?: string | null;
 	returnReportedAt?: Date | string | null;
@@ -467,6 +522,8 @@ export type ProductionItemUpdateManyMutationInput = {
 	id?: Prisma.StringFieldUpdateOperationsInput | string;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
@@ -479,6 +536,9 @@ export type ProductionItemUncheckedUpdateManyInput = {
 	sourceBundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawnById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
@@ -515,6 +575,9 @@ export type ProductionItemCountOrderByAggregateInput = {
 	sourceBundleId?: Prisma.SortOrder;
 	sourceParentAssetId?: Prisma.SortOrder;
 	status?: Prisma.SortOrder;
+	withdrawnAt?: Prisma.SortOrder;
+	withdrawnById?: Prisma.SortOrder;
+	withdrawalReason?: Prisma.SortOrder;
 	receivedAt?: Prisma.SortOrder;
 	receivedById?: Prisma.SortOrder;
 	returnReportedAt?: Prisma.SortOrder;
@@ -531,6 +594,9 @@ export type ProductionItemMaxOrderByAggregateInput = {
 	sourceBundleId?: Prisma.SortOrder;
 	sourceParentAssetId?: Prisma.SortOrder;
 	status?: Prisma.SortOrder;
+	withdrawnAt?: Prisma.SortOrder;
+	withdrawnById?: Prisma.SortOrder;
+	withdrawalReason?: Prisma.SortOrder;
 	receivedAt?: Prisma.SortOrder;
 	receivedById?: Prisma.SortOrder;
 	returnReportedAt?: Prisma.SortOrder;
@@ -547,6 +613,9 @@ export type ProductionItemMinOrderByAggregateInput = {
 	sourceBundleId?: Prisma.SortOrder;
 	sourceParentAssetId?: Prisma.SortOrder;
 	status?: Prisma.SortOrder;
+	withdrawnAt?: Prisma.SortOrder;
+	withdrawnById?: Prisma.SortOrder;
+	withdrawalReason?: Prisma.SortOrder;
 	receivedAt?: Prisma.SortOrder;
 	receivedById?: Prisma.SortOrder;
 	returnReportedAt?: Prisma.SortOrder;
@@ -586,6 +655,21 @@ export type ProductionItemCreateNestedManyWithoutReturnReportedByInput = {
 	connect?: Prisma.ProductionItemWhereUniqueInput | Prisma.ProductionItemWhereUniqueInput[];
 };
 
+export type ProductionItemCreateNestedManyWithoutWithdrawnByInput = {
+	create?:
+		| Prisma.XOR<
+				Prisma.ProductionItemCreateWithoutWithdrawnByInput,
+				Prisma.ProductionItemUncheckedCreateWithoutWithdrawnByInput
+		  >
+		| Prisma.ProductionItemCreateWithoutWithdrawnByInput[]
+		| Prisma.ProductionItemUncheckedCreateWithoutWithdrawnByInput[];
+	connectOrCreate?:
+		| Prisma.ProductionItemCreateOrConnectWithoutWithdrawnByInput
+		| Prisma.ProductionItemCreateOrConnectWithoutWithdrawnByInput[];
+	createMany?: Prisma.ProductionItemCreateManyWithdrawnByInputEnvelope;
+	connect?: Prisma.ProductionItemWhereUniqueInput | Prisma.ProductionItemWhereUniqueInput[];
+};
+
 export type ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput = {
 	create?:
 		| Prisma.XOR<
@@ -613,6 +697,21 @@ export type ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput 
 		| Prisma.ProductionItemCreateOrConnectWithoutReturnReportedByInput
 		| Prisma.ProductionItemCreateOrConnectWithoutReturnReportedByInput[];
 	createMany?: Prisma.ProductionItemCreateManyReturnReportedByInputEnvelope;
+	connect?: Prisma.ProductionItemWhereUniqueInput | Prisma.ProductionItemWhereUniqueInput[];
+};
+
+export type ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput = {
+	create?:
+		| Prisma.XOR<
+				Prisma.ProductionItemCreateWithoutWithdrawnByInput,
+				Prisma.ProductionItemUncheckedCreateWithoutWithdrawnByInput
+		  >
+		| Prisma.ProductionItemCreateWithoutWithdrawnByInput[]
+		| Prisma.ProductionItemUncheckedCreateWithoutWithdrawnByInput[];
+	connectOrCreate?:
+		| Prisma.ProductionItemCreateOrConnectWithoutWithdrawnByInput
+		| Prisma.ProductionItemCreateOrConnectWithoutWithdrawnByInput[];
+	createMany?: Prisma.ProductionItemCreateManyWithdrawnByInputEnvelope;
 	connect?: Prisma.ProductionItemWhereUniqueInput | Prisma.ProductionItemWhereUniqueInput[];
 };
 
@@ -672,6 +771,34 @@ export type ProductionItemUpdateManyWithoutReturnReportedByNestedInput = {
 	deleteMany?: Prisma.ProductionItemScalarWhereInput | Prisma.ProductionItemScalarWhereInput[];
 };
 
+export type ProductionItemUpdateManyWithoutWithdrawnByNestedInput = {
+	create?:
+		| Prisma.XOR<
+				Prisma.ProductionItemCreateWithoutWithdrawnByInput,
+				Prisma.ProductionItemUncheckedCreateWithoutWithdrawnByInput
+		  >
+		| Prisma.ProductionItemCreateWithoutWithdrawnByInput[]
+		| Prisma.ProductionItemUncheckedCreateWithoutWithdrawnByInput[];
+	connectOrCreate?:
+		| Prisma.ProductionItemCreateOrConnectWithoutWithdrawnByInput
+		| Prisma.ProductionItemCreateOrConnectWithoutWithdrawnByInput[];
+	upsert?:
+		| Prisma.ProductionItemUpsertWithWhereUniqueWithoutWithdrawnByInput
+		| Prisma.ProductionItemUpsertWithWhereUniqueWithoutWithdrawnByInput[];
+	createMany?: Prisma.ProductionItemCreateManyWithdrawnByInputEnvelope;
+	set?: Prisma.ProductionItemWhereUniqueInput | Prisma.ProductionItemWhereUniqueInput[];
+	disconnect?: Prisma.ProductionItemWhereUniqueInput | Prisma.ProductionItemWhereUniqueInput[];
+	delete?: Prisma.ProductionItemWhereUniqueInput | Prisma.ProductionItemWhereUniqueInput[];
+	connect?: Prisma.ProductionItemWhereUniqueInput | Prisma.ProductionItemWhereUniqueInput[];
+	update?:
+		| Prisma.ProductionItemUpdateWithWhereUniqueWithoutWithdrawnByInput
+		| Prisma.ProductionItemUpdateWithWhereUniqueWithoutWithdrawnByInput[];
+	updateMany?:
+		| Prisma.ProductionItemUpdateManyWithWhereWithoutWithdrawnByInput
+		| Prisma.ProductionItemUpdateManyWithWhereWithoutWithdrawnByInput[];
+	deleteMany?: Prisma.ProductionItemScalarWhereInput | Prisma.ProductionItemScalarWhereInput[];
+};
+
 export type ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput = {
 	create?:
 		| Prisma.XOR<
@@ -725,6 +852,34 @@ export type ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput 
 	updateMany?:
 		| Prisma.ProductionItemUpdateManyWithWhereWithoutReturnReportedByInput
 		| Prisma.ProductionItemUpdateManyWithWhereWithoutReturnReportedByInput[];
+	deleteMany?: Prisma.ProductionItemScalarWhereInput | Prisma.ProductionItemScalarWhereInput[];
+};
+
+export type ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput = {
+	create?:
+		| Prisma.XOR<
+				Prisma.ProductionItemCreateWithoutWithdrawnByInput,
+				Prisma.ProductionItemUncheckedCreateWithoutWithdrawnByInput
+		  >
+		| Prisma.ProductionItemCreateWithoutWithdrawnByInput[]
+		| Prisma.ProductionItemUncheckedCreateWithoutWithdrawnByInput[];
+	connectOrCreate?:
+		| Prisma.ProductionItemCreateOrConnectWithoutWithdrawnByInput
+		| Prisma.ProductionItemCreateOrConnectWithoutWithdrawnByInput[];
+	upsert?:
+		| Prisma.ProductionItemUpsertWithWhereUniqueWithoutWithdrawnByInput
+		| Prisma.ProductionItemUpsertWithWhereUniqueWithoutWithdrawnByInput[];
+	createMany?: Prisma.ProductionItemCreateManyWithdrawnByInputEnvelope;
+	set?: Prisma.ProductionItemWhereUniqueInput | Prisma.ProductionItemWhereUniqueInput[];
+	disconnect?: Prisma.ProductionItemWhereUniqueInput | Prisma.ProductionItemWhereUniqueInput[];
+	delete?: Prisma.ProductionItemWhereUniqueInput | Prisma.ProductionItemWhereUniqueInput[];
+	connect?: Prisma.ProductionItemWhereUniqueInput | Prisma.ProductionItemWhereUniqueInput[];
+	update?:
+		| Prisma.ProductionItemUpdateWithWhereUniqueWithoutWithdrawnByInput
+		| Prisma.ProductionItemUpdateWithWhereUniqueWithoutWithdrawnByInput[];
+	updateMany?:
+		| Prisma.ProductionItemUpdateManyWithWhereWithoutWithdrawnByInput
+		| Prisma.ProductionItemUpdateManyWithWhereWithoutWithdrawnByInput[];
 	deleteMany?: Prisma.ProductionItemScalarWhereInput | Prisma.ProductionItemScalarWhereInput[];
 };
 
@@ -1190,12 +1345,15 @@ export type ProductionItemCreateWithoutReceivedByInput = {
 	id?: string;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	returnReportedAt?: Date | string | null;
 	freeOfCharge?: boolean;
 	production: Prisma.ProductionCreateNestedOneWithoutItemsInput;
 	asset: Prisma.AssetCreateNestedOneWithoutProductionItemsInput;
 	sourceBundle?: Prisma.AssetBundleCreateNestedOneWithoutProductionItemsInput;
+	withdrawnBy?: Prisma.UserCreateNestedOneWithoutApprovalsWithdrawnInput;
 	returnReportedBy?: Prisma.UserCreateNestedOneWithoutReturnsReportedInput;
 	loanRequest?: Prisma.LoanRequestCreateNestedOneWithoutItemsInput;
 	packedIn?: Prisma.ProductionItemCreateNestedOneWithoutPackedItemsInput;
@@ -1209,6 +1367,9 @@ export type ProductionItemUncheckedCreateWithoutReceivedByInput = {
 	sourceBundleId?: string | null;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawnById?: string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	returnReportedAt?: Date | string | null;
 	returnReportedById?: string | null;
@@ -1237,12 +1398,15 @@ export type ProductionItemCreateWithoutReturnReportedByInput = {
 	id?: string;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	returnReportedAt?: Date | string | null;
 	freeOfCharge?: boolean;
 	production: Prisma.ProductionCreateNestedOneWithoutItemsInput;
 	asset: Prisma.AssetCreateNestedOneWithoutProductionItemsInput;
 	sourceBundle?: Prisma.AssetBundleCreateNestedOneWithoutProductionItemsInput;
+	withdrawnBy?: Prisma.UserCreateNestedOneWithoutApprovalsWithdrawnInput;
 	receivedBy?: Prisma.UserCreateNestedOneWithoutItemsReceivedInput;
 	loanRequest?: Prisma.LoanRequestCreateNestedOneWithoutItemsInput;
 	packedIn?: Prisma.ProductionItemCreateNestedOneWithoutPackedItemsInput;
@@ -1256,6 +1420,9 @@ export type ProductionItemUncheckedCreateWithoutReturnReportedByInput = {
 	sourceBundleId?: string | null;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawnById?: string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	receivedById?: string | null;
 	returnReportedAt?: Date | string | null;
@@ -1277,6 +1444,59 @@ export type ProductionItemCreateManyReturnReportedByInputEnvelope = {
 	data:
 		| Prisma.ProductionItemCreateManyReturnReportedByInput
 		| Prisma.ProductionItemCreateManyReturnReportedByInput[];
+	skipDuplicates?: boolean;
+};
+
+export type ProductionItemCreateWithoutWithdrawnByInput = {
+	id?: string;
+	sourceParentAssetId?: string | null;
+	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawalReason?: string | null;
+	receivedAt?: Date | string | null;
+	returnReportedAt?: Date | string | null;
+	freeOfCharge?: boolean;
+	production: Prisma.ProductionCreateNestedOneWithoutItemsInput;
+	asset: Prisma.AssetCreateNestedOneWithoutProductionItemsInput;
+	sourceBundle?: Prisma.AssetBundleCreateNestedOneWithoutProductionItemsInput;
+	receivedBy?: Prisma.UserCreateNestedOneWithoutItemsReceivedInput;
+	returnReportedBy?: Prisma.UserCreateNestedOneWithoutReturnsReportedInput;
+	loanRequest?: Prisma.LoanRequestCreateNestedOneWithoutItemsInput;
+	packedIn?: Prisma.ProductionItemCreateNestedOneWithoutPackedItemsInput;
+	packedItems?: Prisma.ProductionItemCreateNestedManyWithoutPackedInInput;
+};
+
+export type ProductionItemUncheckedCreateWithoutWithdrawnByInput = {
+	id?: string;
+	productionId: string;
+	assetId: string;
+	sourceBundleId?: string | null;
+	sourceParentAssetId?: string | null;
+	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawalReason?: string | null;
+	receivedAt?: Date | string | null;
+	receivedById?: string | null;
+	returnReportedAt?: Date | string | null;
+	returnReportedById?: string | null;
+	loanRequestId?: string | null;
+	freeOfCharge?: boolean;
+	packedInItemId?: string | null;
+	packedItems?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutPackedInInput;
+};
+
+export type ProductionItemCreateOrConnectWithoutWithdrawnByInput = {
+	where: Prisma.ProductionItemWhereUniqueInput;
+	create: Prisma.XOR<
+		Prisma.ProductionItemCreateWithoutWithdrawnByInput,
+		Prisma.ProductionItemUncheckedCreateWithoutWithdrawnByInput
+	>;
+};
+
+export type ProductionItemCreateManyWithdrawnByInputEnvelope = {
+	data:
+		| Prisma.ProductionItemCreateManyWithdrawnByInput
+		| Prisma.ProductionItemCreateManyWithdrawnByInput[];
 	skipDuplicates?: boolean;
 };
 
@@ -1318,6 +1538,9 @@ export type ProductionItemScalarWhereInput = {
 	sourceBundleId?: Prisma.StringNullableFilter<'ProductionItem'> | string | null;
 	sourceParentAssetId?: Prisma.StringNullableFilter<'ProductionItem'> | string | null;
 	status?: Prisma.StringFilter<'ProductionItem'> | string;
+	withdrawnAt?: Prisma.DateTimeNullableFilter<'ProductionItem'> | Date | string | null;
+	withdrawnById?: Prisma.StringNullableFilter<'ProductionItem'> | string | null;
+	withdrawalReason?: Prisma.StringNullableFilter<'ProductionItem'> | string | null;
 	receivedAt?: Prisma.DateTimeNullableFilter<'ProductionItem'> | Date | string | null;
 	receivedById?: Prisma.StringNullableFilter<'ProductionItem'> | string | null;
 	returnReportedAt?: Prisma.DateTimeNullableFilter<'ProductionItem'> | Date | string | null;
@@ -1355,15 +1578,46 @@ export type ProductionItemUpdateManyWithWhereWithoutReturnReportedByInput = {
 	>;
 };
 
+export type ProductionItemUpsertWithWhereUniqueWithoutWithdrawnByInput = {
+	where: Prisma.ProductionItemWhereUniqueInput;
+	update: Prisma.XOR<
+		Prisma.ProductionItemUpdateWithoutWithdrawnByInput,
+		Prisma.ProductionItemUncheckedUpdateWithoutWithdrawnByInput
+	>;
+	create: Prisma.XOR<
+		Prisma.ProductionItemCreateWithoutWithdrawnByInput,
+		Prisma.ProductionItemUncheckedCreateWithoutWithdrawnByInput
+	>;
+};
+
+export type ProductionItemUpdateWithWhereUniqueWithoutWithdrawnByInput = {
+	where: Prisma.ProductionItemWhereUniqueInput;
+	data: Prisma.XOR<
+		Prisma.ProductionItemUpdateWithoutWithdrawnByInput,
+		Prisma.ProductionItemUncheckedUpdateWithoutWithdrawnByInput
+	>;
+};
+
+export type ProductionItemUpdateManyWithWhereWithoutWithdrawnByInput = {
+	where: Prisma.ProductionItemScalarWhereInput;
+	data: Prisma.XOR<
+		Prisma.ProductionItemUpdateManyMutationInput,
+		Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByInput
+	>;
+};
+
 export type ProductionItemCreateWithoutAssetInput = {
 	id?: string;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	returnReportedAt?: Date | string | null;
 	freeOfCharge?: boolean;
 	production: Prisma.ProductionCreateNestedOneWithoutItemsInput;
 	sourceBundle?: Prisma.AssetBundleCreateNestedOneWithoutProductionItemsInput;
+	withdrawnBy?: Prisma.UserCreateNestedOneWithoutApprovalsWithdrawnInput;
 	receivedBy?: Prisma.UserCreateNestedOneWithoutItemsReceivedInput;
 	returnReportedBy?: Prisma.UserCreateNestedOneWithoutReturnsReportedInput;
 	loanRequest?: Prisma.LoanRequestCreateNestedOneWithoutItemsInput;
@@ -1377,6 +1631,9 @@ export type ProductionItemUncheckedCreateWithoutAssetInput = {
 	sourceBundleId?: string | null;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawnById?: string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	receivedById?: string | null;
 	returnReportedAt?: Date | string | null;
@@ -1432,11 +1689,14 @@ export type ProductionItemCreateWithoutSourceBundleInput = {
 	id?: string;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	returnReportedAt?: Date | string | null;
 	freeOfCharge?: boolean;
 	production: Prisma.ProductionCreateNestedOneWithoutItemsInput;
 	asset: Prisma.AssetCreateNestedOneWithoutProductionItemsInput;
+	withdrawnBy?: Prisma.UserCreateNestedOneWithoutApprovalsWithdrawnInput;
 	receivedBy?: Prisma.UserCreateNestedOneWithoutItemsReceivedInput;
 	returnReportedBy?: Prisma.UserCreateNestedOneWithoutReturnsReportedInput;
 	loanRequest?: Prisma.LoanRequestCreateNestedOneWithoutItemsInput;
@@ -1450,6 +1710,9 @@ export type ProductionItemUncheckedCreateWithoutSourceBundleInput = {
 	assetId: string;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawnById?: string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	receivedById?: string | null;
 	returnReportedAt?: Date | string | null;
@@ -1507,11 +1770,14 @@ export type ProductionItemCreateWithoutProductionInput = {
 	id?: string;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	returnReportedAt?: Date | string | null;
 	freeOfCharge?: boolean;
 	asset: Prisma.AssetCreateNestedOneWithoutProductionItemsInput;
 	sourceBundle?: Prisma.AssetBundleCreateNestedOneWithoutProductionItemsInput;
+	withdrawnBy?: Prisma.UserCreateNestedOneWithoutApprovalsWithdrawnInput;
 	receivedBy?: Prisma.UserCreateNestedOneWithoutItemsReceivedInput;
 	returnReportedBy?: Prisma.UserCreateNestedOneWithoutReturnsReportedInput;
 	loanRequest?: Prisma.LoanRequestCreateNestedOneWithoutItemsInput;
@@ -1525,6 +1791,9 @@ export type ProductionItemUncheckedCreateWithoutProductionInput = {
 	sourceBundleId?: string | null;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawnById?: string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	receivedById?: string | null;
 	returnReportedAt?: Date | string | null;
@@ -1582,12 +1851,15 @@ export type ProductionItemCreateWithoutPackedItemsInput = {
 	id?: string;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	returnReportedAt?: Date | string | null;
 	freeOfCharge?: boolean;
 	production: Prisma.ProductionCreateNestedOneWithoutItemsInput;
 	asset: Prisma.AssetCreateNestedOneWithoutProductionItemsInput;
 	sourceBundle?: Prisma.AssetBundleCreateNestedOneWithoutProductionItemsInput;
+	withdrawnBy?: Prisma.UserCreateNestedOneWithoutApprovalsWithdrawnInput;
 	receivedBy?: Prisma.UserCreateNestedOneWithoutItemsReceivedInput;
 	returnReportedBy?: Prisma.UserCreateNestedOneWithoutReturnsReportedInput;
 	loanRequest?: Prisma.LoanRequestCreateNestedOneWithoutItemsInput;
@@ -1601,6 +1873,9 @@ export type ProductionItemUncheckedCreateWithoutPackedItemsInput = {
 	sourceBundleId?: string | null;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawnById?: string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	receivedById?: string | null;
 	returnReportedAt?: Date | string | null;
@@ -1622,12 +1897,15 @@ export type ProductionItemCreateWithoutPackedInInput = {
 	id?: string;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	returnReportedAt?: Date | string | null;
 	freeOfCharge?: boolean;
 	production: Prisma.ProductionCreateNestedOneWithoutItemsInput;
 	asset: Prisma.AssetCreateNestedOneWithoutProductionItemsInput;
 	sourceBundle?: Prisma.AssetBundleCreateNestedOneWithoutProductionItemsInput;
+	withdrawnBy?: Prisma.UserCreateNestedOneWithoutApprovalsWithdrawnInput;
 	receivedBy?: Prisma.UserCreateNestedOneWithoutItemsReceivedInput;
 	returnReportedBy?: Prisma.UserCreateNestedOneWithoutReturnsReportedInput;
 	loanRequest?: Prisma.LoanRequestCreateNestedOneWithoutItemsInput;
@@ -1641,6 +1919,9 @@ export type ProductionItemUncheckedCreateWithoutPackedInInput = {
 	sourceBundleId?: string | null;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawnById?: string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	receivedById?: string | null;
 	returnReportedAt?: Date | string | null;
@@ -1688,12 +1969,15 @@ export type ProductionItemUpdateWithoutPackedItemsInput = {
 	id?: Prisma.StringFieldUpdateOperationsInput | string;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	production?: Prisma.ProductionUpdateOneRequiredWithoutItemsNestedInput;
 	asset?: Prisma.AssetUpdateOneRequiredWithoutProductionItemsNestedInput;
 	sourceBundle?: Prisma.AssetBundleUpdateOneWithoutProductionItemsNestedInput;
+	withdrawnBy?: Prisma.UserUpdateOneWithoutApprovalsWithdrawnNestedInput;
 	receivedBy?: Prisma.UserUpdateOneWithoutItemsReceivedNestedInput;
 	returnReportedBy?: Prisma.UserUpdateOneWithoutReturnsReportedNestedInput;
 	loanRequest?: Prisma.LoanRequestUpdateOneWithoutItemsNestedInput;
@@ -1707,6 +1991,9 @@ export type ProductionItemUncheckedUpdateWithoutPackedItemsInput = {
 	sourceBundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawnById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
@@ -1748,12 +2035,15 @@ export type ProductionItemCreateWithoutLoanRequestInput = {
 	id?: string;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	returnReportedAt?: Date | string | null;
 	freeOfCharge?: boolean;
 	production: Prisma.ProductionCreateNestedOneWithoutItemsInput;
 	asset: Prisma.AssetCreateNestedOneWithoutProductionItemsInput;
 	sourceBundle?: Prisma.AssetBundleCreateNestedOneWithoutProductionItemsInput;
+	withdrawnBy?: Prisma.UserCreateNestedOneWithoutApprovalsWithdrawnInput;
 	receivedBy?: Prisma.UserCreateNestedOneWithoutItemsReceivedInput;
 	returnReportedBy?: Prisma.UserCreateNestedOneWithoutReturnsReportedInput;
 	packedIn?: Prisma.ProductionItemCreateNestedOneWithoutPackedItemsInput;
@@ -1767,6 +2057,9 @@ export type ProductionItemUncheckedCreateWithoutLoanRequestInput = {
 	sourceBundleId?: string | null;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawnById?: string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	receivedById?: string | null;
 	returnReportedAt?: Date | string | null;
@@ -1826,6 +2119,9 @@ export type ProductionItemCreateManyReceivedByInput = {
 	sourceBundleId?: string | null;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawnById?: string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	returnReportedAt?: Date | string | null;
 	returnReportedById?: string | null;
@@ -1841,9 +2137,30 @@ export type ProductionItemCreateManyReturnReportedByInput = {
 	sourceBundleId?: string | null;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawnById?: string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	receivedById?: string | null;
 	returnReportedAt?: Date | string | null;
+	loanRequestId?: string | null;
+	freeOfCharge?: boolean;
+	packedInItemId?: string | null;
+};
+
+export type ProductionItemCreateManyWithdrawnByInput = {
+	id?: string;
+	productionId: string;
+	assetId: string;
+	sourceBundleId?: string | null;
+	sourceParentAssetId?: string | null;
+	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawalReason?: string | null;
+	receivedAt?: Date | string | null;
+	receivedById?: string | null;
+	returnReportedAt?: Date | string | null;
+	returnReportedById?: string | null;
 	loanRequestId?: string | null;
 	freeOfCharge?: boolean;
 	packedInItemId?: string | null;
@@ -1853,12 +2170,15 @@ export type ProductionItemUpdateWithoutReceivedByInput = {
 	id?: Prisma.StringFieldUpdateOperationsInput | string;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	production?: Prisma.ProductionUpdateOneRequiredWithoutItemsNestedInput;
 	asset?: Prisma.AssetUpdateOneRequiredWithoutProductionItemsNestedInput;
 	sourceBundle?: Prisma.AssetBundleUpdateOneWithoutProductionItemsNestedInput;
+	withdrawnBy?: Prisma.UserUpdateOneWithoutApprovalsWithdrawnNestedInput;
 	returnReportedBy?: Prisma.UserUpdateOneWithoutReturnsReportedNestedInput;
 	loanRequest?: Prisma.LoanRequestUpdateOneWithoutItemsNestedInput;
 	packedIn?: Prisma.ProductionItemUpdateOneWithoutPackedItemsNestedInput;
@@ -1872,6 +2192,9 @@ export type ProductionItemUncheckedUpdateWithoutReceivedByInput = {
 	sourceBundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawnById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	returnReportedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -1888,6 +2211,9 @@ export type ProductionItemUncheckedUpdateManyWithoutReceivedByInput = {
 	sourceBundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawnById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	returnReportedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -1900,12 +2226,15 @@ export type ProductionItemUpdateWithoutReturnReportedByInput = {
 	id?: Prisma.StringFieldUpdateOperationsInput | string;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	production?: Prisma.ProductionUpdateOneRequiredWithoutItemsNestedInput;
 	asset?: Prisma.AssetUpdateOneRequiredWithoutProductionItemsNestedInput;
 	sourceBundle?: Prisma.AssetBundleUpdateOneWithoutProductionItemsNestedInput;
+	withdrawnBy?: Prisma.UserUpdateOneWithoutApprovalsWithdrawnNestedInput;
 	receivedBy?: Prisma.UserUpdateOneWithoutItemsReceivedNestedInput;
 	loanRequest?: Prisma.LoanRequestUpdateOneWithoutItemsNestedInput;
 	packedIn?: Prisma.ProductionItemUpdateOneWithoutPackedItemsNestedInput;
@@ -1919,6 +2248,9 @@ export type ProductionItemUncheckedUpdateWithoutReturnReportedByInput = {
 	sourceBundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawnById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
@@ -1935,9 +2267,68 @@ export type ProductionItemUncheckedUpdateManyWithoutReturnReportedByInput = {
 	sourceBundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawnById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	loanRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	packedInItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+};
+
+export type ProductionItemUpdateWithoutWithdrawnByInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	production?: Prisma.ProductionUpdateOneRequiredWithoutItemsNestedInput;
+	asset?: Prisma.AssetUpdateOneRequiredWithoutProductionItemsNestedInput;
+	sourceBundle?: Prisma.AssetBundleUpdateOneWithoutProductionItemsNestedInput;
+	receivedBy?: Prisma.UserUpdateOneWithoutItemsReceivedNestedInput;
+	returnReportedBy?: Prisma.UserUpdateOneWithoutReturnsReportedNestedInput;
+	loanRequest?: Prisma.LoanRequestUpdateOneWithoutItemsNestedInput;
+	packedIn?: Prisma.ProductionItemUpdateOneWithoutPackedItemsNestedInput;
+	packedItems?: Prisma.ProductionItemUpdateManyWithoutPackedInNestedInput;
+};
+
+export type ProductionItemUncheckedUpdateWithoutWithdrawnByInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	productionId?: Prisma.StringFieldUpdateOperationsInput | string;
+	assetId?: Prisma.StringFieldUpdateOperationsInput | string;
+	sourceBundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	returnReportedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	loanRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	packedInItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	packedItems?: Prisma.ProductionItemUncheckedUpdateManyWithoutPackedInNestedInput;
+};
+
+export type ProductionItemUncheckedUpdateManyWithoutWithdrawnByInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	productionId?: Prisma.StringFieldUpdateOperationsInput | string;
+	assetId?: Prisma.StringFieldUpdateOperationsInput | string;
+	sourceBundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	returnReportedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	loanRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	packedInItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -1949,6 +2340,9 @@ export type ProductionItemCreateManyAssetInput = {
 	sourceBundleId?: string | null;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawnById?: string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	receivedById?: string | null;
 	returnReportedAt?: Date | string | null;
@@ -1962,11 +2356,14 @@ export type ProductionItemUpdateWithoutAssetInput = {
 	id?: Prisma.StringFieldUpdateOperationsInput | string;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	production?: Prisma.ProductionUpdateOneRequiredWithoutItemsNestedInput;
 	sourceBundle?: Prisma.AssetBundleUpdateOneWithoutProductionItemsNestedInput;
+	withdrawnBy?: Prisma.UserUpdateOneWithoutApprovalsWithdrawnNestedInput;
 	receivedBy?: Prisma.UserUpdateOneWithoutItemsReceivedNestedInput;
 	returnReportedBy?: Prisma.UserUpdateOneWithoutReturnsReportedNestedInput;
 	loanRequest?: Prisma.LoanRequestUpdateOneWithoutItemsNestedInput;
@@ -1980,6 +2377,9 @@ export type ProductionItemUncheckedUpdateWithoutAssetInput = {
 	sourceBundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawnById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
@@ -1996,6 +2396,9 @@ export type ProductionItemUncheckedUpdateManyWithoutAssetInput = {
 	sourceBundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawnById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
@@ -2011,6 +2414,9 @@ export type ProductionItemCreateManySourceBundleInput = {
 	assetId: string;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawnById?: string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	receivedById?: string | null;
 	returnReportedAt?: Date | string | null;
@@ -2024,11 +2430,14 @@ export type ProductionItemUpdateWithoutSourceBundleInput = {
 	id?: Prisma.StringFieldUpdateOperationsInput | string;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	production?: Prisma.ProductionUpdateOneRequiredWithoutItemsNestedInput;
 	asset?: Prisma.AssetUpdateOneRequiredWithoutProductionItemsNestedInput;
+	withdrawnBy?: Prisma.UserUpdateOneWithoutApprovalsWithdrawnNestedInput;
 	receivedBy?: Prisma.UserUpdateOneWithoutItemsReceivedNestedInput;
 	returnReportedBy?: Prisma.UserUpdateOneWithoutReturnsReportedNestedInput;
 	loanRequest?: Prisma.LoanRequestUpdateOneWithoutItemsNestedInput;
@@ -2042,6 +2451,9 @@ export type ProductionItemUncheckedUpdateWithoutSourceBundleInput = {
 	assetId?: Prisma.StringFieldUpdateOperationsInput | string;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawnById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
@@ -2058,6 +2470,9 @@ export type ProductionItemUncheckedUpdateManyWithoutSourceBundleInput = {
 	assetId?: Prisma.StringFieldUpdateOperationsInput | string;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawnById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
@@ -2073,6 +2488,9 @@ export type ProductionItemCreateManyProductionInput = {
 	sourceBundleId?: string | null;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawnById?: string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	receivedById?: string | null;
 	returnReportedAt?: Date | string | null;
@@ -2086,11 +2504,14 @@ export type ProductionItemUpdateWithoutProductionInput = {
 	id?: Prisma.StringFieldUpdateOperationsInput | string;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	asset?: Prisma.AssetUpdateOneRequiredWithoutProductionItemsNestedInput;
 	sourceBundle?: Prisma.AssetBundleUpdateOneWithoutProductionItemsNestedInput;
+	withdrawnBy?: Prisma.UserUpdateOneWithoutApprovalsWithdrawnNestedInput;
 	receivedBy?: Prisma.UserUpdateOneWithoutItemsReceivedNestedInput;
 	returnReportedBy?: Prisma.UserUpdateOneWithoutReturnsReportedNestedInput;
 	loanRequest?: Prisma.LoanRequestUpdateOneWithoutItemsNestedInput;
@@ -2104,6 +2525,9 @@ export type ProductionItemUncheckedUpdateWithoutProductionInput = {
 	sourceBundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawnById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
@@ -2120,6 +2544,9 @@ export type ProductionItemUncheckedUpdateManyWithoutProductionInput = {
 	sourceBundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawnById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
@@ -2136,6 +2563,9 @@ export type ProductionItemCreateManyPackedInInput = {
 	sourceBundleId?: string | null;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawnById?: string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	receivedById?: string | null;
 	returnReportedAt?: Date | string | null;
@@ -2148,12 +2578,15 @@ export type ProductionItemUpdateWithoutPackedInInput = {
 	id?: Prisma.StringFieldUpdateOperationsInput | string;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	production?: Prisma.ProductionUpdateOneRequiredWithoutItemsNestedInput;
 	asset?: Prisma.AssetUpdateOneRequiredWithoutProductionItemsNestedInput;
 	sourceBundle?: Prisma.AssetBundleUpdateOneWithoutProductionItemsNestedInput;
+	withdrawnBy?: Prisma.UserUpdateOneWithoutApprovalsWithdrawnNestedInput;
 	receivedBy?: Prisma.UserUpdateOneWithoutItemsReceivedNestedInput;
 	returnReportedBy?: Prisma.UserUpdateOneWithoutReturnsReportedNestedInput;
 	loanRequest?: Prisma.LoanRequestUpdateOneWithoutItemsNestedInput;
@@ -2167,6 +2600,9 @@ export type ProductionItemUncheckedUpdateWithoutPackedInInput = {
 	sourceBundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawnById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
@@ -2183,6 +2619,9 @@ export type ProductionItemUncheckedUpdateManyWithoutPackedInInput = {
 	sourceBundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawnById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
@@ -2198,6 +2637,9 @@ export type ProductionItemCreateManyLoanRequestInput = {
 	sourceBundleId?: string | null;
 	sourceParentAssetId?: string | null;
 	status?: string;
+	withdrawnAt?: Date | string | null;
+	withdrawnById?: string | null;
+	withdrawalReason?: string | null;
 	receivedAt?: Date | string | null;
 	receivedById?: string | null;
 	returnReportedAt?: Date | string | null;
@@ -2210,12 +2652,15 @@ export type ProductionItemUpdateWithoutLoanRequestInput = {
 	id?: Prisma.StringFieldUpdateOperationsInput | string;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	freeOfCharge?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	production?: Prisma.ProductionUpdateOneRequiredWithoutItemsNestedInput;
 	asset?: Prisma.AssetUpdateOneRequiredWithoutProductionItemsNestedInput;
 	sourceBundle?: Prisma.AssetBundleUpdateOneWithoutProductionItemsNestedInput;
+	withdrawnBy?: Prisma.UserUpdateOneWithoutApprovalsWithdrawnNestedInput;
 	receivedBy?: Prisma.UserUpdateOneWithoutItemsReceivedNestedInput;
 	returnReportedBy?: Prisma.UserUpdateOneWithoutReturnsReportedNestedInput;
 	packedIn?: Prisma.ProductionItemUpdateOneWithoutPackedItemsNestedInput;
@@ -2229,6 +2674,9 @@ export type ProductionItemUncheckedUpdateWithoutLoanRequestInput = {
 	sourceBundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawnById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
@@ -2245,6 +2693,9 @@ export type ProductionItemUncheckedUpdateManyWithoutLoanRequestInput = {
 	sourceBundleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	sourceParentAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	status?: Prisma.StringFieldUpdateOperationsInput | string;
+	withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	withdrawnById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	withdrawalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	receivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	receivedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	returnReportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
@@ -2298,6 +2749,9 @@ export type ProductionItemSelect<
 		sourceBundleId?: boolean;
 		sourceParentAssetId?: boolean;
 		status?: boolean;
+		withdrawnAt?: boolean;
+		withdrawnById?: boolean;
+		withdrawalReason?: boolean;
 		receivedAt?: boolean;
 		receivedById?: boolean;
 		returnReportedAt?: boolean;
@@ -2308,6 +2762,7 @@ export type ProductionItemSelect<
 		production?: boolean | Prisma.ProductionDefaultArgs<ExtArgs>;
 		asset?: boolean | Prisma.AssetDefaultArgs<ExtArgs>;
 		sourceBundle?: boolean | Prisma.ProductionItem$sourceBundleArgs<ExtArgs>;
+		withdrawnBy?: boolean | Prisma.ProductionItem$withdrawnByArgs<ExtArgs>;
 		receivedBy?: boolean | Prisma.ProductionItem$receivedByArgs<ExtArgs>;
 		returnReportedBy?: boolean | Prisma.ProductionItem$returnReportedByArgs<ExtArgs>;
 		loanRequest?: boolean | Prisma.ProductionItem$loanRequestArgs<ExtArgs>;
@@ -2328,6 +2783,9 @@ export type ProductionItemSelectCreateManyAndReturn<
 		sourceBundleId?: boolean;
 		sourceParentAssetId?: boolean;
 		status?: boolean;
+		withdrawnAt?: boolean;
+		withdrawnById?: boolean;
+		withdrawalReason?: boolean;
 		receivedAt?: boolean;
 		receivedById?: boolean;
 		returnReportedAt?: boolean;
@@ -2338,6 +2796,7 @@ export type ProductionItemSelectCreateManyAndReturn<
 		production?: boolean | Prisma.ProductionDefaultArgs<ExtArgs>;
 		asset?: boolean | Prisma.AssetDefaultArgs<ExtArgs>;
 		sourceBundle?: boolean | Prisma.ProductionItem$sourceBundleArgs<ExtArgs>;
+		withdrawnBy?: boolean | Prisma.ProductionItem$withdrawnByArgs<ExtArgs>;
 		receivedBy?: boolean | Prisma.ProductionItem$receivedByArgs<ExtArgs>;
 		returnReportedBy?: boolean | Prisma.ProductionItem$returnReportedByArgs<ExtArgs>;
 		loanRequest?: boolean | Prisma.ProductionItem$loanRequestArgs<ExtArgs>;
@@ -2356,6 +2815,9 @@ export type ProductionItemSelectUpdateManyAndReturn<
 		sourceBundleId?: boolean;
 		sourceParentAssetId?: boolean;
 		status?: boolean;
+		withdrawnAt?: boolean;
+		withdrawnById?: boolean;
+		withdrawalReason?: boolean;
 		receivedAt?: boolean;
 		receivedById?: boolean;
 		returnReportedAt?: boolean;
@@ -2366,6 +2828,7 @@ export type ProductionItemSelectUpdateManyAndReturn<
 		production?: boolean | Prisma.ProductionDefaultArgs<ExtArgs>;
 		asset?: boolean | Prisma.AssetDefaultArgs<ExtArgs>;
 		sourceBundle?: boolean | Prisma.ProductionItem$sourceBundleArgs<ExtArgs>;
+		withdrawnBy?: boolean | Prisma.ProductionItem$withdrawnByArgs<ExtArgs>;
 		receivedBy?: boolean | Prisma.ProductionItem$receivedByArgs<ExtArgs>;
 		returnReportedBy?: boolean | Prisma.ProductionItem$returnReportedByArgs<ExtArgs>;
 		loanRequest?: boolean | Prisma.ProductionItem$loanRequestArgs<ExtArgs>;
@@ -2381,6 +2844,9 @@ export type ProductionItemSelectScalar = {
 	sourceBundleId?: boolean;
 	sourceParentAssetId?: boolean;
 	status?: boolean;
+	withdrawnAt?: boolean;
+	withdrawnById?: boolean;
+	withdrawalReason?: boolean;
 	receivedAt?: boolean;
 	receivedById?: boolean;
 	returnReportedAt?: boolean;
@@ -2399,6 +2865,9 @@ export type ProductionItemOmit<
 	| 'sourceBundleId'
 	| 'sourceParentAssetId'
 	| 'status'
+	| 'withdrawnAt'
+	| 'withdrawnById'
+	| 'withdrawalReason'
 	| 'receivedAt'
 	| 'receivedById'
 	| 'returnReportedAt'
@@ -2414,6 +2883,7 @@ export type ProductionItemInclude<
 	production?: boolean | Prisma.ProductionDefaultArgs<ExtArgs>;
 	asset?: boolean | Prisma.AssetDefaultArgs<ExtArgs>;
 	sourceBundle?: boolean | Prisma.ProductionItem$sourceBundleArgs<ExtArgs>;
+	withdrawnBy?: boolean | Prisma.ProductionItem$withdrawnByArgs<ExtArgs>;
 	receivedBy?: boolean | Prisma.ProductionItem$receivedByArgs<ExtArgs>;
 	returnReportedBy?: boolean | Prisma.ProductionItem$returnReportedByArgs<ExtArgs>;
 	loanRequest?: boolean | Prisma.ProductionItem$loanRequestArgs<ExtArgs>;
@@ -2427,6 +2897,7 @@ export type ProductionItemIncludeCreateManyAndReturn<
 	production?: boolean | Prisma.ProductionDefaultArgs<ExtArgs>;
 	asset?: boolean | Prisma.AssetDefaultArgs<ExtArgs>;
 	sourceBundle?: boolean | Prisma.ProductionItem$sourceBundleArgs<ExtArgs>;
+	withdrawnBy?: boolean | Prisma.ProductionItem$withdrawnByArgs<ExtArgs>;
 	receivedBy?: boolean | Prisma.ProductionItem$receivedByArgs<ExtArgs>;
 	returnReportedBy?: boolean | Prisma.ProductionItem$returnReportedByArgs<ExtArgs>;
 	loanRequest?: boolean | Prisma.ProductionItem$loanRequestArgs<ExtArgs>;
@@ -2438,6 +2909,7 @@ export type ProductionItemIncludeUpdateManyAndReturn<
 	production?: boolean | Prisma.ProductionDefaultArgs<ExtArgs>;
 	asset?: boolean | Prisma.AssetDefaultArgs<ExtArgs>;
 	sourceBundle?: boolean | Prisma.ProductionItem$sourceBundleArgs<ExtArgs>;
+	withdrawnBy?: boolean | Prisma.ProductionItem$withdrawnByArgs<ExtArgs>;
 	receivedBy?: boolean | Prisma.ProductionItem$receivedByArgs<ExtArgs>;
 	returnReportedBy?: boolean | Prisma.ProductionItem$returnReportedByArgs<ExtArgs>;
 	loanRequest?: boolean | Prisma.ProductionItem$loanRequestArgs<ExtArgs>;
@@ -2452,6 +2924,7 @@ export type $ProductionItemPayload<
 		production: Prisma.$ProductionPayload<ExtArgs>;
 		asset: Prisma.$AssetPayload<ExtArgs>;
 		sourceBundle: Prisma.$AssetBundlePayload<ExtArgs> | null;
+		withdrawnBy: Prisma.$UserPayload<ExtArgs> | null;
 		receivedBy: Prisma.$UserPayload<ExtArgs> | null;
 		returnReportedBy: Prisma.$UserPayload<ExtArgs> | null;
 		loanRequest: Prisma.$LoanRequestPayload<ExtArgs> | null;
@@ -2466,6 +2939,9 @@ export type $ProductionItemPayload<
 			sourceBundleId: string | null;
 			sourceParentAssetId: string | null;
 			status: string;
+			withdrawnAt: Date | null;
+			withdrawnById: string | null;
+			withdrawalReason: string | null;
 			receivedAt: Date | null;
 			receivedById: string | null;
 			returnReportedAt: Date | null;
@@ -3055,6 +3531,19 @@ export interface Prisma__ProductionItemClient<
 		ExtArgs,
 		GlobalOmitOptions
 	>;
+	withdrawnBy<T extends Prisma.ProductionItem$withdrawnByArgs<ExtArgs> = {}>(
+		args?: Prisma.Subset<T, Prisma.ProductionItem$withdrawnByArgs<ExtArgs>>
+	): Prisma.Prisma__UserClient<
+		runtime.Types.Result.GetResult<
+			Prisma.$UserPayload<ExtArgs>,
+			T,
+			'findUniqueOrThrow',
+			GlobalOmitOptions
+		> | null,
+		null,
+		ExtArgs,
+		GlobalOmitOptions
+	>;
 	receivedBy<T extends Prisma.ProductionItem$receivedByArgs<ExtArgs> = {}>(
 		args?: Prisma.Subset<T, Prisma.ProductionItem$receivedByArgs<ExtArgs>>
 	): Prisma.Prisma__UserClient<
@@ -3155,6 +3644,9 @@ export interface ProductionItemFieldRefs {
 	readonly sourceBundleId: Prisma.FieldRef<'ProductionItem', 'String'>;
 	readonly sourceParentAssetId: Prisma.FieldRef<'ProductionItem', 'String'>;
 	readonly status: Prisma.FieldRef<'ProductionItem', 'String'>;
+	readonly withdrawnAt: Prisma.FieldRef<'ProductionItem', 'DateTime'>;
+	readonly withdrawnById: Prisma.FieldRef<'ProductionItem', 'String'>;
+	readonly withdrawalReason: Prisma.FieldRef<'ProductionItem', 'String'>;
 	readonly receivedAt: Prisma.FieldRef<'ProductionItem', 'DateTime'>;
 	readonly receivedById: Prisma.FieldRef<'ProductionItem', 'String'>;
 	readonly returnReportedAt: Prisma.FieldRef<'ProductionItem', 'DateTime'>;
@@ -3617,6 +4109,27 @@ export type ProductionItem$sourceBundleArgs<
 	 */
 	include?: Prisma.AssetBundleInclude<ExtArgs> | null;
 	where?: Prisma.AssetBundleWhereInput;
+};
+
+/**
+ * ProductionItem.withdrawnBy
+ */
+export type ProductionItem$withdrawnByArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	/**
+	 * Select specific fields to fetch from the User
+	 */
+	select?: Prisma.UserSelect<ExtArgs> | null;
+	/**
+	 * Omit specific fields from the User
+	 */
+	omit?: Prisma.UserOmit<ExtArgs> | null;
+	/**
+	 * Choose, which related nodes to fetch as well
+	 */
+	include?: Prisma.UserInclude<ExtArgs> | null;
+	where?: Prisma.UserWhereInput;
 };
 
 /**

@@ -136,6 +136,7 @@
   "actionAddedToProduction": "Zur Produktion hinzugefügt",
   "actionApproved": "Genehmigt",
   "actionDeclined": "Abgelehnt",
+  "actionApprovalWithdrawn": "Zusage zurückgezogen",
   "actionBookingCancelled": "Freigegeben",
   "actionBookingReplaced": "Gegen anderes Gerät getauscht",
   "actionAccessoryAttached": "Zubehör angehängt",

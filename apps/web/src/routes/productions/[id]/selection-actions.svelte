@@ -5,7 +5,7 @@
 	import { page } from '$app/state';
 	import { toast } from 'svelte-sonner';
 	import { Button } from '#lib/components/ui/button/index.js';
-	import { canWrite } from '#lib/roles.js';
+	import { canManageInventory, canWrite } from '#lib/roles.js';
 	import { getErrorMessage, plural } from '#lib/utils.js';
 	import { confirmAction } from '#lib/confirm.svelte.js';
 	import { getMyOrgs } from '#lib/remote/orgs.remote.js';
@@ -23,21 +23,36 @@
 	// does, so a button never offers what the server would refuse.
 	// Not awaited: the bar must not hold the page back.
 
-	type SelectedItem = { status: string; asset: { id: string; organizationId: string } };
+	type SelectedItem = {
+		id: string;
+		status: string;
+		sourceParentAssetId: string | null;
+		asset: { id: string; organizationId: string };
+	};
 
 	let {
 		productionId,
+		productionOrgId,
 		cancelled,
 		running,
 		items,
-		onDone
+		onDone,
+		onWithdraw
 	}: {
 		productionId: string;
+		/** The org the production belongs to: its own units are removed, never withdrawn. */
+		productionOrgId: string;
 		cancelled: boolean;
 		/** Not over yet: what was taken back may go out again — a mistake, say. */
 		running: boolean;
 		items: SelectedItem[];
 		onDone: () => void;
+		/**
+		 * Opens the dialog, which the page holds: inside the bar a fixed overlay
+		 * would sit in the bar's own box (its backdrop blur makes it the
+		 * containing block), not over the page.
+		 */
+		onWithdraw: (itemIds: string[]) => void;
 	} = $props();
 
 	let orgsQuery = $derived(getMyOrgs());
@@ -52,6 +67,19 @@
 		bookable.filter((i) => i.status === 'APPROVED' || (running && i.status === 'RETURNED'))
 	);
 	let toTakeBack = $derived(bookable.filter((i) => i.status === 'CHECKED_OUT'));
+
+	// A lender's ADMIN+ takes back what it approved and has not handed out yet.
+	let managedOrgIds = $derived(
+		new Set((orgsQuery.current ?? []).filter(canManageInventory).map((org) => org.id))
+	);
+	let toWithdraw = $derived(
+		items.filter(
+			(i) =>
+				i.status === 'APPROVED' &&
+				i.asset.organizationId !== productionOrgId &&
+				(page.data.isAdmin || managedOrgIds.has(i.asset.organizationId))
+		)
+	);
 
 	// The check whose list holds the whole selection: the production's own sees
 	// every unit, a lender's only its own.
@@ -141,5 +169,15 @@
 {#if checkSide && checkable.length > 0}
 	<Button icon="confirm" size="sm" variant="secondary" disabled={working} onclick={check}
 		>Check ({checkable.length})</Button
+	>
+{/if}
+{#if toWithdraw.length > 0}
+	<Button
+		icon="close"
+		size="sm"
+		variant="secondary"
+		disabled={working}
+		onclick={() => onWithdraw(toWithdraw.map((i) => i.id))}
+		>Withdraw approval ({toWithdraw.length})</Button
 	>
 {/if}

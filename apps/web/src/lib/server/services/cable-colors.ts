@@ -51,7 +51,7 @@ export async function mayReadCableColors(userId: string, organizationId: string)
 	if (await isSystemAdmin(userId)) return true;
 	const lent = await prisma.productionItem.findFirst({
 		where: {
-			status: { not: 'DECLINED' },
+			status: { notIn: ['DECLINED', 'WITHDRAWN'] },
 			asset: { organizationId },
 			production: { organizationId: { in: orgIds } }
 		},
@@ -73,7 +73,10 @@ export async function visibleCableColorSchemes(userId: string) {
 		where: {
 			organizationId: { notIn: orgIds },
 			productionItems: {
-				some: { status: { not: 'DECLINED' }, production: { organizationId: { in: orgIds } } }
+				some: {
+					status: { notIn: ['DECLINED', 'WITHDRAWN'] },
+					production: { organizationId: { in: orgIds } }
+				}
 			}
 		},
 		select: { organizationId: true },

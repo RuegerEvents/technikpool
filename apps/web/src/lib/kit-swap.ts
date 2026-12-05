@@ -24,7 +24,7 @@ export type KitBookingItem = {
 };
 
 /** Bookings that hold nothing any more. */
-const RELEASED_STATUSES = ['DECLINED', 'CANCELLED'];
+const RELEASED_STATUSES = ['DECLINED', 'CANCELLED', 'WITHDRAWN'];
 /** Asked for, not yet given: no handout can stand in for those. */
 const UNSETTLED_STATUSES = ['DRAFT', 'PENDING'];
 

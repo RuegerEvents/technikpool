@@ -54,6 +54,7 @@
 	import ConnectionCheck from './connection-check.svelte';
 	import HandoutButtons from './handout-buttons.svelte';
 	import SelectionActions from './selection-actions.svelte';
+	import WithdrawApprovalDialog from './withdraw-approval-dialog.svelte';
 	import {
 		accessoryLines,
 		divergentAccessoryCount,
@@ -150,6 +151,10 @@
 			: ((await getMyOrgs()).find((org) => org.id === production.organizationId)?.role ?? null)
 	);
 
+	// A unit its lender withdrew is off the list unless asked for (the note
+	// under the list): it is not coming, and a row would say otherwise.
+	let showWithdrawn = $state(false);
+
 	// Whose units the equipment list shows. On a production several orgs supply,
 	// a lender wants what it has to pack, not everyone's kit mixed together: the
 	// orgs of this user's that own units here can each be picked on their own. A
@@ -158,6 +163,7 @@
 	let ownerOrgs = $derived.by(() => {
 		const owners = new SvelteMap<string, { id: string; label: string }>();
 		for (const item of production.items) {
+			if (item.status === 'WITHDRAWN' && !showWithdrawn) continue;
 			const org = item.asset.organization;
 			owners.set(item.asset.organizationId, {
 				id: item.asset.organizationId,
@@ -178,9 +184,11 @@
 		return ownerChoices.some((o) => o.id === wanted) ? wanted : '';
 	});
 	let shownItems = $derived(
-		ownerFilter
-			? production.items.filter((i) => i.asset.organizationId === ownerFilter)
-			: production.items
+		production.items.filter(
+			(i) =>
+				(!ownerFilter || i.asset.organizationId === ownerFilter) &&
+				(showWithdrawn || i.status !== 'WITHDRAWN')
+		)
 	);
 	let canEdit = $derived(!!role && roleAtLeast(role, ROLE_FOR.write));
 	let canPlan = $derived(canEdit && !cancelled);
@@ -527,6 +535,8 @@
 
 	let expanded = new SvelteMap<string, boolean>();
 	let selectedItemAssetIds = new SvelteSet<string>();
+	let withdrawOpen = $state(false);
+	let withdrawItemIds = $state<string[]>([]);
 
 	// Only the units that have a row of their own: an accessory is selected by
 	// selecting its parent, and the bulk action expands the set server-side.
@@ -598,7 +608,9 @@
 		PENDING: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300',
 		CHECKED_OUT: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300',
 		RETURNED: 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300',
-		CANCELLED: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300'
+		CANCELLED: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300',
+		DECLINED: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300',
+		WITHDRAWN: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300'
 	};
 
 	// A unit's status in its count column is a dot: the column already names
@@ -617,8 +629,44 @@
 		PENDING: 'Pending',
 		CHECKED_OUT: 'Checked out',
 		RETURNED: 'Returned',
-		CANCELLED: 'Released'
+		CANCELLED: 'Released',
+		DECLINED: 'Declined',
+		WITHDRAWN: 'Approval withdrawn'
 	};
+
+	// Each lender's withdrawal once, above the list: who took back how many
+	// units, when and why. Accessories follow their unit and are not counted.
+	let withdrawals = $derived.by(() => {
+		const byKey = new SvelteMap<
+			string,
+			{ key: string; lender: string; at: Date; reason: string; count: number }
+		>();
+		for (const item of production.items) {
+			if (item.status !== 'WITHDRAWN' || item.sourceParentAssetId || !item.withdrawnAt) continue;
+			const reason = item.withdrawalReason ?? '';
+			const key = `${item.asset.organizationId}:${reason}`;
+			const entry = byKey.get(key) ?? {
+				key,
+				lender: orgLabel(item.asset.organization),
+				at: new Date(item.withdrawnAt),
+				reason,
+				count: 0
+			};
+			entry.count++;
+			byKey.set(key, entry);
+		}
+		return [...byKey.values()];
+	});
+
+	// A withdrawn unit says when and why on hover: the lender gave its reason
+	// to the borrower, who is who reads this list.
+	function withdrawalTitle(item: { withdrawnAt: Date | null; withdrawalReason: string | null }) {
+		if (!item.withdrawnAt) return undefined;
+		const day = new Date(item.withdrawnAt).toLocaleDateString('de-DE');
+		return item.withdrawalReason
+			? `Withdrawn on ${day}: ${item.withdrawalReason}`
+			: `Withdrawn on ${day}`;
+	}
 
 	let editingAddress = $state(false);
 	let savingAddress = $state(false);
@@ -1358,7 +1406,7 @@
 				</div>
 			{/if}
 
-			{#if production.items.length === 0}
+			{#if shownItems.length === 0}
 				<Card.Root>
 					<Card.Content class="py-12 text-center text-muted-foreground">
 						No equipment booked yet.
@@ -1691,7 +1739,9 @@
 															<span
 																class="inline-flex items-center rounded-full px-1.5 py-0.5 text-[11px] font-semibold {statusClass[
 																	item.status
-																] ?? ''}">{statusLabels[item.status] ?? item.status}</span
+																] ?? ''}"
+																title={withdrawalTitle(item)}
+																>{statusLabels[item.status] ?? item.status}</span
 															>
 														{/if}
 													{/if}
@@ -1778,6 +1828,27 @@
 							{/each}
 						</tbody>
 					</table>
+				</div>
+			{/if}
+
+			{#if withdrawals.length > 0}
+				<div class="mt-3 space-y-1 text-sm text-muted-foreground">
+					{#each withdrawals as withdrawal (withdrawal.key)}
+						<p>
+							{withdrawal.lender} withdrew its approval for {plural(withdrawal.count, [
+								'# device',
+								'# devices'
+							])} on {withdrawal.at.toLocaleDateString('de-DE')}{#if withdrawal.reason}:
+								<span class="whitespace-pre-line text-foreground">{withdrawal.reason}</span>{/if}
+						</p>
+					{/each}
+					<button
+						type="button"
+						class="text-xs underline underline-offset-2 hover:text-foreground"
+						onclick={() => (showWithdrawn = !showWithdrawn)}
+					>
+						{showWithdrawn ? 'Hide withdrawn devices' : 'Show withdrawn devices'}
+					</button>
 				</div>
 			{/if}
 		</div>
@@ -2030,13 +2101,24 @@
 	{#snippet actions()}
 		<SelectionActions
 			{productionId}
+			productionOrgId={production.organizationId}
 			{cancelled}
 			running={!production.endDate || toDateInput(production.endDate) >= toDateInput(new Date())}
 			items={production.items.filter((i) => selectedItemAssetIds.has(i.asset.id))}
 			onDone={() => selectedItemAssetIds.clear()}
+			onWithdraw={(itemIds) => {
+				withdrawItemIds = itemIds;
+				withdrawOpen = true;
+			}}
 		/>
 	{/snippet}
 </BulkActionsBar>
+
+<WithdrawApprovalDialog
+	bind:open={withdrawOpen}
+	itemIds={withdrawItemIds}
+	onDone={() => selectedItemAssetIds.clear()}
+/>
 
 <Modal bind:open={deleteOpen} title="Delete production" dismissible={!deleting}>
 	{#snippet description()}

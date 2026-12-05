@@ -953,6 +953,11 @@ Located in `src/lib/components/ui/`: `button`, `card`, `input`, `label`, `creata
   replaced on insert.
 - `Production` — belongs to an org; has `ProductionItem[]` (assets) and `ProductionCrew[]` (users)
 - `ProductionItem.status` — `PENDING` for cross-org requests, `APPROVED|CHECKED_OUT|RETURNED` otherwise
+- `WITHDRAWN` — a lent unit whose lender took its approval back before it went out
+  (`withdrawProductionApprovals`, ADMIN+ of the owning org, reason required, borrower mailed).
+  Like `DECLINED` it holds nothing and ends the lender's view of the production
+  (`LENDING_ITEM_STATUS`); a new "holds nothing" list of statuses needs it too. The production
+  page hides such units behind a note under the equipment list.
 - `AssetTransaction` — audit log for all asset actions
 
 **MANDATORY:** When adding a new table, ensure that in auth.ts the prefix for the type id is added to the `prefixes` object passed to `extendPrismaClient` (e.g. `Production: 'prdn'`) to maintain consistent prefixed IDs across all tables.

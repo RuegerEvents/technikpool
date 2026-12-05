@@ -1533,6 +1533,17 @@
 														? ''
 														: 'underline underline-offset-2'}">{tx.productionName}</a
 												>
+											{:else if tx?.type === 'APPROVAL_WITHDRAWN'}
+												Approval withdrawn for
+												<a
+													href={item.productionRestricted
+														? undefined
+														: resolve(`productions/${tx.productionId}`)}
+													class="text-foreground {item.productionRestricted
+														? ''
+														: 'underline underline-offset-2'}">{tx.productionName}</a
+												>
+												<span class="text-muted-foreground">— {tx.reason}</span>
 											{:else if tx?.type === 'BOOKING_CANCELLED'}
 												Released —
 												<a

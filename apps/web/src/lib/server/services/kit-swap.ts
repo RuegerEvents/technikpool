@@ -173,7 +173,7 @@ export async function standInForKit(
 			status: true,
 			parentAssetId: true,
 			productionItems: {
-				where: { status: { notIn: ['DECLINED', 'CANCELLED'] } },
+				where: { status: { notIn: ['DECLINED', 'CANCELLED', 'WITHDRAWN'] } },
 				select: {
 					productionId: true,
 					status: true,

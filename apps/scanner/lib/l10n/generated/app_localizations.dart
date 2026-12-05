@@ -913,6 +913,12 @@ abstract class S {
   /// **'Declined'**
   String get actionDeclined;
 
+  /// No description provided for @actionApprovalWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Approval withdrawn'**
+  String get actionApprovalWithdrawn;
+
   /// No description provided for @actionBookingCancelled.
   ///
   /// In en, this message translates to:

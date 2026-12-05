@@ -8329,6 +8329,7 @@ msgid "Customer called off the event"
 msgstr "Kunde hat die Veranstaltung abgesagt"
 
 #: src/routes/productions/[id]/production-detail.svelte
+#: src/routes/productions/[id]/withdraw-approval-dialog.svelte
 msgid "Reason *"
 msgstr "Grund *"
 
@@ -11181,6 +11182,7 @@ msgstr "Halte den Code in den Rahmen."
 #: src/routes/+page.svelte
 #: src/routes/approval-request-modal.svelte
 #: src/routes/productions/[id]/loan-request-modal.svelte
+#: src/routes/productions/[id]/production-detail.svelte
 msgid "# device"
 msgid_plural "# devices"
 msgstr[0] "# Gerät"
@@ -15035,3 +15037,99 @@ msgstr "· mit dem Gerät, an dem es hing"
 #: src/routes/assets/[id]/asset-detail.svelte
 msgid "Taken out of bundle <0/> <1/>"
 msgstr "Aus Bundle <0/> genommen <1/>"
+
+#: src/lib/error-messages.svelte.ts
+msgid "You need admin rights in the organization that owns these units to withdraw their approval."
+msgstr "Um die Zusage zurückzuziehen, brauchst du Admin-Rechte in der Organisation, der diese Geräte gehören."
+
+#: src/lib/error-messages.svelte.ts
+msgid "These units belong to this production’s own organization. Remove them from the list instead."
+msgstr "Diese Geräte gehören der Organisation der Produktion selbst. Entferne sie stattdessen aus der Liste."
+
+#: src/lib/error-messages.svelte.ts
+msgid "Say why you are withdrawing the approval."
+msgstr "Gib an, warum du die Zusage zurückziehst."
+
+#: src/lib/error-messages.svelte.ts
+msgid "None of these units is approved and still on the shelf any more — what has been handed out has to come back first."
+msgstr "Keines dieser Geräte ist mehr zugesagt und noch im Lager. Was schon ausgegeben ist, muss erst zurückkommen."
+
+#: src/routes/assets/[id]/asset-detail.svelte
+msgid "Approval withdrawn for <0/> <1/>"
+msgstr "Zusage zurückgezogen für <0/> <1/>"
+
+#: src/routes/productions/[id]/production-detail.svelte
+msgid "Declined"
+msgstr "Abgelehnt"
+
+#: src/routes/productions/[id]/production-detail.svelte
+msgid "Approval withdrawn"
+msgstr "Zusage zurückgezogen"
+
+#. 0: day; 1: item.withdrawalReason
+#: src/routes/productions/[id]/production-detail.svelte
+msgid "Withdrawn on {0}: {1}"
+msgstr "Zurückgezogen am {0}: {1}"
+
+#. 0: day
+#: src/routes/productions/[id]/production-detail.svelte
+msgid "Withdrawn on {0}"
+msgstr "Zurückgezogen am {0}"
+
+#~ msgid "{0} withdrew its approval for {1} on {2}"
+#~ msgstr "{0} hat die Zusage für {1} am {2} zurückgezogen"
+
+#~ msgid "They are no longer held for this production."
+#~ msgstr "Sie sind für diese Produktion nicht mehr reserviert."
+
+#: src/routes/productions/[id]/withdraw-approval-dialog.svelte
+msgid "Approval withdrawn for # unit"
+msgid_plural "Approval withdrawn for # units"
+msgstr[0] "Zusage für # Gerät zurückgezogen"
+msgstr[1] "Zusage für # Geräte zurückgezogen"
+
+#. 0: toWithdraw.length
+#: src/routes/productions/[id]/selection-actions.svelte
+msgid "Withdraw approval ({0})"
+msgstr "Zusage zurückziehen ({0})"
+
+#: src/routes/productions/[id]/withdraw-approval-dialog.svelte
+#: src/routes/productions/[id]/withdraw-approval-dialog.svelte
+msgid "Withdraw approval"
+msgstr "Zusage zurückziehen"
+
+#: src/routes/productions/[id]/withdraw-approval-dialog.svelte
+msgid "# approved unit is no longer held for this production."
+msgid_plural "# approved units are no longer held for this production."
+msgstr[0] "# zugesagtes Gerät ist dann nicht mehr für diese Produktion reserviert."
+msgstr[1] "# zugesagte Geräte sind dann nicht mehr für diese Produktion reserviert."
+
+#: src/routes/productions/[id]/withdraw-approval-dialog.svelte
+msgid "We no longer work together"
+msgstr "Wir arbeiten nicht mehr zusammen"
+
+#. 0: plural(itemIds.length, [ '# approved unit is no longer held for this production.', '# approved units are no longer held for this production.' ])
+#: src/routes/productions/[id]/withdraw-approval-dialog.svelte
+msgid "{0} The borrowing organization is told by email, with your reason."
+msgstr "{0} Die ausleihende Organisation wird per E-Mail informiert, mit deinem Grund."
+
+#: src/routes/productions/[id]/withdraw-approval-dialog.svelte
+msgid "Withdrawing…"
+msgstr "Wird zurückgezogen…"
+
+#: src/routes/productions/[id]/withdraw-approval-dialog.svelte
+msgid "Keep approval"
+msgstr "Zusage behalten"
+
+#. 0: withdrawal.lender; 1: plural(withdrawal.count, [ '# device', '# devices' ]); 2: withdrawal.at.toLocaleDateString('de-DE')
+#: src/routes/productions/[id]/production-detail.svelte
+msgid "{0} withdrew its approval for {1} on {2}<0/>"
+msgstr "{0} hat die Zusage für {1} am {2} zurückgezogen<0/>"
+
+#: src/routes/productions/[id]/production-detail.svelte
+msgid "Hide withdrawn devices"
+msgstr "Zurückgezogene Geräte ausblenden"
+
+#: src/routes/productions/[id]/production-detail.svelte
+msgid "Show withdrawn devices"
+msgstr "Zurückgezogene Geräte anzeigen"

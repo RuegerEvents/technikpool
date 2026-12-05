@@ -197,6 +197,7 @@
   "actionAddedToProduction": "Added to production",
   "actionApproved": "Approved",
   "actionDeclined": "Declined",
+  "actionApprovalWithdrawn": "Approval withdrawn",
   "actionBookingCancelled": "Released",
   "actionBookingReplaced": "Swapped for another unit",
   "@actionBookingReplaced": {

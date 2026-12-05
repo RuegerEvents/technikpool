@@ -276,6 +276,7 @@ export type UserWhereInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceListRelationFilter;
 	itemsReceived?: Prisma.ProductionItemListRelationFilter;
 	returnsReported?: Prisma.ProductionItemListRelationFilter;
+	approvalsWithdrawn?: Prisma.ProductionItemListRelationFilter;
 	checksStarted?: Prisma.ProductionCheckListRelationFilter;
 	checksClosed?: Prisma.ProductionCheckListRelationFilter;
 	checkTicks?: Prisma.ProductionCheckTickListRelationFilter;
@@ -317,6 +318,7 @@ export type UserOrderByWithRelationInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceOrderByRelationAggregateInput;
 	itemsReceived?: Prisma.ProductionItemOrderByRelationAggregateInput;
 	returnsReported?: Prisma.ProductionItemOrderByRelationAggregateInput;
+	approvalsWithdrawn?: Prisma.ProductionItemOrderByRelationAggregateInput;
 	checksStarted?: Prisma.ProductionCheckOrderByRelationAggregateInput;
 	checksClosed?: Prisma.ProductionCheckOrderByRelationAggregateInput;
 	checkTicks?: Prisma.ProductionCheckTickOrderByRelationAggregateInput;
@@ -365,6 +367,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<
 		rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceListRelationFilter;
 		itemsReceived?: Prisma.ProductionItemListRelationFilter;
 		returnsReported?: Prisma.ProductionItemListRelationFilter;
+		approvalsWithdrawn?: Prisma.ProductionItemListRelationFilter;
 		checksStarted?: Prisma.ProductionCheckListRelationFilter;
 		checksClosed?: Prisma.ProductionCheckListRelationFilter;
 		checkTicks?: Prisma.ProductionCheckTickListRelationFilter;
@@ -441,6 +444,7 @@ export type UserCreateInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -481,6 +485,7 @@ export type UserUncheckedCreateInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -521,6 +526,7 @@ export type UserUpdateInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -561,6 +567,7 @@ export type UserUncheckedUpdateInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -995,6 +1002,15 @@ export type UserUpdateOneWithoutCancelledProductionsNestedInput = {
 	>;
 };
 
+export type UserCreateNestedOneWithoutApprovalsWithdrawnInput = {
+	create?: Prisma.XOR<
+		Prisma.UserCreateWithoutApprovalsWithdrawnInput,
+		Prisma.UserUncheckedCreateWithoutApprovalsWithdrawnInput
+	>;
+	connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovalsWithdrawnInput;
+	connect?: Prisma.UserWhereUniqueInput;
+};
+
 export type UserCreateNestedOneWithoutItemsReceivedInput = {
 	create?: Prisma.XOR<
 		Prisma.UserCreateWithoutItemsReceivedInput,
@@ -1011,6 +1027,25 @@ export type UserCreateNestedOneWithoutReturnsReportedInput = {
 	>;
 	connectOrCreate?: Prisma.UserCreateOrConnectWithoutReturnsReportedInput;
 	connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneWithoutApprovalsWithdrawnNestedInput = {
+	create?: Prisma.XOR<
+		Prisma.UserCreateWithoutApprovalsWithdrawnInput,
+		Prisma.UserUncheckedCreateWithoutApprovalsWithdrawnInput
+	>;
+	connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovalsWithdrawnInput;
+	upsert?: Prisma.UserUpsertWithoutApprovalsWithdrawnInput;
+	disconnect?: Prisma.UserWhereInput | boolean;
+	delete?: Prisma.UserWhereInput | boolean;
+	connect?: Prisma.UserWhereUniqueInput;
+	update?: Prisma.XOR<
+		Prisma.XOR<
+			Prisma.UserUpdateToOneWithWhereWithoutApprovalsWithdrawnInput,
+			Prisma.UserUpdateWithoutApprovalsWithdrawnInput
+		>,
+		Prisma.UserUncheckedUpdateWithoutApprovalsWithdrawnInput
+	>;
 };
 
 export type UserUpdateOneWithoutItemsReceivedNestedInput = {
@@ -1555,6 +1590,7 @@ export type UserCreateWithoutSessionsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -1594,6 +1630,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -1661,6 +1698,7 @@ export type UserUpdateWithoutSessionsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -1700,6 +1738,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -1739,6 +1778,7 @@ export type UserCreateWithoutAccountsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -1778,6 +1818,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -1845,6 +1886,7 @@ export type UserUpdateWithoutAccountsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -1884,6 +1926,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -1923,6 +1966,7 @@ export type UserCreateWithoutHomeOrgInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -1962,6 +2006,7 @@ export type UserUncheckedCreateWithoutHomeOrgInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -2058,6 +2103,7 @@ export type UserCreateWithoutMembershipsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -2097,6 +2143,7 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -2164,6 +2211,7 @@ export type UserUpdateWithoutMembershipsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -2203,6 +2251,7 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -2242,6 +2291,7 @@ export type UserCreateWithoutDpaAcceptancesInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -2281,6 +2331,7 @@ export type UserUncheckedCreateWithoutDpaAcceptancesInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -2348,6 +2399,7 @@ export type UserUpdateWithoutDpaAcceptancesInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -2387,6 +2439,7 @@ export type UserUncheckedUpdateWithoutDpaAcceptancesInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -2426,6 +2479,7 @@ export type UserCreateWithoutSentInvitationsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -2465,6 +2519,7 @@ export type UserUncheckedCreateWithoutSentInvitationsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -2532,6 +2587,7 @@ export type UserUpdateWithoutSentInvitationsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -2571,6 +2627,7 @@ export type UserUncheckedUpdateWithoutSentInvitationsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -2610,6 +2667,7 @@ export type UserCreateWithoutCreatedProductsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -2649,6 +2707,7 @@ export type UserUncheckedCreateWithoutCreatedProductsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -2716,6 +2775,7 @@ export type UserUpdateWithoutCreatedProductsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -2755,6 +2815,7 @@ export type UserUncheckedUpdateWithoutCreatedProductsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -2795,6 +2856,7 @@ export type UserCreateWithoutDefaultLocationsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -2834,6 +2896,7 @@ export type UserUncheckedCreateWithoutDefaultLocationsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -2901,6 +2964,7 @@ export type UserUpdateWithoutDefaultLocationsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -2940,6 +3004,7 @@ export type UserUncheckedUpdateWithoutDefaultLocationsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -2978,6 +3043,7 @@ export type UserCreateWithoutCancelledProductionsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -3017,6 +3083,7 @@ export type UserUncheckedCreateWithoutCancelledProductionsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -3084,6 +3151,7 @@ export type UserUpdateWithoutCancelledProductionsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -3123,6 +3191,7 @@ export type UserUncheckedUpdateWithoutCancelledProductionsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -3130,6 +3199,94 @@ export type UserUncheckedUpdateWithoutCancelledProductionsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+};
+
+export type UserCreateWithoutApprovalsWithdrawnInput = {
+	id?: string;
+	email: string;
+	name?: string | null;
+	emailVerified?: boolean;
+	image?: string | null;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	isAdmin?: boolean;
+	calendarFeedVersion?: number;
+	sessions?: Prisma.SessionCreateNestedManyWithoutUserInput;
+	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
+	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
+	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
+	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
+	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
+	memberships?: Prisma.OrgMembershipCreateNestedManyWithoutUserInput;
+	transactions?: Prisma.AssetTransactionCreateNestedManyWithoutUserInput;
+	crewAssignments?: Prisma.ProductionCrewCreateNestedManyWithoutUserInput;
+	cancelledProductions?: Prisma.ProductionCreateNestedManyWithoutCancelledByInput;
+	stocktakesStarted?: Prisma.StocktakeCreateNestedManyWithoutCreatedByInput;
+	stocktakesClosed?: Prisma.StocktakeCreateNestedManyWithoutClosedByInput;
+	stocktakeFinds?: Prisma.StocktakeItemCreateNestedManyWithoutFoundByInput;
+	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutUserInput;
+	stocktakeEvents?: Prisma.StocktakeEventCreateNestedManyWithoutUserInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceCreateNestedManyWithoutUserInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionCreateNestedManyWithoutCreatedByInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
+	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
+	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
+	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
+	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
+	loanRequests?: Prisma.LoanRequestCreateNestedManyWithoutRequestedByInput;
+	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
+	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
+	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+};
+
+export type UserUncheckedCreateWithoutApprovalsWithdrawnInput = {
+	id?: string;
+	email: string;
+	name?: string | null;
+	emailVerified?: boolean;
+	image?: string | null;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	isAdmin?: boolean;
+	calendarFeedVersion?: number;
+	homeOrgId?: string | null;
+	sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput;
+	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
+	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
+	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
+	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
+	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
+	transactions?: Prisma.AssetTransactionUncheckedCreateNestedManyWithoutUserInput;
+	crewAssignments?: Prisma.ProductionCrewUncheckedCreateNestedManyWithoutUserInput;
+	cancelledProductions?: Prisma.ProductionUncheckedCreateNestedManyWithoutCancelledByInput;
+	stocktakesStarted?: Prisma.StocktakeUncheckedCreateNestedManyWithoutCreatedByInput;
+	stocktakesClosed?: Prisma.StocktakeUncheckedCreateNestedManyWithoutClosedByInput;
+	stocktakeFinds?: Prisma.StocktakeItemUncheckedCreateNestedManyWithoutFoundByInput;
+	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutUserInput;
+	stocktakeEvents?: Prisma.StocktakeEventUncheckedCreateNestedManyWithoutUserInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceUncheckedCreateNestedManyWithoutUserInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionUncheckedCreateNestedManyWithoutCreatedByInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
+	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
+	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
+	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
+	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
+	loanRequests?: Prisma.LoanRequestUncheckedCreateNestedManyWithoutRequestedByInput;
+	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
+	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
+	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+};
+
+export type UserCreateOrConnectWithoutApprovalsWithdrawnInput = {
+	where: Prisma.UserWhereUniqueInput;
+	create: Prisma.XOR<
+		Prisma.UserCreateWithoutApprovalsWithdrawnInput,
+		Prisma.UserUncheckedCreateWithoutApprovalsWithdrawnInput
+	>;
 };
 
 export type UserCreateWithoutItemsReceivedInput = {
@@ -3162,6 +3319,7 @@ export type UserCreateWithoutItemsReceivedInput = {
 	rentalTermsVersions?: Prisma.RentalTermsVersionCreateNestedManyWithoutCreatedByInput;
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -3201,6 +3359,7 @@ export type UserUncheckedCreateWithoutItemsReceivedInput = {
 	rentalTermsVersions?: Prisma.RentalTermsVersionUncheckedCreateNestedManyWithoutCreatedByInput;
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -3248,6 +3407,7 @@ export type UserCreateWithoutReturnsReportedInput = {
 	rentalTermsVersions?: Prisma.RentalTermsVersionCreateNestedManyWithoutCreatedByInput;
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -3287,6 +3447,7 @@ export type UserUncheckedCreateWithoutReturnsReportedInput = {
 	rentalTermsVersions?: Prisma.RentalTermsVersionUncheckedCreateNestedManyWithoutCreatedByInput;
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -3302,6 +3463,106 @@ export type UserCreateOrConnectWithoutReturnsReportedInput = {
 		Prisma.UserCreateWithoutReturnsReportedInput,
 		Prisma.UserUncheckedCreateWithoutReturnsReportedInput
 	>;
+};
+
+export type UserUpsertWithoutApprovalsWithdrawnInput = {
+	update: Prisma.XOR<
+		Prisma.UserUpdateWithoutApprovalsWithdrawnInput,
+		Prisma.UserUncheckedUpdateWithoutApprovalsWithdrawnInput
+	>;
+	create: Prisma.XOR<
+		Prisma.UserCreateWithoutApprovalsWithdrawnInput,
+		Prisma.UserUncheckedCreateWithoutApprovalsWithdrawnInput
+	>;
+	where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutApprovalsWithdrawnInput = {
+	where?: Prisma.UserWhereInput;
+	data: Prisma.XOR<
+		Prisma.UserUpdateWithoutApprovalsWithdrawnInput,
+		Prisma.UserUncheckedUpdateWithoutApprovalsWithdrawnInput
+	>;
+};
+
+export type UserUpdateWithoutApprovalsWithdrawnInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	email?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	calendarFeedVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+	sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput;
+	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
+	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
+	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
+	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
+	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
+	memberships?: Prisma.OrgMembershipUpdateManyWithoutUserNestedInput;
+	transactions?: Prisma.AssetTransactionUpdateManyWithoutUserNestedInput;
+	crewAssignments?: Prisma.ProductionCrewUpdateManyWithoutUserNestedInput;
+	cancelledProductions?: Prisma.ProductionUpdateManyWithoutCancelledByNestedInput;
+	stocktakesStarted?: Prisma.StocktakeUpdateManyWithoutCreatedByNestedInput;
+	stocktakesClosed?: Prisma.StocktakeUpdateManyWithoutClosedByNestedInput;
+	stocktakeFinds?: Prisma.StocktakeItemUpdateManyWithoutFoundByNestedInput;
+	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutUserNestedInput;
+	stocktakeEvents?: Prisma.StocktakeEventUpdateManyWithoutUserNestedInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceUpdateManyWithoutUserNestedInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionUpdateManyWithoutCreatedByNestedInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
+	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
+	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
+	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
+	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
+	loanRequests?: Prisma.LoanRequestUpdateManyWithoutRequestedByNestedInput;
+	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
+	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
+	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutApprovalsWithdrawnInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	email?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	calendarFeedVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+	homeOrgId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput;
+	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
+	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
+	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
+	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
+	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
+	transactions?: Prisma.AssetTransactionUncheckedUpdateManyWithoutUserNestedInput;
+	crewAssignments?: Prisma.ProductionCrewUncheckedUpdateManyWithoutUserNestedInput;
+	cancelledProductions?: Prisma.ProductionUncheckedUpdateManyWithoutCancelledByNestedInput;
+	stocktakesStarted?: Prisma.StocktakeUncheckedUpdateManyWithoutCreatedByNestedInput;
+	stocktakesClosed?: Prisma.StocktakeUncheckedUpdateManyWithoutClosedByNestedInput;
+	stocktakeFinds?: Prisma.StocktakeItemUncheckedUpdateManyWithoutFoundByNestedInput;
+	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutUserNestedInput;
+	stocktakeEvents?: Prisma.StocktakeEventUncheckedUpdateManyWithoutUserNestedInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionUncheckedUpdateManyWithoutCreatedByNestedInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
+	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
+	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
+	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
+	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
+	loanRequests?: Prisma.LoanRequestUncheckedUpdateManyWithoutRequestedByNestedInput;
+	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
+	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
+	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
 };
 
 export type UserUpsertWithoutItemsReceivedInput = {
@@ -3354,6 +3615,7 @@ export type UserUpdateWithoutItemsReceivedInput = {
 	rentalTermsVersions?: Prisma.RentalTermsVersionUpdateManyWithoutCreatedByNestedInput;
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -3393,6 +3655,7 @@ export type UserUncheckedUpdateWithoutItemsReceivedInput = {
 	rentalTermsVersions?: Prisma.RentalTermsVersionUncheckedUpdateManyWithoutCreatedByNestedInput;
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -3452,6 +3715,7 @@ export type UserUpdateWithoutReturnsReportedInput = {
 	rentalTermsVersions?: Prisma.RentalTermsVersionUpdateManyWithoutCreatedByNestedInput;
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -3491,6 +3755,7 @@ export type UserUncheckedUpdateWithoutReturnsReportedInput = {
 	rentalTermsVersions?: Prisma.RentalTermsVersionUncheckedUpdateManyWithoutCreatedByNestedInput;
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -3531,6 +3796,7 @@ export type UserCreateWithoutLoanRequestsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -3570,6 +3836,7 @@ export type UserUncheckedCreateWithoutLoanRequestsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -3637,6 +3904,7 @@ export type UserUpdateWithoutLoanRequestsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -3676,6 +3944,7 @@ export type UserUncheckedUpdateWithoutLoanRequestsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -3714,6 +3983,7 @@ export type UserCreateWithoutRentalTermsVersionsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -3753,6 +4023,7 @@ export type UserUncheckedCreateWithoutRentalTermsVersionsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -3820,6 +4091,7 @@ export type UserUpdateWithoutRentalTermsVersionsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -3859,6 +4131,7 @@ export type UserUncheckedUpdateWithoutRentalTermsVersionsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -3898,6 +4171,7 @@ export type UserCreateWithoutRentalTermsAcceptancesInput = {
 	rentalTermsVersions?: Prisma.RentalTermsVersionCreateNestedManyWithoutCreatedByInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -3937,6 +4211,7 @@ export type UserUncheckedCreateWithoutRentalTermsAcceptancesInput = {
 	rentalTermsVersions?: Prisma.RentalTermsVersionUncheckedCreateNestedManyWithoutCreatedByInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -4004,6 +4279,7 @@ export type UserUpdateWithoutRentalTermsAcceptancesInput = {
 	rentalTermsVersions?: Prisma.RentalTermsVersionUpdateManyWithoutCreatedByNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -4043,6 +4319,7 @@ export type UserUncheckedUpdateWithoutRentalTermsAcceptancesInput = {
 	rentalTermsVersions?: Prisma.RentalTermsVersionUncheckedUpdateManyWithoutCreatedByNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -4083,6 +4360,7 @@ export type UserCreateWithoutChecksStartedInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
 	loanRequests?: Prisma.LoanRequestCreateNestedManyWithoutRequestedByInput;
@@ -4122,6 +4400,7 @@ export type UserUncheckedCreateWithoutChecksStartedInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
 	loanRequests?: Prisma.LoanRequestUncheckedCreateNestedManyWithoutRequestedByInput;
@@ -4169,6 +4448,7 @@ export type UserCreateWithoutChecksClosedInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
 	loanRequests?: Prisma.LoanRequestCreateNestedManyWithoutRequestedByInput;
@@ -4208,6 +4488,7 @@ export type UserUncheckedCreateWithoutChecksClosedInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
 	loanRequests?: Prisma.LoanRequestUncheckedCreateNestedManyWithoutRequestedByInput;
@@ -4275,6 +4556,7 @@ export type UserUpdateWithoutChecksStartedInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
 	loanRequests?: Prisma.LoanRequestUpdateManyWithoutRequestedByNestedInput;
@@ -4314,6 +4596,7 @@ export type UserUncheckedUpdateWithoutChecksStartedInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
 	loanRequests?: Prisma.LoanRequestUncheckedUpdateManyWithoutRequestedByNestedInput;
@@ -4373,6 +4656,7 @@ export type UserUpdateWithoutChecksClosedInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
 	loanRequests?: Prisma.LoanRequestUpdateManyWithoutRequestedByNestedInput;
@@ -4412,6 +4696,7 @@ export type UserUncheckedUpdateWithoutChecksClosedInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
 	loanRequests?: Prisma.LoanRequestUncheckedUpdateManyWithoutRequestedByNestedInput;
@@ -4451,6 +4736,7 @@ export type UserCreateWithoutCheckTicksInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	loanRequests?: Prisma.LoanRequestCreateNestedManyWithoutRequestedByInput;
@@ -4490,6 +4776,7 @@ export type UserUncheckedCreateWithoutCheckTicksInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	loanRequests?: Prisma.LoanRequestUncheckedCreateNestedManyWithoutRequestedByInput;
@@ -4557,6 +4844,7 @@ export type UserUpdateWithoutCheckTicksInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	loanRequests?: Prisma.LoanRequestUpdateManyWithoutRequestedByNestedInput;
@@ -4596,6 +4884,7 @@ export type UserUncheckedUpdateWithoutCheckTicksInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	loanRequests?: Prisma.LoanRequestUncheckedUpdateManyWithoutRequestedByNestedInput;
@@ -4634,6 +4923,7 @@ export type UserCreateWithoutCrewAssignmentsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -4673,6 +4963,7 @@ export type UserUncheckedCreateWithoutCrewAssignmentsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -4740,6 +5031,7 @@ export type UserUpdateWithoutCrewAssignmentsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -4779,6 +5071,7 @@ export type UserUncheckedUpdateWithoutCrewAssignmentsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -4818,6 +5111,7 @@ export type UserCreateWithoutTransactionsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -4857,6 +5151,7 @@ export type UserUncheckedCreateWithoutTransactionsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -4924,6 +5219,7 @@ export type UserUpdateWithoutTransactionsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -4963,6 +5259,7 @@ export type UserUncheckedUpdateWithoutTransactionsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -5003,6 +5300,7 @@ export type UserCreateWithoutInspectionsRecordedInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -5042,6 +5340,7 @@ export type UserUncheckedCreateWithoutInspectionsRecordedInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -5109,6 +5408,7 @@ export type UserUpdateWithoutInspectionsRecordedInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -5148,6 +5448,7 @@ export type UserUncheckedUpdateWithoutInspectionsRecordedInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -5186,6 +5487,7 @@ export type UserCreateWithoutCatalogTransactionsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -5225,6 +5527,7 @@ export type UserUncheckedCreateWithoutCatalogTransactionsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -5292,6 +5595,7 @@ export type UserUpdateWithoutCatalogTransactionsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -5331,6 +5635,7 @@ export type UserUncheckedUpdateWithoutCatalogTransactionsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -5370,6 +5675,7 @@ export type UserCreateWithoutStocktakesStartedInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -5409,6 +5715,7 @@ export type UserUncheckedCreateWithoutStocktakesStartedInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -5456,6 +5763,7 @@ export type UserCreateWithoutStocktakesClosedInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -5495,6 +5803,7 @@ export type UserUncheckedCreateWithoutStocktakesClosedInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -5562,6 +5871,7 @@ export type UserUpdateWithoutStocktakesStartedInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -5601,6 +5911,7 @@ export type UserUncheckedUpdateWithoutStocktakesStartedInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -5660,6 +5971,7 @@ export type UserUpdateWithoutStocktakesClosedInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -5699,6 +6011,7 @@ export type UserUncheckedUpdateWithoutStocktakesClosedInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -5738,6 +6051,7 @@ export type UserCreateWithoutStocktakeFindsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -5777,6 +6091,7 @@ export type UserUncheckedCreateWithoutStocktakeFindsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -5844,6 +6159,7 @@ export type UserUpdateWithoutStocktakeFindsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -5883,6 +6199,7 @@ export type UserUncheckedUpdateWithoutStocktakeFindsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -5922,6 +6239,7 @@ export type UserCreateWithoutStocktakeCountsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -5961,6 +6279,7 @@ export type UserUncheckedCreateWithoutStocktakeCountsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -6028,6 +6347,7 @@ export type UserUpdateWithoutStocktakeCountsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -6067,6 +6387,7 @@ export type UserUncheckedUpdateWithoutStocktakeCountsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -6106,6 +6427,7 @@ export type UserCreateWithoutStocktakeEventsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -6145,6 +6467,7 @@ export type UserUncheckedCreateWithoutStocktakeEventsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -6212,6 +6535,7 @@ export type UserUpdateWithoutStocktakeEventsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -6251,6 +6575,7 @@ export type UserUncheckedUpdateWithoutStocktakeEventsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -6290,6 +6615,7 @@ export type UserCreateWithoutProductDocumentsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -6329,6 +6655,7 @@ export type UserUncheckedCreateWithoutProductDocumentsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -6396,6 +6723,7 @@ export type UserUpdateWithoutProductDocumentsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -6435,6 +6763,7 @@ export type UserUncheckedUpdateWithoutProductDocumentsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -6475,6 +6804,7 @@ export type UserCreateWithoutBillingDismissalsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
@@ -6514,6 +6844,7 @@ export type UserUncheckedCreateWithoutBillingDismissalsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
 	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
@@ -6581,6 +6912,7 @@ export type UserUpdateWithoutBillingDismissalsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -6620,6 +6952,7 @@ export type UserUncheckedUpdateWithoutBillingDismissalsInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -6670,6 +7003,7 @@ export type UserUpdateWithoutHomeOrgInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
@@ -6709,6 +7043,7 @@ export type UserUncheckedUpdateWithoutHomeOrgInput = {
 	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
 	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
 	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
 	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
 	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
 	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
@@ -6755,6 +7090,7 @@ export type UserCountOutputType = {
 	rentalTermsAcceptances: number;
 	itemsReceived: number;
 	returnsReported: number;
+	approvalsWithdrawn: number;
 	checksStarted: number;
 	checksClosed: number;
 	checkTicks: number;
@@ -6787,6 +7123,7 @@ export type UserCountOutputTypeSelect<
 	rentalTermsAcceptances?: boolean | UserCountOutputTypeCountRentalTermsAcceptancesArgs;
 	itemsReceived?: boolean | UserCountOutputTypeCountItemsReceivedArgs;
 	returnsReported?: boolean | UserCountOutputTypeCountReturnsReportedArgs;
+	approvalsWithdrawn?: boolean | UserCountOutputTypeCountApprovalsWithdrawnArgs;
 	checksStarted?: boolean | UserCountOutputTypeCountChecksStartedArgs;
 	checksClosed?: boolean | UserCountOutputTypeCountChecksClosedArgs;
 	checkTicks?: boolean | UserCountOutputTypeCountCheckTicksArgs;
@@ -6991,6 +7328,15 @@ export type UserCountOutputTypeCountReturnsReportedArgs<
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountApprovalsWithdrawnArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	where?: Prisma.ProductionItemWhereInput;
+};
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountChecksStartedArgs<
 	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
 > = {
@@ -7086,6 +7432,7 @@ export type UserSelect<
 		rentalTermsAcceptances?: boolean | Prisma.User$rentalTermsAcceptancesArgs<ExtArgs>;
 		itemsReceived?: boolean | Prisma.User$itemsReceivedArgs<ExtArgs>;
 		returnsReported?: boolean | Prisma.User$returnsReportedArgs<ExtArgs>;
+		approvalsWithdrawn?: boolean | Prisma.User$approvalsWithdrawnArgs<ExtArgs>;
 		checksStarted?: boolean | Prisma.User$checksStartedArgs<ExtArgs>;
 		checksClosed?: boolean | Prisma.User$checksClosedArgs<ExtArgs>;
 		checkTicks?: boolean | Prisma.User$checkTicksArgs<ExtArgs>;
@@ -7188,6 +7535,7 @@ export type UserInclude<
 	rentalTermsAcceptances?: boolean | Prisma.User$rentalTermsAcceptancesArgs<ExtArgs>;
 	itemsReceived?: boolean | Prisma.User$itemsReceivedArgs<ExtArgs>;
 	returnsReported?: boolean | Prisma.User$returnsReportedArgs<ExtArgs>;
+	approvalsWithdrawn?: boolean | Prisma.User$approvalsWithdrawnArgs<ExtArgs>;
 	checksStarted?: boolean | Prisma.User$checksStartedArgs<ExtArgs>;
 	checksClosed?: boolean | Prisma.User$checksClosedArgs<ExtArgs>;
 	checkTicks?: boolean | Prisma.User$checkTicksArgs<ExtArgs>;
@@ -7234,6 +7582,7 @@ export type $UserPayload<
 		rentalTermsAcceptances: Prisma.$RentalTermsAcceptancePayload<ExtArgs>[];
 		itemsReceived: Prisma.$ProductionItemPayload<ExtArgs>[];
 		returnsReported: Prisma.$ProductionItemPayload<ExtArgs>[];
+		approvalsWithdrawn: Prisma.$ProductionItemPayload<ExtArgs>[];
 		checksStarted: Prisma.$ProductionCheckPayload<ExtArgs>[];
 		checksClosed: Prisma.$ProductionCheckPayload<ExtArgs>[];
 		checkTicks: Prisma.$ProductionCheckTickPayload<ExtArgs>[];
@@ -7988,6 +8337,17 @@ export interface Prisma__UserClient<
 	>;
 	returnsReported<T extends Prisma.User$returnsReportedArgs<ExtArgs> = {}>(
 		args?: Prisma.Subset<T, Prisma.User$returnsReportedArgs<ExtArgs>>
+	): Prisma.PrismaPromise<
+		| runtime.Types.Result.GetResult<
+				Prisma.$ProductionItemPayload<ExtArgs>,
+				T,
+				'findMany',
+				GlobalOmitOptions
+		  >
+		| Null
+	>;
+	approvalsWithdrawn<T extends Prisma.User$approvalsWithdrawnArgs<ExtArgs> = {}>(
+		args?: Prisma.Subset<T, Prisma.User$approvalsWithdrawnArgs<ExtArgs>>
 	): Prisma.PrismaPromise<
 		| runtime.Types.Result.GetResult<
 				Prisma.$ProductionItemPayload<ExtArgs>,
@@ -9079,6 +9439,33 @@ export type User$itemsReceivedArgs<
  * User.returnsReported
  */
 export type User$returnsReportedArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	/**
+	 * Select specific fields to fetch from the ProductionItem
+	 */
+	select?: Prisma.ProductionItemSelect<ExtArgs> | null;
+	/**
+	 * Omit specific fields from the ProductionItem
+	 */
+	omit?: Prisma.ProductionItemOmit<ExtArgs> | null;
+	/**
+	 * Choose, which related nodes to fetch as well
+	 */
+	include?: Prisma.ProductionItemInclude<ExtArgs> | null;
+	where?: Prisma.ProductionItemWhereInput;
+	orderBy?:
+		Prisma.ProductionItemOrderByWithRelationInput | Prisma.ProductionItemOrderByWithRelationInput[];
+	cursor?: Prisma.ProductionItemWhereUniqueInput;
+	take?: number;
+	skip?: number;
+	distinct?: Prisma.ProductionItemScalarFieldEnum | Prisma.ProductionItemScalarFieldEnum[];
+};
+
+/**
+ * User.approvalsWithdrawn
+ */
+export type User$approvalsWithdrawnArgs<
 	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
 > = {
 	/**

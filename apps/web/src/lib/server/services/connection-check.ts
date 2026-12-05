@@ -244,7 +244,7 @@ export function checkConnections(
 }
 
 /** Statuses that will not be on site — the rest all count, drafts included. */
-const OFF_THE_LIST = ['DECLINED', 'CANCELLED'];
+const OFF_THE_LIST = ['DECLINED', 'CANCELLED', 'WITHDRAWN'];
 
 /** Loads a production's units and runs `checkConnections` over them. */
 export async function productionConnectionCheck(productionId: string): Promise<ConnectionCheck> {

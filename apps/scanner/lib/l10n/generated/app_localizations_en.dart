@@ -450,6 +450,9 @@ class SEn extends S {
   String get actionDeclined => 'Declined';
 
   @override
+  String get actionApprovalWithdrawn => 'Approval withdrawn';
+
+  @override
   String get actionBookingCancelled => 'Released';
 
   @override

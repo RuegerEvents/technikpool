@@ -336,6 +336,14 @@ export function messageForErrorCode(code: AppErrorCode, params: ErrorParams = []
 			return `Agree to the rental terms of ${p0} before you ask to borrow from them.`;
 		case 'rental_terms_empty':
 			return 'The rental terms cannot be empty. Switch them off instead.';
+		case 'withdraw_forbidden':
+			return 'You need admin rights in the organization that owns these units to withdraw their approval.';
+		case 'withdraw_own_unit':
+			return 'These units belong to this production’s own organization. Remove them from the list instead.';
+		case 'withdrawal_reason_required':
+			return 'Say why you are withdrawing the approval.';
+		case 'nothing_to_withdraw':
+			return 'None of these units is approved and still on the shelf any more — what has been handed out has to come back first.';
 		case 'booking_not_pending':
 			return 'This request is no longer open — it was withdrawn or has already been answered.';
 		case 'pack_not_a_case':

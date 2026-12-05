@@ -78,6 +78,14 @@ export type DeclinedData = {
 	productionName: string;
 };
 
+/** Its lender took back the approval it had given this production, before it went out. */
+export type ApprovalWithdrawnData = {
+	type: 'APPROVAL_WITHDRAWN';
+	productionId: string;
+	productionName: string;
+	reason: string;
+};
+
 /** The production this unit was requested for or booked to was cancelled, which freed it. */
 export type BookingCancelledData = {
 	type: 'BOOKING_CANCELLED';
@@ -279,6 +287,7 @@ export type TransactionData =
 	| AddedToProductionData
 	| ApprovedData
 	| DeclinedData
+	| ApprovalWithdrawnData
 	| BookingCancelledData
 	| BookingReplacedData
 	| SwappedData

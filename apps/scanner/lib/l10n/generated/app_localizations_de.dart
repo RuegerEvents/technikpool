@@ -451,6 +451,9 @@ class SDe extends S {
   String get actionDeclined => 'Abgelehnt';
 
   @override
+  String get actionApprovalWithdrawn => 'Zusage zurückgezogen';
+
+  @override
   String get actionBookingCancelled => 'Freigegeben';
 
   @override

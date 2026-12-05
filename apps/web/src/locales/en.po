@@ -8329,6 +8329,7 @@ msgid "Customer called off the event"
 msgstr "Customer called off the event"
 
 #: src/routes/productions/[id]/production-detail.svelte
+#: src/routes/productions/[id]/withdraw-approval-dialog.svelte
 msgid "Reason *"
 msgstr "Reason *"
 
@@ -11181,6 +11182,7 @@ msgstr "Hold the label inside the frame."
 #: src/routes/+page.svelte
 #: src/routes/approval-request-modal.svelte
 #: src/routes/productions/[id]/loan-request-modal.svelte
+#: src/routes/productions/[id]/production-detail.svelte
 msgid "# device"
 msgid_plural "# devices"
 msgstr[0] "# device"
@@ -15035,3 +15037,99 @@ msgstr "· with the unit it was attached to"
 #: src/routes/assets/[id]/asset-detail.svelte
 msgid "Taken out of bundle <0/> <1/>"
 msgstr "Taken out of bundle <0/> <1/>"
+
+#: src/lib/error-messages.svelte.ts
+msgid "You need admin rights in the organization that owns these units to withdraw their approval."
+msgstr "You need admin rights in the organization that owns these units to withdraw their approval."
+
+#: src/lib/error-messages.svelte.ts
+msgid "These units belong to this production’s own organization. Remove them from the list instead."
+msgstr "These units belong to this production’s own organization. Remove them from the list instead."
+
+#: src/lib/error-messages.svelte.ts
+msgid "Say why you are withdrawing the approval."
+msgstr "Say why you are withdrawing the approval."
+
+#: src/lib/error-messages.svelte.ts
+msgid "None of these units is approved and still on the shelf any more — what has been handed out has to come back first."
+msgstr "None of these units is approved and still on the shelf any more — what has been handed out has to come back first."
+
+#: src/routes/assets/[id]/asset-detail.svelte
+msgid "Approval withdrawn for <0/> <1/>"
+msgstr "Approval withdrawn for <0/> <1/>"
+
+#: src/routes/productions/[id]/production-detail.svelte
+msgid "Declined"
+msgstr "Declined"
+
+#: src/routes/productions/[id]/production-detail.svelte
+msgid "Approval withdrawn"
+msgstr "Approval withdrawn"
+
+#. 0: day; 1: item.withdrawalReason
+#: src/routes/productions/[id]/production-detail.svelte
+msgid "Withdrawn on {0}: {1}"
+msgstr "Withdrawn on {0}: {1}"
+
+#. 0: day
+#: src/routes/productions/[id]/production-detail.svelte
+msgid "Withdrawn on {0}"
+msgstr "Withdrawn on {0}"
+
+#~ msgid "{0} withdrew its approval for {1} on {2}"
+#~ msgstr "{0} withdrew its approval for {1} on {2}"
+
+#~ msgid "They are no longer held for this production."
+#~ msgstr "They are no longer held for this production."
+
+#: src/routes/productions/[id]/withdraw-approval-dialog.svelte
+msgid "Approval withdrawn for # unit"
+msgid_plural "Approval withdrawn for # units"
+msgstr[0] "Approval withdrawn for # unit"
+msgstr[1] "Approval withdrawn for # units"
+
+#. 0: toWithdraw.length
+#: src/routes/productions/[id]/selection-actions.svelte
+msgid "Withdraw approval ({0})"
+msgstr "Withdraw approval ({0})"
+
+#: src/routes/productions/[id]/withdraw-approval-dialog.svelte
+#: src/routes/productions/[id]/withdraw-approval-dialog.svelte
+msgid "Withdraw approval"
+msgstr "Withdraw approval"
+
+#: src/routes/productions/[id]/withdraw-approval-dialog.svelte
+msgid "# approved unit is no longer held for this production."
+msgid_plural "# approved units are no longer held for this production."
+msgstr[0] "# approved unit is no longer held for this production."
+msgstr[1] "# approved units are no longer held for this production."
+
+#: src/routes/productions/[id]/withdraw-approval-dialog.svelte
+msgid "We no longer work together"
+msgstr "We no longer work together"
+
+#. 0: plural(itemIds.length, [ '# approved unit is no longer held for this production.', '# approved units are no longer held for this production.' ])
+#: src/routes/productions/[id]/withdraw-approval-dialog.svelte
+msgid "{0} The borrowing organization is told by email, with your reason."
+msgstr "{0} The borrowing organization is told by email, with your reason."
+
+#: src/routes/productions/[id]/withdraw-approval-dialog.svelte
+msgid "Withdrawing…"
+msgstr "Withdrawing…"
+
+#: src/routes/productions/[id]/withdraw-approval-dialog.svelte
+msgid "Keep approval"
+msgstr "Keep approval"
+
+#. 0: withdrawal.lender; 1: plural(withdrawal.count, [ '# device', '# devices' ]); 2: withdrawal.at.toLocaleDateString('de-DE')
+#: src/routes/productions/[id]/production-detail.svelte
+msgid "{0} withdrew its approval for {1} on {2}<0/>"
+msgstr "{0} withdrew its approval for {1} on {2}<0/>"
+
+#: src/routes/productions/[id]/production-detail.svelte
+msgid "Hide withdrawn devices"
+msgstr "Hide withdrawn devices"
+
+#: src/routes/productions/[id]/production-detail.svelte
+msgid "Show withdrawn devices"
+msgstr "Show withdrawn devices"

@@ -8,6 +8,7 @@ import { appBaseUrl } from '#lib/server/app-url.js';
 import { bookingReviewedEmail } from '#lib/server/emails/booking-reviewed.js';
 import { addedAsCrewEmail } from '#lib/server/emails/added-as-crew.js';
 import { productionCancelledEmail } from '#lib/server/emails/production-cancelled.js';
+import { approvalWithdrawnEmail } from '#lib/server/emails/approval-withdrawn.js';
 import * as v from 'valibot';
 import { ORG_SUMMARY_SELECT } from '#lib/server/services/org-summary.js';
 import {
@@ -44,6 +45,7 @@ import { getLoanRentalTerms } from './rental-terms.remote';
 import { acceptLenderTerms } from '#lib/server/services/rental-terms.js';
 import type {
 	AddedToProductionData,
+	ApprovalWithdrawnData,
 	BookingCancelledData,
 	RequestedData
 } from '#lib/types/asset-transaction.js';
@@ -141,6 +143,7 @@ export const getProductions = query(v.optional(v.string()), async (organizationI
 					.filter(
 						(item) =>
 							item.status !== 'DECLINED' &&
+							item.status !== 'WITHDRAWN' &&
 							item.status !== 'DRAFT' &&
 							item.asset.organizationId !== production.organizationId &&
 							lenders.has(item.asset.organizationId)
@@ -1235,6 +1238,177 @@ export const approveProductionItems = command(
 export const declineProductionItems = command(v.array(v.string()), (itemIds: string[]) =>
 	reviewProductionItems(itemIds, 'DECLINED')
 );
+
+/**
+ * A lender takes back units it approved for another org's production, before
+ * they went out: they become WITHDRAWN, with who, when and why on the booking
+ * and in each unit's history, and the borrower's OWNER/ADMIN members are told.
+ * Takes the same ADMIN+ of the owning org as approving did. Accessories booked
+ * with a unit go with it. What is out already has to come back first, and the
+ * production's own units are removed, not withdrawn.
+ */
+export const withdrawProductionApprovals = command(
+	v.object({ itemIds: v.array(v.string()), reason: v.string() }),
+	async ({ itemIds, reason: given }) => {
+		const user = await requireAuth();
+		const reason = given.trim();
+		if (!reason) appError(400, 'withdrawal_reason_required');
+
+		const requested = await prisma.productionItem.findMany({
+			where: { id: { in: itemIds } },
+			select: {
+				productionId: true,
+				production: { select: { organizationId: true } },
+				asset: { select: { organizationId: true } }
+			}
+		});
+		if (requested.some((item) => item.asset.organizationId === item.production.organizationId)) {
+			appError(409, 'withdraw_own_unit');
+		}
+		for (const orgId of new Set(requested.map((item) => item.asset.organizationId))) {
+			await requireOrgInventory(orgId, 'withdraw_forbidden');
+		}
+		const productionIds = [...new Set(requested.map((item) => item.productionId))].sort();
+
+		const withdrawn = await prisma.$transaction(async (tx) => {
+			for (const id of productionIds) {
+				await tx.$queryRaw`SELECT 1 FROM "Production" WHERE id = ${id} FOR UPDATE`;
+			}
+			// Read again under the lock: a unit handed out meanwhile is no longer
+			// the lender's to take back here.
+			const chosen = await tx.productionItem.findMany({
+				where: { id: { in: itemIds }, status: 'APPROVED' },
+				select: { id: true, productionId: true, assetId: true }
+			});
+			const accessories =
+				chosen.length === 0
+					? []
+					: await tx.productionItem.findMany({
+							where: {
+								status: 'APPROVED',
+								OR: chosen.map((item) => ({
+									productionId: item.productionId,
+									sourceParentAssetId: item.assetId
+								}))
+							},
+							select: { id: true }
+						});
+			const ids = [...new Set([...chosen, ...accessories].map((item) => item.id))];
+			if (ids.length === 0) return [];
+
+			await tx.productionItem.updateMany({
+				where: { id: { in: ids } },
+				data: {
+					status: 'WITHDRAWN',
+					withdrawnAt: new Date(),
+					withdrawnById: user.id,
+					withdrawalReason: reason
+				}
+			});
+			const items = await tx.productionItem.findMany({
+				where: { id: { in: ids } },
+				select: {
+					assetId: true,
+					productionId: true,
+					sourceParentAssetId: true,
+					production: { select: { name: true, organizationId: true } },
+					asset: {
+						select: { organizationId: true, product: { select: { name: true } } }
+					}
+				}
+			});
+			await tx.assetTransaction.createMany({
+				data: items.map((item) => ({
+					assetId: item.assetId,
+					userId: user.id,
+					productionId: item.productionId,
+					action: 'APPROVAL_WITHDRAWN',
+					data: {
+						type: 'APPROVAL_WITHDRAWN',
+						productionId: item.productionId,
+						productionName: item.production.name,
+						reason
+					} satisfies ApprovalWithdrawnData
+				}))
+			});
+			return items;
+		});
+
+		if (withdrawn.length === 0) appError(409, 'nothing_to_withdraw');
+
+		const notices = new Map<string, typeof withdrawn>();
+		for (const item of withdrawn) {
+			const key = `${item.productionId}:${item.asset.organizationId}`;
+			notices.set(key, [...(notices.get(key) ?? []), item]);
+		}
+		for (const items of notices.values()) {
+			await notifyApprovalWithdrawn(items, reason);
+		}
+
+		// Withdrawing ends the lender's part, and with it their way in.
+		const stillVisible = await visibleProductionIds(user.id, productionIds);
+		for (const id of stillVisible) await refreshProduction(id);
+		await getAwaitingApprovals().refresh();
+		return {
+			withdrawn: withdrawn.filter((item) => !item.sourceParentAssetId).length,
+			stillVisible: productionIds.every((id) => stillVisible.includes(id))
+		};
+	}
+);
+
+async function notifyApprovalWithdrawn(
+	items: {
+		productionId: string;
+		sourceParentAssetId: string | null;
+		production: { name: string; organizationId: string };
+		asset: { organizationId: string; product: { name: string } };
+	}[],
+	reason: string
+) {
+	const [first] = items;
+	try {
+		const [ownerOrg, recipients] = await Promise.all([
+			prisma.organization.findUniqueOrThrow({
+				where: { id: first.asset.organizationId },
+				select: { name: true }
+			}),
+			prisma.orgMembership.findMany({
+				where: {
+					organizationId: first.production.organizationId,
+					role: { in: ['OWNER', 'ADMIN'] }
+				},
+				include: { user: { select: { email: true, name: true } } }
+			})
+		]);
+		// Accessories follow their unit and would only repeat it.
+		const counts = new Map<string, number>();
+		for (const item of items) {
+			if (item.sourceParentAssetId) continue;
+			counts.set(item.asset.product.name, (counts.get(item.asset.product.name) ?? 0) + 1);
+		}
+		const withdrawn = [...counts]
+			.map(([productName, count]) => ({ productName, count }))
+			.sort((a, b) => naturalCompare(a.productName, b.productName));
+		await Promise.all(
+			recipients.map((membership) => {
+				const { subject, html, text } = approvalWithdrawnEmail({
+					name: membership.user.name,
+					ownerOrgName: ownerOrg.name,
+					productionName: first.production.name,
+					withdrawn,
+					reason,
+					url: `${appBaseUrl}/productions/${first.productionId}`
+				});
+				return sendMail({ to: membership.user.email, subject, html, text });
+			})
+		);
+	} catch (err) {
+		console.error(
+			`Failed to send approval-withdrawn email for production ${first.productionId}:`,
+			err
+		);
+	}
+}
 
 export const getPendingApprovals = query(v.string(), async (organizationId: string) => {
 	const user = await requireOrgInventory(organizationId);
