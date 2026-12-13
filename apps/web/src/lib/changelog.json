@@ -1,5 +1,17 @@
 [
 	{
+		"version": "0.43.1",
+		"date": "2026-12-14",
+		"en": [
+			"AI assistants can now read long inventory and equipment value lists page by page over MCP. Previously, a large response could end halfway through a product.",
+			"Assistants can also list just the products missing a net purchase price. A price of €0 counts as set."
+		],
+		"de": [
+			"KI-Assistenten können lange Bestands- und Wertelisten über MCP jetzt Seite für Seite abrufen. Bisher brachen große Antworten teils mitten in einem Produkteintrag ab.",
+			"KI-Assistenten können gezielt Produkte ohne Netto-Kaufpreis abfragen. Ein eingetragener Preis von 0 € zählt als vorhandener Preis."
+		]
+	},
+	{
 		"version": "0.43.0",
 		"date": "2026-12-13",
 		"en": [

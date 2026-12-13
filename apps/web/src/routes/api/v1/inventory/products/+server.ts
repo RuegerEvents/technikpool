@@ -124,7 +124,9 @@ export const GET: RequestHandler = ({ locals, url }) =>
 			.sort(
 				(a, b) =>
 					naturalCompare(a.product.name, b.product.name) ||
-					naturalCompare(a.organizationName, b.organizationName)
+					naturalCompare(a.organizationName, b.organizationName) ||
+					a.product.id.localeCompare(b.product.id) ||
+					a.organizationId.localeCompare(b.organizationId)
 			);
 		return Response.json(body);
 	});

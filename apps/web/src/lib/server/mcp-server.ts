@@ -1,5 +1,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
+import type { Schemas } from './api';
+import { failure, pageInputs, readResult, text } from './mcp-results';
 import { openApiSpec, type OpenApiOperation } from './openapi-spec';
 
 // Technikpool's MCP server: a few tools for what an assistant does often, plus
@@ -20,22 +22,17 @@ const INSTRUCTIONS = `Technikpool is an equipment and asset management app for e
 
 You act as the signed-in user, with exactly their rights; a 403 is final. Start with whoami for the user's organizations and roles. For anything without its own tool, find the endpoint with api_reference and call it with api_request.
 
+Large lists have mcpPage.total and mcpPage.nextCursor. Repeat the same tool with that cursor argument until mcpPage.nextCursor is null. Bare arrays become { items, mcpPage }. For api_request, finish these pages before using any REST nextCursor in the path.
+
 Writes change real data that others see and that is logged. Before writing, tell the user what will change and get their confirmation; for many items, show the list first. Prices are net EUR per unit (today's new price, used as the insured new value).`;
 
-const MAX_CHARS = 60_000;
-
-function text(value: unknown) {
-	let out = typeof value === 'string' ? value : JSON.stringify(value, null, 1);
-	if (out.length > MAX_CHARS) {
-		out = `${out.slice(0, MAX_CHARS)}\n… cut at ${MAX_CHARS} characters; narrow the request (filters, one record).`;
-	}
-	return { content: [{ type: 'text' as const, text: out }] };
-}
-
-async function answer(call: Promise<{ status: number; body: unknown }>) {
+async function answer(
+	call: ReturnType<ApiCall>,
+	read?: (body: unknown) => ReturnType<typeof text>
+) {
 	const { status, body } = await call;
 	if (status >= 400) return { ...text({ status, ...(body as object) }), isError: true };
-	return text(body);
+	return read ? read(body) : text(body, true);
 }
 
 // ── api_reference ────────────────────────────────────────────────────────────
@@ -103,7 +100,6 @@ function reference(query?: string, operationId?: string) {
 	});
 	if (matches.length === 0) return `Nothing matches "${query}". Try fewer or other words.`;
 	return matches
-		.slice(0, 40)
 		.map((o) => `${o.method} ${o.path} — ${o.op.summary ?? ''} (${o.op.operationId})`)
 		.join('\n');
 }
@@ -122,9 +118,10 @@ export function buildMcpServer(call: ApiCall, version: string) {
 			title: 'Who am I',
 			description:
 				"The signed-in user, whether they are a system admin, and their organizations with each one's id and their role there (DEVICE_VIEWER < VIEWER < MEMBER < ADMIN < OWNER).",
+			inputSchema: pageInputs,
 			annotations: { readOnlyHint: true }
 		},
-		() => answer(call('GET', '/api/v1/me'))
+		(page) => answer(call('GET', '/api/v1/me'), (body) => readResult(body, 'whoami', page))
 	);
 
 	server.registerTool(
@@ -135,14 +132,16 @@ export function buildMcpServer(call: ApiCall, version: string) {
 				"Products the user's organizations hold, with unit counts, matched by name, caption, manufacturer or cable ends. For single units use api_request on GET /api/v1/assets.",
 			inputSchema: {
 				q: z.string().describe('Search text, e.g. "SM58" or "Schuko 10m"'),
-				organizationId: z.string().optional()
+				organizationId: z.string().optional(),
+				...pageInputs
 			},
 			annotations: { readOnlyHint: true }
 		},
-		({ q, organizationId }) => {
+		({ q, organizationId, ...page }) => {
 			const params = new URLSearchParams({ q });
 			if (organizationId) params.set('organizationId', organizationId);
-			return answer(call('GET', `/api/v1/inventory/products?${params}`));
+			const path = `/api/v1/inventory/products?${params}`;
+			return answer(call('GET', path), (body) => readResult(body, path, page));
 		}
 	);
 
@@ -151,14 +150,22 @@ export function buildMcpServer(call: ApiCall, version: string) {
 		{
 			title: 'Equipment value',
 			description:
-				'One row per product the organization holds: units, net purchase price, value, and whether it is insured. Rows with price null have no price yet. VIEWER or above.',
-			inputSchema: { organizationId: z.string() },
+				'One row per product the organization holds: units, net purchase price, value, and whether it is insured. Use missingPriceOnly for products with no net price (price null, excluding zero). VIEWER or above.',
+			inputSchema: {
+				organizationId: z.string(),
+				missingPriceOnly: z.boolean().optional(),
+				...pageInputs
+			},
 			annotations: { readOnlyHint: true }
 		},
-		({ organizationId }) =>
-			answer(
-				call('GET', `/api/v1/organizations/${encodeURIComponent(organizationId)}/equipment-value`)
-			)
+		({ organizationId, missingPriceOnly = false, ...page }) => {
+			const path = `/api/v1/organizations/${encodeURIComponent(organizationId)}/equipment-value`;
+			return answer(call('GET', path), (body) => {
+				const { rows } = body as Schemas['EquipmentValue'];
+				const filtered = missingPriceOnly ? rows.filter((row) => row.price === null) : rows;
+				return readResult({ rows: filtered }, `${path}:${missingPriceOnly}`, page);
+			});
+		}
 	);
 
 	server.registerTool(
@@ -211,11 +218,19 @@ export function buildMcpServer(call: ApiCall, version: string) {
 					.string()
 					.regex(/^\/api\/v1\//, 'Must start with /api/v1/')
 					.describe('Path with query string, e.g. /api/v1/assets?q=SM58'),
-				body: z.unknown().optional().describe('JSON body for POST, PUT and PATCH')
+				body: z.unknown().optional().describe('JSON body for POST, PUT and PATCH'),
+				...pageInputs
 			},
 			annotations: { readOnlyHint: false, destructiveHint: true }
 		},
-		({ method, path, body }) => answer(call(method, path, body))
+		({ method, path, body, ...page }) => {
+			if (method === 'GET') {
+				return answer(call(method, path, body), (result) => readResult(result, path, page));
+			}
+			if (page.cursor !== undefined || page.limit !== undefined)
+				return failure('MCP pagination is only available for GET.');
+			return answer(call(method, path, body));
+		}
 	);
 
 	return server;
