@@ -1571,6 +1571,84 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/organizations/{organizationId}/equipment-value": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The organization's products with units, price and value
+         * @description One row per product the organization holds active units of. A product
+         *     without a price has `price`, `value` and `insuredValue` null — the
+         *     rows to fill in.
+         */
+        get: operations["getEquipmentValue"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organizationId}/insurance-list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Every insured unit, with serial number, purchase date and new value
+         * @description The insurance list the web exports: one row per active unit that is
+         *     insured, in category order. A unit whose product has no price is
+         *     listed with `price` null.
+         */
+        get: operations["getInsuranceList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organizationId}/products/{productId}/price": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set or clear the organization's net purchase price for a product */
+        put: operations["setEquipmentPrice"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organizationId}/products/{productId}/insurance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Whether the organization insures a product */
+        put: operations["setEquipmentInsurance"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/inventory/products": {
         parameters: {
             query?: never;
@@ -1602,6 +1680,52 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        EquipmentValue: {
+            rows: components["schemas"]["EquipmentValueRow"][];
+        };
+        EquipmentValueRow: {
+            productId: string;
+            name: string;
+            manufacturer: string | null;
+            /** @description The category's German name, else its English one. */
+            category: string;
+            /** @description Active units of the product in the organization. */
+            units: number;
+            /** @description Of those, broken or in maintenance. Still counted. */
+            damaged: number;
+            /** @description Net purchase price in EUR per unit; null when not set. */
+            price: number | null;
+            value: number | null;
+            /** @description Whether the organization insures the product. */
+            insured: boolean;
+            /** @description Units on the insurance list, after each unit's own setting. */
+            insuredUnits: number;
+            insuredValue: number | null;
+        };
+        InsuranceList: {
+            units: components["schemas"]["InsuredUnit"][];
+        };
+        InsuredUnit: {
+            assetId: string;
+            orgIndex: number;
+            assetTag: string | null;
+            serialNumber: string | null;
+            /** Format: date */
+            purchaseDate: string | null;
+            status: string;
+            productId: string;
+            name: string;
+            manufacturer: string | null;
+            category: string;
+            price: number | null;
+        };
+        EquipmentPriceRequest: {
+            /** @description EUR, net. Null clears the price. */
+            netPurchasePrice: number | null;
+        };
+        EquipmentInsuranceRequest: {
+            insured: boolean;
+        };
         Error: {
             error: {
                 /**
@@ -2122,7 +2246,7 @@ export interface components {
             id: string;
             /**
              * @description `PRODUCT_UPDATED`, `PRODUCT_DELETED`, `PRODUCT_MERGED`,
-             *     `PRODUCT_PRICE_SET`, `PRODUCT_DOCUMENT_ADDED`,
+             *     `PRODUCT_PRICE_SET`, `PRODUCT_INSURANCE_SET`, `PRODUCT_DOCUMENT_ADDED`,
              *     `PRODUCT_DOCUMENT_REMOVED`, `MANUFACTURER_UPDATED`,
              *     `MANUFACTURER_MERGED` or `CATEGORY_UPDATED`. Only a
              *     `PRODUCT_UPDATED` entry can be reverted.
@@ -3657,6 +3781,7 @@ export interface components {
         };
     };
     parameters: {
+        OrganizationId: string;
         /**
          * @description The large label's contents as a `list` (in larger type when short), or
          *     as a `grid` of tiles, each with the product's picture dithered to
@@ -5877,6 +6002,116 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             409: components["responses"]["Conflict"];
+        };
+    };
+    getEquipmentValue: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organizationId: components["parameters"]["OrganizationId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One row per product */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EquipmentValue"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    getInsuranceList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organizationId: components["parameters"]["OrganizationId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The insured units */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InsuranceList"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    setEquipmentPrice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organizationId: components["parameters"]["OrganizationId"];
+                productId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EquipmentPriceRequest"];
+            };
+        };
+        responses: {
+            /** @description The product's row afterwards */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EquipmentValueRow"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    setEquipmentInsurance: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organizationId: components["parameters"]["OrganizationId"];
+                productId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EquipmentInsuranceRequest"];
+            };
+        };
+        responses: {
+            /** @description The product's row afterwards */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EquipmentValueRow"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     listInventoryProducts: {

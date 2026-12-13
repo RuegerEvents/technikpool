@@ -1,7 +1,9 @@
 import 'dotenv/config';
 import { betterAuth } from 'better-auth';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
-import { bearer, deviceAuthorization } from 'better-auth/plugins';
+import { bearer, deviceAuthorization, jwt } from 'better-auth/plugins';
+import { oauthProvider } from '@better-auth/oauth-provider';
+import { MCP_SCOPES, mcpResourceUrl } from './mcp-resource';
 import { APIError } from 'better-auth/api';
 import { Prisma, PrismaClient } from '#lib/prisma/client.js';
 import { Pool } from 'pg';
@@ -17,6 +19,7 @@ import { completeSignUp, decideSignUp, signUpRefusalMessages } from './signup-ga
 import { accountDeletionBlocker } from './services/account-deletion';
 import { USER_CODE_LENGTH } from '#lib/device-code.js';
 import { appError } from '#lib/errors.js';
+import { appBaseUrl } from './app-url';
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 const adapter = new PrismaPg(pool);
@@ -37,6 +40,14 @@ const prefixes = {
 	Connector: 'conn',
 	Customer: 'cust',
 	DeviceCode: 'dvc',
+	Jwks: 'jwks',
+	OauthClient: 'oacl',
+	OauthResource: 'oars',
+	OauthClientResource: 'oacr',
+	OauthRefreshToken: 'oart',
+	OauthAccessToken: 'oaat',
+	OauthConsent: 'oacn',
+	OauthClientAssertion: 'oaca',
 	Manufacturer: 'mfr',
 	Organization: 'org',
 	OrgMembership: 'orgm',
@@ -61,6 +72,7 @@ const prefixes = {
 	Invoice: 'inv',
 	InvoiceItem: 'ivi',
 	OrgProductPrice: 'opp',
+	OrgInsuranceExclusion: 'oinx',
 	CatalogTransaction: 'cltx',
 	LicenseCredential: 'lcrd',
 	Invitation: 'invt',
@@ -141,6 +153,14 @@ function inviteTokenOf(body: unknown) {
 // evaluated at runtime, so the build-time guard still holds.
 const createAuth = () =>
 	betterAuth({
+		// Fixed rather than read off each request: the OAuth server below writes
+		// it into every token's issuer and into its metadata, and a client checks
+		// that the two agree. Unset (a bare dev checkout), it is derived per
+		// request as before.
+		baseURL: process.env.PUBLIC_BETTER_AUTH_BASE_URL || undefined,
+		// The JWT plugin's own /token hands a session's JWT to the browser; nothing
+		// here needs it, and the OAuth server issues the access tokens instead.
+		disabledPaths: ['/token'],
 		database: prismaAdapter(prefixedPrisma, {
 			provider: 'postgresql'
 		}),
@@ -248,6 +268,35 @@ const createAuth = () =>
 				// Where the plugin tells devices to send their user. Must match the
 				// route below; it also ends up in verification_uri_complete.
 				verificationUri: '/devices'
+			}),
+			// Signing keys (table jwks) for the OAuth server's access tokens, so the
+			// MCP endpoint verifies them in-process. No JWT header on getSession.
+			jwt({
+				disableSettingJwtHeader: true,
+				// The plugin checks the issuer is a URL at start-up; without a base
+				// URL that would take the whole app down rather than just MCP.
+				...(process.env.PUBLIC_BETTER_AUTH_BASE_URL ? {} : { jwt: { issuer: appBaseUrl } })
+			}),
+			// OAuth 2.1 authorization server, so an AI client (Claude) signs in to
+			// /api/mcp as a user: it registers itself (dynamic client registration,
+			// as MCP clients do), sends the user to /auth/login and /auth/consent,
+			// and gets a token carrying the user's id — which the MCP endpoint turns
+			// back into that user, with exactly their rights. See mcp-resource.ts.
+			oauthProvider({
+				loginPage: '/auth/login',
+				consentPage: '/auth/consent',
+				scopes: [...MCP_SCOPES],
+				resources: [
+					{ identifier: mcpResourceUrl(), name: 'Technikpool MCP', allowedScopes: [...MCP_SCOPES] }
+				],
+				clientRegistrationDefaultResources: [mcpResourceUrl()],
+				clientRegistrationAllowedResources: [mcpResourceUrl()],
+				clientRegistrationDefaultScopes: [...MCP_SCOPES],
+				clientRegistrationAllowedScopes: [...MCP_SCOPES],
+				allowDynamicClientRegistration: true,
+				// A client is only a name and a redirect address; registering one grants
+				// nothing until a signed-in user approves it on the consent page.
+				allowUnauthenticatedClientRegistration: true
 			})
 		]
 	});

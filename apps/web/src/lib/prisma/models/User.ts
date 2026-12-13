@@ -284,6 +284,10 @@ export type UserWhereInput = {
 	billingDismissals?: Prisma.BillingDismissalListRelationFilter;
 	defaultLocations?: Prisma.UserDefaultLocationListRelationFilter;
 	inspectionsRecorded?: Prisma.InspectionListRelationFilter;
+	oauthClients?: Prisma.OauthClientListRelationFilter;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenListRelationFilter;
+	oauthAccessTokens?: Prisma.OauthAccessTokenListRelationFilter;
+	oauthConsents?: Prisma.OauthConsentListRelationFilter;
 };
 
 export type UserOrderByWithRelationInput = {
@@ -326,6 +330,10 @@ export type UserOrderByWithRelationInput = {
 	billingDismissals?: Prisma.BillingDismissalOrderByRelationAggregateInput;
 	defaultLocations?: Prisma.UserDefaultLocationOrderByRelationAggregateInput;
 	inspectionsRecorded?: Prisma.InspectionOrderByRelationAggregateInput;
+	oauthClients?: Prisma.OauthClientOrderByRelationAggregateInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenOrderByRelationAggregateInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenOrderByRelationAggregateInput;
+	oauthConsents?: Prisma.OauthConsentOrderByRelationAggregateInput;
 };
 
 export type UserWhereUniqueInput = Prisma.AtLeast<
@@ -375,6 +383,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<
 		billingDismissals?: Prisma.BillingDismissalListRelationFilter;
 		defaultLocations?: Prisma.UserDefaultLocationListRelationFilter;
 		inspectionsRecorded?: Prisma.InspectionListRelationFilter;
+		oauthClients?: Prisma.OauthClientListRelationFilter;
+		oauthRefreshTokens?: Prisma.OauthRefreshTokenListRelationFilter;
+		oauthAccessTokens?: Prisma.OauthAccessTokenListRelationFilter;
+		oauthConsents?: Prisma.OauthConsentListRelationFilter;
 	},
 	'id' | 'email'
 >;
@@ -452,6 +464,10 @@ export type UserCreateInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateInput = {
@@ -493,6 +509,10 @@ export type UserUncheckedCreateInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserUpdateInput = {
@@ -534,6 +554,10 @@ export type UserUpdateInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateInput = {
@@ -575,6 +599,10 @@ export type UserUncheckedUpdateInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateManyInput = {
@@ -667,6 +695,11 @@ export type UserScalarRelationFilter = {
 	isNot?: Prisma.UserWhereInput;
 };
 
+export type UserNullableScalarRelationFilter = {
+	is?: Prisma.UserWhereInput | null;
+	isNot?: Prisma.UserWhereInput | null;
+};
+
 export type UserListRelationFilter = {
 	every?: Prisma.UserWhereInput;
 	some?: Prisma.UserWhereInput;
@@ -675,11 +708,6 @@ export type UserListRelationFilter = {
 
 export type UserOrderByRelationAggregateInput = {
 	_count?: Prisma.SortOrder;
-};
-
-export type UserNullableScalarRelationFilter = {
-	is?: Prisma.UserWhereInput | null;
-	isNot?: Prisma.UserWhereInput | null;
 };
 
 export type StringFieldUpdateOperationsInput = {
@@ -755,6 +783,116 @@ export type UserUpdateOneRequiredWithoutAccountsNestedInput = {
 			Prisma.UserUpdateWithoutAccountsInput
 		>,
 		Prisma.UserUncheckedUpdateWithoutAccountsInput
+	>;
+};
+
+export type UserCreateNestedOneWithoutOauthClientsInput = {
+	create?: Prisma.XOR<
+		Prisma.UserCreateWithoutOauthClientsInput,
+		Prisma.UserUncheckedCreateWithoutOauthClientsInput
+	>;
+	connectOrCreate?: Prisma.UserCreateOrConnectWithoutOauthClientsInput;
+	connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneWithoutOauthClientsNestedInput = {
+	create?: Prisma.XOR<
+		Prisma.UserCreateWithoutOauthClientsInput,
+		Prisma.UserUncheckedCreateWithoutOauthClientsInput
+	>;
+	connectOrCreate?: Prisma.UserCreateOrConnectWithoutOauthClientsInput;
+	upsert?: Prisma.UserUpsertWithoutOauthClientsInput;
+	disconnect?: Prisma.UserWhereInput | boolean;
+	delete?: Prisma.UserWhereInput | boolean;
+	connect?: Prisma.UserWhereUniqueInput;
+	update?: Prisma.XOR<
+		Prisma.XOR<
+			Prisma.UserUpdateToOneWithWhereWithoutOauthClientsInput,
+			Prisma.UserUpdateWithoutOauthClientsInput
+		>,
+		Prisma.UserUncheckedUpdateWithoutOauthClientsInput
+	>;
+};
+
+export type UserCreateNestedOneWithoutOauthRefreshTokensInput = {
+	create?: Prisma.XOR<
+		Prisma.UserCreateWithoutOauthRefreshTokensInput,
+		Prisma.UserUncheckedCreateWithoutOauthRefreshTokensInput
+	>;
+	connectOrCreate?: Prisma.UserCreateOrConnectWithoutOauthRefreshTokensInput;
+	connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneRequiredWithoutOauthRefreshTokensNestedInput = {
+	create?: Prisma.XOR<
+		Prisma.UserCreateWithoutOauthRefreshTokensInput,
+		Prisma.UserUncheckedCreateWithoutOauthRefreshTokensInput
+	>;
+	connectOrCreate?: Prisma.UserCreateOrConnectWithoutOauthRefreshTokensInput;
+	upsert?: Prisma.UserUpsertWithoutOauthRefreshTokensInput;
+	connect?: Prisma.UserWhereUniqueInput;
+	update?: Prisma.XOR<
+		Prisma.XOR<
+			Prisma.UserUpdateToOneWithWhereWithoutOauthRefreshTokensInput,
+			Prisma.UserUpdateWithoutOauthRefreshTokensInput
+		>,
+		Prisma.UserUncheckedUpdateWithoutOauthRefreshTokensInput
+	>;
+};
+
+export type UserCreateNestedOneWithoutOauthAccessTokensInput = {
+	create?: Prisma.XOR<
+		Prisma.UserCreateWithoutOauthAccessTokensInput,
+		Prisma.UserUncheckedCreateWithoutOauthAccessTokensInput
+	>;
+	connectOrCreate?: Prisma.UserCreateOrConnectWithoutOauthAccessTokensInput;
+	connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneWithoutOauthAccessTokensNestedInput = {
+	create?: Prisma.XOR<
+		Prisma.UserCreateWithoutOauthAccessTokensInput,
+		Prisma.UserUncheckedCreateWithoutOauthAccessTokensInput
+	>;
+	connectOrCreate?: Prisma.UserCreateOrConnectWithoutOauthAccessTokensInput;
+	upsert?: Prisma.UserUpsertWithoutOauthAccessTokensInput;
+	disconnect?: Prisma.UserWhereInput | boolean;
+	delete?: Prisma.UserWhereInput | boolean;
+	connect?: Prisma.UserWhereUniqueInput;
+	update?: Prisma.XOR<
+		Prisma.XOR<
+			Prisma.UserUpdateToOneWithWhereWithoutOauthAccessTokensInput,
+			Prisma.UserUpdateWithoutOauthAccessTokensInput
+		>,
+		Prisma.UserUncheckedUpdateWithoutOauthAccessTokensInput
+	>;
+};
+
+export type UserCreateNestedOneWithoutOauthConsentsInput = {
+	create?: Prisma.XOR<
+		Prisma.UserCreateWithoutOauthConsentsInput,
+		Prisma.UserUncheckedCreateWithoutOauthConsentsInput
+	>;
+	connectOrCreate?: Prisma.UserCreateOrConnectWithoutOauthConsentsInput;
+	connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneWithoutOauthConsentsNestedInput = {
+	create?: Prisma.XOR<
+		Prisma.UserCreateWithoutOauthConsentsInput,
+		Prisma.UserUncheckedCreateWithoutOauthConsentsInput
+	>;
+	connectOrCreate?: Prisma.UserCreateOrConnectWithoutOauthConsentsInput;
+	upsert?: Prisma.UserUpsertWithoutOauthConsentsInput;
+	disconnect?: Prisma.UserWhereInput | boolean;
+	delete?: Prisma.UserWhereInput | boolean;
+	connect?: Prisma.UserWhereUniqueInput;
+	update?: Prisma.XOR<
+		Prisma.XOR<
+			Prisma.UserUpdateToOneWithWhereWithoutOauthConsentsInput,
+			Prisma.UserUpdateWithoutOauthConsentsInput
+		>,
+		Prisma.UserUncheckedUpdateWithoutOauthConsentsInput
 	>;
 };
 
@@ -1598,6 +1736,10 @@ export type UserCreateWithoutSessionsInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -1638,6 +1780,10 @@ export type UserUncheckedCreateWithoutSessionsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -1706,6 +1852,10 @@ export type UserUpdateWithoutSessionsInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -1746,6 +1896,10 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutAccountsInput = {
@@ -1786,6 +1940,10 @@ export type UserCreateWithoutAccountsInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -1826,6 +1984,10 @@ export type UserUncheckedCreateWithoutAccountsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -1894,6 +2056,10 @@ export type UserUpdateWithoutAccountsInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -1934,6 +2100,826 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
+};
+
+export type UserCreateWithoutOauthClientsInput = {
+	id?: string;
+	email: string;
+	name?: string | null;
+	emailVerified?: boolean;
+	image?: string | null;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	isAdmin?: boolean;
+	calendarFeedVersion?: number;
+	sessions?: Prisma.SessionCreateNestedManyWithoutUserInput;
+	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
+	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
+	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
+	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
+	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
+	memberships?: Prisma.OrgMembershipCreateNestedManyWithoutUserInput;
+	transactions?: Prisma.AssetTransactionCreateNestedManyWithoutUserInput;
+	crewAssignments?: Prisma.ProductionCrewCreateNestedManyWithoutUserInput;
+	cancelledProductions?: Prisma.ProductionCreateNestedManyWithoutCancelledByInput;
+	stocktakesStarted?: Prisma.StocktakeCreateNestedManyWithoutCreatedByInput;
+	stocktakesClosed?: Prisma.StocktakeCreateNestedManyWithoutClosedByInput;
+	stocktakeFinds?: Prisma.StocktakeItemCreateNestedManyWithoutFoundByInput;
+	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutUserInput;
+	stocktakeEvents?: Prisma.StocktakeEventCreateNestedManyWithoutUserInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceCreateNestedManyWithoutUserInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionCreateNestedManyWithoutCreatedByInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
+	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
+	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
+	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
+	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
+	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
+	loanRequests?: Prisma.LoanRequestCreateNestedManyWithoutRequestedByInput;
+	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
+	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
+	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
+};
+
+export type UserUncheckedCreateWithoutOauthClientsInput = {
+	id?: string;
+	email: string;
+	name?: string | null;
+	emailVerified?: boolean;
+	image?: string | null;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	isAdmin?: boolean;
+	calendarFeedVersion?: number;
+	homeOrgId?: string | null;
+	sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput;
+	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
+	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
+	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
+	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
+	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
+	transactions?: Prisma.AssetTransactionUncheckedCreateNestedManyWithoutUserInput;
+	crewAssignments?: Prisma.ProductionCrewUncheckedCreateNestedManyWithoutUserInput;
+	cancelledProductions?: Prisma.ProductionUncheckedCreateNestedManyWithoutCancelledByInput;
+	stocktakesStarted?: Prisma.StocktakeUncheckedCreateNestedManyWithoutCreatedByInput;
+	stocktakesClosed?: Prisma.StocktakeUncheckedCreateNestedManyWithoutClosedByInput;
+	stocktakeFinds?: Prisma.StocktakeItemUncheckedCreateNestedManyWithoutFoundByInput;
+	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutUserInput;
+	stocktakeEvents?: Prisma.StocktakeEventUncheckedCreateNestedManyWithoutUserInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceUncheckedCreateNestedManyWithoutUserInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionUncheckedCreateNestedManyWithoutCreatedByInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
+	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
+	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
+	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
+	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
+	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
+	loanRequests?: Prisma.LoanRequestUncheckedCreateNestedManyWithoutRequestedByInput;
+	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
+	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
+	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
+};
+
+export type UserCreateOrConnectWithoutOauthClientsInput = {
+	where: Prisma.UserWhereUniqueInput;
+	create: Prisma.XOR<
+		Prisma.UserCreateWithoutOauthClientsInput,
+		Prisma.UserUncheckedCreateWithoutOauthClientsInput
+	>;
+};
+
+export type UserUpsertWithoutOauthClientsInput = {
+	update: Prisma.XOR<
+		Prisma.UserUpdateWithoutOauthClientsInput,
+		Prisma.UserUncheckedUpdateWithoutOauthClientsInput
+	>;
+	create: Prisma.XOR<
+		Prisma.UserCreateWithoutOauthClientsInput,
+		Prisma.UserUncheckedCreateWithoutOauthClientsInput
+	>;
+	where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutOauthClientsInput = {
+	where?: Prisma.UserWhereInput;
+	data: Prisma.XOR<
+		Prisma.UserUpdateWithoutOauthClientsInput,
+		Prisma.UserUncheckedUpdateWithoutOauthClientsInput
+	>;
+};
+
+export type UserUpdateWithoutOauthClientsInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	email?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	calendarFeedVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+	sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput;
+	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
+	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
+	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
+	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
+	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
+	memberships?: Prisma.OrgMembershipUpdateManyWithoutUserNestedInput;
+	transactions?: Prisma.AssetTransactionUpdateManyWithoutUserNestedInput;
+	crewAssignments?: Prisma.ProductionCrewUpdateManyWithoutUserNestedInput;
+	cancelledProductions?: Prisma.ProductionUpdateManyWithoutCancelledByNestedInput;
+	stocktakesStarted?: Prisma.StocktakeUpdateManyWithoutCreatedByNestedInput;
+	stocktakesClosed?: Prisma.StocktakeUpdateManyWithoutClosedByNestedInput;
+	stocktakeFinds?: Prisma.StocktakeItemUpdateManyWithoutFoundByNestedInput;
+	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutUserNestedInput;
+	stocktakeEvents?: Prisma.StocktakeEventUpdateManyWithoutUserNestedInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceUpdateManyWithoutUserNestedInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionUpdateManyWithoutCreatedByNestedInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
+	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
+	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
+	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
+	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
+	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
+	loanRequests?: Prisma.LoanRequestUpdateManyWithoutRequestedByNestedInput;
+	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
+	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
+	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutOauthClientsInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	email?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	calendarFeedVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+	homeOrgId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput;
+	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
+	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
+	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
+	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
+	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
+	transactions?: Prisma.AssetTransactionUncheckedUpdateManyWithoutUserNestedInput;
+	crewAssignments?: Prisma.ProductionCrewUncheckedUpdateManyWithoutUserNestedInput;
+	cancelledProductions?: Prisma.ProductionUncheckedUpdateManyWithoutCancelledByNestedInput;
+	stocktakesStarted?: Prisma.StocktakeUncheckedUpdateManyWithoutCreatedByNestedInput;
+	stocktakesClosed?: Prisma.StocktakeUncheckedUpdateManyWithoutClosedByNestedInput;
+	stocktakeFinds?: Prisma.StocktakeItemUncheckedUpdateManyWithoutFoundByNestedInput;
+	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutUserNestedInput;
+	stocktakeEvents?: Prisma.StocktakeEventUncheckedUpdateManyWithoutUserNestedInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionUncheckedUpdateManyWithoutCreatedByNestedInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
+	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
+	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
+	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
+	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
+	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
+	loanRequests?: Prisma.LoanRequestUncheckedUpdateManyWithoutRequestedByNestedInput;
+	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
+	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
+	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
+};
+
+export type UserCreateWithoutOauthRefreshTokensInput = {
+	id?: string;
+	email: string;
+	name?: string | null;
+	emailVerified?: boolean;
+	image?: string | null;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	isAdmin?: boolean;
+	calendarFeedVersion?: number;
+	sessions?: Prisma.SessionCreateNestedManyWithoutUserInput;
+	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
+	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
+	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
+	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
+	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
+	memberships?: Prisma.OrgMembershipCreateNestedManyWithoutUserInput;
+	transactions?: Prisma.AssetTransactionCreateNestedManyWithoutUserInput;
+	crewAssignments?: Prisma.ProductionCrewCreateNestedManyWithoutUserInput;
+	cancelledProductions?: Prisma.ProductionCreateNestedManyWithoutCancelledByInput;
+	stocktakesStarted?: Prisma.StocktakeCreateNestedManyWithoutCreatedByInput;
+	stocktakesClosed?: Prisma.StocktakeCreateNestedManyWithoutClosedByInput;
+	stocktakeFinds?: Prisma.StocktakeItemCreateNestedManyWithoutFoundByInput;
+	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutUserInput;
+	stocktakeEvents?: Prisma.StocktakeEventCreateNestedManyWithoutUserInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceCreateNestedManyWithoutUserInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionCreateNestedManyWithoutCreatedByInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
+	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
+	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
+	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
+	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
+	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
+	loanRequests?: Prisma.LoanRequestCreateNestedManyWithoutRequestedByInput;
+	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
+	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
+	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
+};
+
+export type UserUncheckedCreateWithoutOauthRefreshTokensInput = {
+	id?: string;
+	email: string;
+	name?: string | null;
+	emailVerified?: boolean;
+	image?: string | null;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	isAdmin?: boolean;
+	calendarFeedVersion?: number;
+	homeOrgId?: string | null;
+	sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput;
+	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
+	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
+	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
+	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
+	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
+	transactions?: Prisma.AssetTransactionUncheckedCreateNestedManyWithoutUserInput;
+	crewAssignments?: Prisma.ProductionCrewUncheckedCreateNestedManyWithoutUserInput;
+	cancelledProductions?: Prisma.ProductionUncheckedCreateNestedManyWithoutCancelledByInput;
+	stocktakesStarted?: Prisma.StocktakeUncheckedCreateNestedManyWithoutCreatedByInput;
+	stocktakesClosed?: Prisma.StocktakeUncheckedCreateNestedManyWithoutClosedByInput;
+	stocktakeFinds?: Prisma.StocktakeItemUncheckedCreateNestedManyWithoutFoundByInput;
+	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutUserInput;
+	stocktakeEvents?: Prisma.StocktakeEventUncheckedCreateNestedManyWithoutUserInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceUncheckedCreateNestedManyWithoutUserInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionUncheckedCreateNestedManyWithoutCreatedByInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
+	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
+	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
+	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
+	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
+	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
+	loanRequests?: Prisma.LoanRequestUncheckedCreateNestedManyWithoutRequestedByInput;
+	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
+	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
+	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
+};
+
+export type UserCreateOrConnectWithoutOauthRefreshTokensInput = {
+	where: Prisma.UserWhereUniqueInput;
+	create: Prisma.XOR<
+		Prisma.UserCreateWithoutOauthRefreshTokensInput,
+		Prisma.UserUncheckedCreateWithoutOauthRefreshTokensInput
+	>;
+};
+
+export type UserUpsertWithoutOauthRefreshTokensInput = {
+	update: Prisma.XOR<
+		Prisma.UserUpdateWithoutOauthRefreshTokensInput,
+		Prisma.UserUncheckedUpdateWithoutOauthRefreshTokensInput
+	>;
+	create: Prisma.XOR<
+		Prisma.UserCreateWithoutOauthRefreshTokensInput,
+		Prisma.UserUncheckedCreateWithoutOauthRefreshTokensInput
+	>;
+	where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutOauthRefreshTokensInput = {
+	where?: Prisma.UserWhereInput;
+	data: Prisma.XOR<
+		Prisma.UserUpdateWithoutOauthRefreshTokensInput,
+		Prisma.UserUncheckedUpdateWithoutOauthRefreshTokensInput
+	>;
+};
+
+export type UserUpdateWithoutOauthRefreshTokensInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	email?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	calendarFeedVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+	sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput;
+	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
+	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
+	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
+	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
+	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
+	memberships?: Prisma.OrgMembershipUpdateManyWithoutUserNestedInput;
+	transactions?: Prisma.AssetTransactionUpdateManyWithoutUserNestedInput;
+	crewAssignments?: Prisma.ProductionCrewUpdateManyWithoutUserNestedInput;
+	cancelledProductions?: Prisma.ProductionUpdateManyWithoutCancelledByNestedInput;
+	stocktakesStarted?: Prisma.StocktakeUpdateManyWithoutCreatedByNestedInput;
+	stocktakesClosed?: Prisma.StocktakeUpdateManyWithoutClosedByNestedInput;
+	stocktakeFinds?: Prisma.StocktakeItemUpdateManyWithoutFoundByNestedInput;
+	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutUserNestedInput;
+	stocktakeEvents?: Prisma.StocktakeEventUpdateManyWithoutUserNestedInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceUpdateManyWithoutUserNestedInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionUpdateManyWithoutCreatedByNestedInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
+	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
+	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
+	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
+	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
+	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
+	loanRequests?: Prisma.LoanRequestUpdateManyWithoutRequestedByNestedInput;
+	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
+	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
+	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutOauthRefreshTokensInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	email?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	calendarFeedVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+	homeOrgId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput;
+	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
+	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
+	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
+	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
+	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
+	transactions?: Prisma.AssetTransactionUncheckedUpdateManyWithoutUserNestedInput;
+	crewAssignments?: Prisma.ProductionCrewUncheckedUpdateManyWithoutUserNestedInput;
+	cancelledProductions?: Prisma.ProductionUncheckedUpdateManyWithoutCancelledByNestedInput;
+	stocktakesStarted?: Prisma.StocktakeUncheckedUpdateManyWithoutCreatedByNestedInput;
+	stocktakesClosed?: Prisma.StocktakeUncheckedUpdateManyWithoutClosedByNestedInput;
+	stocktakeFinds?: Prisma.StocktakeItemUncheckedUpdateManyWithoutFoundByNestedInput;
+	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutUserNestedInput;
+	stocktakeEvents?: Prisma.StocktakeEventUncheckedUpdateManyWithoutUserNestedInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionUncheckedUpdateManyWithoutCreatedByNestedInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
+	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
+	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
+	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
+	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
+	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
+	loanRequests?: Prisma.LoanRequestUncheckedUpdateManyWithoutRequestedByNestedInput;
+	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
+	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
+	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
+};
+
+export type UserCreateWithoutOauthAccessTokensInput = {
+	id?: string;
+	email: string;
+	name?: string | null;
+	emailVerified?: boolean;
+	image?: string | null;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	isAdmin?: boolean;
+	calendarFeedVersion?: number;
+	sessions?: Prisma.SessionCreateNestedManyWithoutUserInput;
+	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
+	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
+	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
+	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
+	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
+	memberships?: Prisma.OrgMembershipCreateNestedManyWithoutUserInput;
+	transactions?: Prisma.AssetTransactionCreateNestedManyWithoutUserInput;
+	crewAssignments?: Prisma.ProductionCrewCreateNestedManyWithoutUserInput;
+	cancelledProductions?: Prisma.ProductionCreateNestedManyWithoutCancelledByInput;
+	stocktakesStarted?: Prisma.StocktakeCreateNestedManyWithoutCreatedByInput;
+	stocktakesClosed?: Prisma.StocktakeCreateNestedManyWithoutClosedByInput;
+	stocktakeFinds?: Prisma.StocktakeItemCreateNestedManyWithoutFoundByInput;
+	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutUserInput;
+	stocktakeEvents?: Prisma.StocktakeEventCreateNestedManyWithoutUserInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceCreateNestedManyWithoutUserInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionCreateNestedManyWithoutCreatedByInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
+	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
+	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
+	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
+	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
+	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
+	loanRequests?: Prisma.LoanRequestCreateNestedManyWithoutRequestedByInput;
+	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
+	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
+	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
+};
+
+export type UserUncheckedCreateWithoutOauthAccessTokensInput = {
+	id?: string;
+	email: string;
+	name?: string | null;
+	emailVerified?: boolean;
+	image?: string | null;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	isAdmin?: boolean;
+	calendarFeedVersion?: number;
+	homeOrgId?: string | null;
+	sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput;
+	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
+	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
+	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
+	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
+	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
+	transactions?: Prisma.AssetTransactionUncheckedCreateNestedManyWithoutUserInput;
+	crewAssignments?: Prisma.ProductionCrewUncheckedCreateNestedManyWithoutUserInput;
+	cancelledProductions?: Prisma.ProductionUncheckedCreateNestedManyWithoutCancelledByInput;
+	stocktakesStarted?: Prisma.StocktakeUncheckedCreateNestedManyWithoutCreatedByInput;
+	stocktakesClosed?: Prisma.StocktakeUncheckedCreateNestedManyWithoutClosedByInput;
+	stocktakeFinds?: Prisma.StocktakeItemUncheckedCreateNestedManyWithoutFoundByInput;
+	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutUserInput;
+	stocktakeEvents?: Prisma.StocktakeEventUncheckedCreateNestedManyWithoutUserInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceUncheckedCreateNestedManyWithoutUserInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionUncheckedCreateNestedManyWithoutCreatedByInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
+	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
+	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
+	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
+	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
+	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
+	loanRequests?: Prisma.LoanRequestUncheckedCreateNestedManyWithoutRequestedByInput;
+	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
+	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
+	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
+};
+
+export type UserCreateOrConnectWithoutOauthAccessTokensInput = {
+	where: Prisma.UserWhereUniqueInput;
+	create: Prisma.XOR<
+		Prisma.UserCreateWithoutOauthAccessTokensInput,
+		Prisma.UserUncheckedCreateWithoutOauthAccessTokensInput
+	>;
+};
+
+export type UserUpsertWithoutOauthAccessTokensInput = {
+	update: Prisma.XOR<
+		Prisma.UserUpdateWithoutOauthAccessTokensInput,
+		Prisma.UserUncheckedUpdateWithoutOauthAccessTokensInput
+	>;
+	create: Prisma.XOR<
+		Prisma.UserCreateWithoutOauthAccessTokensInput,
+		Prisma.UserUncheckedCreateWithoutOauthAccessTokensInput
+	>;
+	where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutOauthAccessTokensInput = {
+	where?: Prisma.UserWhereInput;
+	data: Prisma.XOR<
+		Prisma.UserUpdateWithoutOauthAccessTokensInput,
+		Prisma.UserUncheckedUpdateWithoutOauthAccessTokensInput
+	>;
+};
+
+export type UserUpdateWithoutOauthAccessTokensInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	email?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	calendarFeedVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+	sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput;
+	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
+	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
+	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
+	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
+	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
+	memberships?: Prisma.OrgMembershipUpdateManyWithoutUserNestedInput;
+	transactions?: Prisma.AssetTransactionUpdateManyWithoutUserNestedInput;
+	crewAssignments?: Prisma.ProductionCrewUpdateManyWithoutUserNestedInput;
+	cancelledProductions?: Prisma.ProductionUpdateManyWithoutCancelledByNestedInput;
+	stocktakesStarted?: Prisma.StocktakeUpdateManyWithoutCreatedByNestedInput;
+	stocktakesClosed?: Prisma.StocktakeUpdateManyWithoutClosedByNestedInput;
+	stocktakeFinds?: Prisma.StocktakeItemUpdateManyWithoutFoundByNestedInput;
+	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutUserNestedInput;
+	stocktakeEvents?: Prisma.StocktakeEventUpdateManyWithoutUserNestedInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceUpdateManyWithoutUserNestedInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionUpdateManyWithoutCreatedByNestedInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
+	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
+	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
+	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
+	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
+	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
+	loanRequests?: Prisma.LoanRequestUpdateManyWithoutRequestedByNestedInput;
+	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
+	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
+	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutOauthAccessTokensInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	email?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	calendarFeedVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+	homeOrgId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput;
+	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
+	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
+	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
+	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
+	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
+	transactions?: Prisma.AssetTransactionUncheckedUpdateManyWithoutUserNestedInput;
+	crewAssignments?: Prisma.ProductionCrewUncheckedUpdateManyWithoutUserNestedInput;
+	cancelledProductions?: Prisma.ProductionUncheckedUpdateManyWithoutCancelledByNestedInput;
+	stocktakesStarted?: Prisma.StocktakeUncheckedUpdateManyWithoutCreatedByNestedInput;
+	stocktakesClosed?: Prisma.StocktakeUncheckedUpdateManyWithoutClosedByNestedInput;
+	stocktakeFinds?: Prisma.StocktakeItemUncheckedUpdateManyWithoutFoundByNestedInput;
+	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutUserNestedInput;
+	stocktakeEvents?: Prisma.StocktakeEventUncheckedUpdateManyWithoutUserNestedInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionUncheckedUpdateManyWithoutCreatedByNestedInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
+	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
+	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
+	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
+	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
+	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
+	loanRequests?: Prisma.LoanRequestUncheckedUpdateManyWithoutRequestedByNestedInput;
+	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
+	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
+	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
+};
+
+export type UserCreateWithoutOauthConsentsInput = {
+	id?: string;
+	email: string;
+	name?: string | null;
+	emailVerified?: boolean;
+	image?: string | null;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	isAdmin?: boolean;
+	calendarFeedVersion?: number;
+	sessions?: Prisma.SessionCreateNestedManyWithoutUserInput;
+	accounts?: Prisma.AccountCreateNestedManyWithoutUserInput;
+	catalogTransactions?: Prisma.CatalogTransactionCreateNestedManyWithoutUserInput;
+	createdProducts?: Prisma.ProductCreateNestedManyWithoutCreatedByInput;
+	productDocuments?: Prisma.ProductDocumentCreateNestedManyWithoutUploadedByInput;
+	sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput;
+	homeOrg?: Prisma.OrganizationCreateNestedOneWithoutHomeUsersInput;
+	memberships?: Prisma.OrgMembershipCreateNestedManyWithoutUserInput;
+	transactions?: Prisma.AssetTransactionCreateNestedManyWithoutUserInput;
+	crewAssignments?: Prisma.ProductionCrewCreateNestedManyWithoutUserInput;
+	cancelledProductions?: Prisma.ProductionCreateNestedManyWithoutCancelledByInput;
+	stocktakesStarted?: Prisma.StocktakeCreateNestedManyWithoutCreatedByInput;
+	stocktakesClosed?: Prisma.StocktakeCreateNestedManyWithoutClosedByInput;
+	stocktakeFinds?: Prisma.StocktakeItemCreateNestedManyWithoutFoundByInput;
+	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutUserInput;
+	stocktakeEvents?: Prisma.StocktakeEventCreateNestedManyWithoutUserInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceCreateNestedManyWithoutUserInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionCreateNestedManyWithoutCreatedByInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutUserInput;
+	itemsReceived?: Prisma.ProductionItemCreateNestedManyWithoutReceivedByInput;
+	returnsReported?: Prisma.ProductionItemCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemCreateNestedManyWithoutWithdrawnByInput;
+	checksStarted?: Prisma.ProductionCheckCreateNestedManyWithoutCreatedByInput;
+	checksClosed?: Prisma.ProductionCheckCreateNestedManyWithoutClosedByInput;
+	checkTicks?: Prisma.ProductionCheckTickCreateNestedManyWithoutUserInput;
+	loanRequests?: Prisma.LoanRequestCreateNestedManyWithoutRequestedByInput;
+	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
+	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
+	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+};
+
+export type UserUncheckedCreateWithoutOauthConsentsInput = {
+	id?: string;
+	email: string;
+	name?: string | null;
+	emailVerified?: boolean;
+	image?: string | null;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	isAdmin?: boolean;
+	calendarFeedVersion?: number;
+	homeOrgId?: string | null;
+	sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput;
+	accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput;
+	catalogTransactions?: Prisma.CatalogTransactionUncheckedCreateNestedManyWithoutUserInput;
+	createdProducts?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput;
+	productDocuments?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutUploadedByInput;
+	sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput;
+	memberships?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutUserInput;
+	transactions?: Prisma.AssetTransactionUncheckedCreateNestedManyWithoutUserInput;
+	crewAssignments?: Prisma.ProductionCrewUncheckedCreateNestedManyWithoutUserInput;
+	cancelledProductions?: Prisma.ProductionUncheckedCreateNestedManyWithoutCancelledByInput;
+	stocktakesStarted?: Prisma.StocktakeUncheckedCreateNestedManyWithoutCreatedByInput;
+	stocktakesClosed?: Prisma.StocktakeUncheckedCreateNestedManyWithoutClosedByInput;
+	stocktakeFinds?: Prisma.StocktakeItemUncheckedCreateNestedManyWithoutFoundByInput;
+	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutUserInput;
+	stocktakeEvents?: Prisma.StocktakeEventUncheckedCreateNestedManyWithoutUserInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceUncheckedCreateNestedManyWithoutUserInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionUncheckedCreateNestedManyWithoutCreatedByInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutUserInput;
+	itemsReceived?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReceivedByInput;
+	returnsReported?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutReturnReportedByInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedCreateNestedManyWithoutWithdrawnByInput;
+	checksStarted?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutCreatedByInput;
+	checksClosed?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutClosedByInput;
+	checkTicks?: Prisma.ProductionCheckTickUncheckedCreateNestedManyWithoutUserInput;
+	loanRequests?: Prisma.LoanRequestUncheckedCreateNestedManyWithoutRequestedByInput;
+	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
+	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
+	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+};
+
+export type UserCreateOrConnectWithoutOauthConsentsInput = {
+	where: Prisma.UserWhereUniqueInput;
+	create: Prisma.XOR<
+		Prisma.UserCreateWithoutOauthConsentsInput,
+		Prisma.UserUncheckedCreateWithoutOauthConsentsInput
+	>;
+};
+
+export type UserUpsertWithoutOauthConsentsInput = {
+	update: Prisma.XOR<
+		Prisma.UserUpdateWithoutOauthConsentsInput,
+		Prisma.UserUncheckedUpdateWithoutOauthConsentsInput
+	>;
+	create: Prisma.XOR<
+		Prisma.UserCreateWithoutOauthConsentsInput,
+		Prisma.UserUncheckedCreateWithoutOauthConsentsInput
+	>;
+	where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutOauthConsentsInput = {
+	where?: Prisma.UserWhereInput;
+	data: Prisma.XOR<
+		Prisma.UserUpdateWithoutOauthConsentsInput,
+		Prisma.UserUncheckedUpdateWithoutOauthConsentsInput
+	>;
+};
+
+export type UserUpdateWithoutOauthConsentsInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	email?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	calendarFeedVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+	sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput;
+	accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput;
+	catalogTransactions?: Prisma.CatalogTransactionUpdateManyWithoutUserNestedInput;
+	createdProducts?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput;
+	productDocuments?: Prisma.ProductDocumentUpdateManyWithoutUploadedByNestedInput;
+	sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput;
+	homeOrg?: Prisma.OrganizationUpdateOneWithoutHomeUsersNestedInput;
+	memberships?: Prisma.OrgMembershipUpdateManyWithoutUserNestedInput;
+	transactions?: Prisma.AssetTransactionUpdateManyWithoutUserNestedInput;
+	crewAssignments?: Prisma.ProductionCrewUpdateManyWithoutUserNestedInput;
+	cancelledProductions?: Prisma.ProductionUpdateManyWithoutCancelledByNestedInput;
+	stocktakesStarted?: Prisma.StocktakeUpdateManyWithoutCreatedByNestedInput;
+	stocktakesClosed?: Prisma.StocktakeUpdateManyWithoutClosedByNestedInput;
+	stocktakeFinds?: Prisma.StocktakeItemUpdateManyWithoutFoundByNestedInput;
+	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutUserNestedInput;
+	stocktakeEvents?: Prisma.StocktakeEventUpdateManyWithoutUserNestedInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceUpdateManyWithoutUserNestedInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionUpdateManyWithoutCreatedByNestedInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutUserNestedInput;
+	itemsReceived?: Prisma.ProductionItemUpdateManyWithoutReceivedByNestedInput;
+	returnsReported?: Prisma.ProductionItemUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUpdateManyWithoutWithdrawnByNestedInput;
+	checksStarted?: Prisma.ProductionCheckUpdateManyWithoutCreatedByNestedInput;
+	checksClosed?: Prisma.ProductionCheckUpdateManyWithoutClosedByNestedInput;
+	checkTicks?: Prisma.ProductionCheckTickUpdateManyWithoutUserNestedInput;
+	loanRequests?: Prisma.LoanRequestUpdateManyWithoutRequestedByNestedInput;
+	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
+	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
+	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutOauthConsentsInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	email?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	calendarFeedVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+	homeOrgId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput;
+	accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput;
+	catalogTransactions?: Prisma.CatalogTransactionUncheckedUpdateManyWithoutUserNestedInput;
+	createdProducts?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput;
+	productDocuments?: Prisma.ProductDocumentUncheckedUpdateManyWithoutUploadedByNestedInput;
+	sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput;
+	memberships?: Prisma.OrgMembershipUncheckedUpdateManyWithoutUserNestedInput;
+	transactions?: Prisma.AssetTransactionUncheckedUpdateManyWithoutUserNestedInput;
+	crewAssignments?: Prisma.ProductionCrewUncheckedUpdateManyWithoutUserNestedInput;
+	cancelledProductions?: Prisma.ProductionUncheckedUpdateManyWithoutCancelledByNestedInput;
+	stocktakesStarted?: Prisma.StocktakeUncheckedUpdateManyWithoutCreatedByNestedInput;
+	stocktakesClosed?: Prisma.StocktakeUncheckedUpdateManyWithoutClosedByNestedInput;
+	stocktakeFinds?: Prisma.StocktakeItemUncheckedUpdateManyWithoutFoundByNestedInput;
+	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutUserNestedInput;
+	stocktakeEvents?: Prisma.StocktakeEventUncheckedUpdateManyWithoutUserNestedInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionUncheckedUpdateManyWithoutCreatedByNestedInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutUserNestedInput;
+	itemsReceived?: Prisma.ProductionItemUncheckedUpdateManyWithoutReceivedByNestedInput;
+	returnsReported?: Prisma.ProductionItemUncheckedUpdateManyWithoutReturnReportedByNestedInput;
+	approvalsWithdrawn?: Prisma.ProductionItemUncheckedUpdateManyWithoutWithdrawnByNestedInput;
+	checksStarted?: Prisma.ProductionCheckUncheckedUpdateManyWithoutCreatedByNestedInput;
+	checksClosed?: Prisma.ProductionCheckUncheckedUpdateManyWithoutClosedByNestedInput;
+	checkTicks?: Prisma.ProductionCheckTickUncheckedUpdateManyWithoutUserNestedInput;
+	loanRequests?: Prisma.LoanRequestUncheckedUpdateManyWithoutRequestedByNestedInput;
+	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
+	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
+	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutHomeOrgInput = {
@@ -1974,6 +2960,10 @@ export type UserCreateWithoutHomeOrgInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutHomeOrgInput = {
@@ -2014,6 +3004,10 @@ export type UserUncheckedCreateWithoutHomeOrgInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutHomeOrgInput = {
@@ -2111,6 +3105,10 @@ export type UserCreateWithoutMembershipsInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutMembershipsInput = {
@@ -2151,6 +3149,10 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutMembershipsInput = {
@@ -2219,6 +3221,10 @@ export type UserUpdateWithoutMembershipsInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutMembershipsInput = {
@@ -2259,6 +3265,10 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutDpaAcceptancesInput = {
@@ -2299,6 +3309,10 @@ export type UserCreateWithoutDpaAcceptancesInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutDpaAcceptancesInput = {
@@ -2339,6 +3353,10 @@ export type UserUncheckedCreateWithoutDpaAcceptancesInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutDpaAcceptancesInput = {
@@ -2407,6 +3425,10 @@ export type UserUpdateWithoutDpaAcceptancesInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutDpaAcceptancesInput = {
@@ -2447,6 +3469,10 @@ export type UserUncheckedUpdateWithoutDpaAcceptancesInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutSentInvitationsInput = {
@@ -2487,6 +3513,10 @@ export type UserCreateWithoutSentInvitationsInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutSentInvitationsInput = {
@@ -2527,6 +3557,10 @@ export type UserUncheckedCreateWithoutSentInvitationsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutSentInvitationsInput = {
@@ -2595,6 +3629,10 @@ export type UserUpdateWithoutSentInvitationsInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutSentInvitationsInput = {
@@ -2635,6 +3673,10 @@ export type UserUncheckedUpdateWithoutSentInvitationsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutCreatedProductsInput = {
@@ -2675,6 +3717,10 @@ export type UserCreateWithoutCreatedProductsInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutCreatedProductsInput = {
@@ -2715,6 +3761,10 @@ export type UserUncheckedCreateWithoutCreatedProductsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutCreatedProductsInput = {
@@ -2783,6 +3833,10 @@ export type UserUpdateWithoutCreatedProductsInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutCreatedProductsInput = {
@@ -2823,6 +3877,10 @@ export type UserUncheckedUpdateWithoutCreatedProductsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutDefaultLocationsInput = {
@@ -2863,6 +3921,10 @@ export type UserCreateWithoutDefaultLocationsInput = {
 	loanRequests?: Prisma.LoanRequestCreateNestedManyWithoutRequestedByInput;
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutDefaultLocationsInput = {
@@ -2903,6 +3965,10 @@ export type UserUncheckedCreateWithoutDefaultLocationsInput = {
 	loanRequests?: Prisma.LoanRequestUncheckedCreateNestedManyWithoutRequestedByInput;
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutDefaultLocationsInput = {
@@ -2971,6 +4037,10 @@ export type UserUpdateWithoutDefaultLocationsInput = {
 	loanRequests?: Prisma.LoanRequestUpdateManyWithoutRequestedByNestedInput;
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutDefaultLocationsInput = {
@@ -3011,6 +4081,10 @@ export type UserUncheckedUpdateWithoutDefaultLocationsInput = {
 	loanRequests?: Prisma.LoanRequestUncheckedUpdateManyWithoutRequestedByNestedInput;
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutCancelledProductionsInput = {
@@ -3051,6 +4125,10 @@ export type UserCreateWithoutCancelledProductionsInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutCancelledProductionsInput = {
@@ -3091,6 +4169,10 @@ export type UserUncheckedCreateWithoutCancelledProductionsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutCancelledProductionsInput = {
@@ -3159,6 +4241,10 @@ export type UserUpdateWithoutCancelledProductionsInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutCancelledProductionsInput = {
@@ -3199,6 +4285,10 @@ export type UserUncheckedUpdateWithoutCancelledProductionsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutApprovalsWithdrawnInput = {
@@ -3239,6 +4329,10 @@ export type UserCreateWithoutApprovalsWithdrawnInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutApprovalsWithdrawnInput = {
@@ -3279,6 +4373,10 @@ export type UserUncheckedCreateWithoutApprovalsWithdrawnInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutApprovalsWithdrawnInput = {
@@ -3327,6 +4425,10 @@ export type UserCreateWithoutItemsReceivedInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutItemsReceivedInput = {
@@ -3367,6 +4469,10 @@ export type UserUncheckedCreateWithoutItemsReceivedInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutItemsReceivedInput = {
@@ -3415,6 +4521,10 @@ export type UserCreateWithoutReturnsReportedInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutReturnsReportedInput = {
@@ -3455,6 +4565,10 @@ export type UserUncheckedCreateWithoutReturnsReportedInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutReturnsReportedInput = {
@@ -3523,6 +4637,10 @@ export type UserUpdateWithoutApprovalsWithdrawnInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutApprovalsWithdrawnInput = {
@@ -3563,6 +4681,10 @@ export type UserUncheckedUpdateWithoutApprovalsWithdrawnInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUpsertWithoutItemsReceivedInput = {
@@ -3623,6 +4745,10 @@ export type UserUpdateWithoutItemsReceivedInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutItemsReceivedInput = {
@@ -3663,6 +4789,10 @@ export type UserUncheckedUpdateWithoutItemsReceivedInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUpsertWithoutReturnsReportedInput = {
@@ -3723,6 +4853,10 @@ export type UserUpdateWithoutReturnsReportedInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutReturnsReportedInput = {
@@ -3763,6 +4897,10 @@ export type UserUncheckedUpdateWithoutReturnsReportedInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutLoanRequestsInput = {
@@ -3803,6 +4941,10 @@ export type UserCreateWithoutLoanRequestsInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutLoanRequestsInput = {
@@ -3843,6 +4985,10 @@ export type UserUncheckedCreateWithoutLoanRequestsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutLoanRequestsInput = {
@@ -3911,6 +5057,10 @@ export type UserUpdateWithoutLoanRequestsInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutLoanRequestsInput = {
@@ -3951,6 +5101,10 @@ export type UserUncheckedUpdateWithoutLoanRequestsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutRentalTermsVersionsInput = {
@@ -3991,6 +5145,10 @@ export type UserCreateWithoutRentalTermsVersionsInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutRentalTermsVersionsInput = {
@@ -4031,6 +5189,10 @@ export type UserUncheckedCreateWithoutRentalTermsVersionsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutRentalTermsVersionsInput = {
@@ -4099,6 +5261,10 @@ export type UserUpdateWithoutRentalTermsVersionsInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutRentalTermsVersionsInput = {
@@ -4139,6 +5305,10 @@ export type UserUncheckedUpdateWithoutRentalTermsVersionsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutRentalTermsAcceptancesInput = {
@@ -4179,6 +5349,10 @@ export type UserCreateWithoutRentalTermsAcceptancesInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutRentalTermsAcceptancesInput = {
@@ -4219,6 +5393,10 @@ export type UserUncheckedCreateWithoutRentalTermsAcceptancesInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutRentalTermsAcceptancesInput = {
@@ -4287,6 +5465,10 @@ export type UserUpdateWithoutRentalTermsAcceptancesInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutRentalTermsAcceptancesInput = {
@@ -4327,6 +5509,10 @@ export type UserUncheckedUpdateWithoutRentalTermsAcceptancesInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutChecksStartedInput = {
@@ -4367,6 +5553,10 @@ export type UserCreateWithoutChecksStartedInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutChecksStartedInput = {
@@ -4407,6 +5597,10 @@ export type UserUncheckedCreateWithoutChecksStartedInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutChecksStartedInput = {
@@ -4455,6 +5649,10 @@ export type UserCreateWithoutChecksClosedInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutChecksClosedInput = {
@@ -4495,6 +5693,10 @@ export type UserUncheckedCreateWithoutChecksClosedInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutChecksClosedInput = {
@@ -4563,6 +5765,10 @@ export type UserUpdateWithoutChecksStartedInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutChecksStartedInput = {
@@ -4603,6 +5809,10 @@ export type UserUncheckedUpdateWithoutChecksStartedInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUpsertWithoutChecksClosedInput = {
@@ -4663,6 +5873,10 @@ export type UserUpdateWithoutChecksClosedInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutChecksClosedInput = {
@@ -4703,6 +5917,10 @@ export type UserUncheckedUpdateWithoutChecksClosedInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutCheckTicksInput = {
@@ -4743,6 +5961,10 @@ export type UserCreateWithoutCheckTicksInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutCheckTicksInput = {
@@ -4783,6 +6005,10 @@ export type UserUncheckedCreateWithoutCheckTicksInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutCheckTicksInput = {
@@ -4851,6 +6077,10 @@ export type UserUpdateWithoutCheckTicksInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutCheckTicksInput = {
@@ -4891,6 +6121,10 @@ export type UserUncheckedUpdateWithoutCheckTicksInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutCrewAssignmentsInput = {
@@ -4931,6 +6165,10 @@ export type UserCreateWithoutCrewAssignmentsInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutCrewAssignmentsInput = {
@@ -4971,6 +6209,10 @@ export type UserUncheckedCreateWithoutCrewAssignmentsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutCrewAssignmentsInput = {
@@ -5039,6 +6281,10 @@ export type UserUpdateWithoutCrewAssignmentsInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutCrewAssignmentsInput = {
@@ -5079,6 +6325,10 @@ export type UserUncheckedUpdateWithoutCrewAssignmentsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutTransactionsInput = {
@@ -5119,6 +6369,10 @@ export type UserCreateWithoutTransactionsInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutTransactionsInput = {
@@ -5159,6 +6413,10 @@ export type UserUncheckedCreateWithoutTransactionsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutTransactionsInput = {
@@ -5227,6 +6485,10 @@ export type UserUpdateWithoutTransactionsInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutTransactionsInput = {
@@ -5267,6 +6529,10 @@ export type UserUncheckedUpdateWithoutTransactionsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutInspectionsRecordedInput = {
@@ -5307,6 +6573,10 @@ export type UserCreateWithoutInspectionsRecordedInput = {
 	loanRequests?: Prisma.LoanRequestCreateNestedManyWithoutRequestedByInput;
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutInspectionsRecordedInput = {
@@ -5347,6 +6617,10 @@ export type UserUncheckedCreateWithoutInspectionsRecordedInput = {
 	loanRequests?: Prisma.LoanRequestUncheckedCreateNestedManyWithoutRequestedByInput;
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutInspectionsRecordedInput = {
@@ -5415,6 +6689,10 @@ export type UserUpdateWithoutInspectionsRecordedInput = {
 	loanRequests?: Prisma.LoanRequestUpdateManyWithoutRequestedByNestedInput;
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutInspectionsRecordedInput = {
@@ -5455,6 +6733,10 @@ export type UserUncheckedUpdateWithoutInspectionsRecordedInput = {
 	loanRequests?: Prisma.LoanRequestUncheckedUpdateManyWithoutRequestedByNestedInput;
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutCatalogTransactionsInput = {
@@ -5495,6 +6777,10 @@ export type UserCreateWithoutCatalogTransactionsInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutCatalogTransactionsInput = {
@@ -5535,6 +6821,10 @@ export type UserUncheckedCreateWithoutCatalogTransactionsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutCatalogTransactionsInput = {
@@ -5603,6 +6893,10 @@ export type UserUpdateWithoutCatalogTransactionsInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutCatalogTransactionsInput = {
@@ -5643,6 +6937,10 @@ export type UserUncheckedUpdateWithoutCatalogTransactionsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutStocktakesStartedInput = {
@@ -5683,6 +6981,10 @@ export type UserCreateWithoutStocktakesStartedInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutStocktakesStartedInput = {
@@ -5723,6 +7025,10 @@ export type UserUncheckedCreateWithoutStocktakesStartedInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutStocktakesStartedInput = {
@@ -5771,6 +7077,10 @@ export type UserCreateWithoutStocktakesClosedInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutStocktakesClosedInput = {
@@ -5811,6 +7121,10 @@ export type UserUncheckedCreateWithoutStocktakesClosedInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutStocktakesClosedInput = {
@@ -5879,6 +7193,10 @@ export type UserUpdateWithoutStocktakesStartedInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutStocktakesStartedInput = {
@@ -5919,6 +7237,10 @@ export type UserUncheckedUpdateWithoutStocktakesStartedInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUpsertWithoutStocktakesClosedInput = {
@@ -5979,6 +7301,10 @@ export type UserUpdateWithoutStocktakesClosedInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutStocktakesClosedInput = {
@@ -6019,6 +7345,10 @@ export type UserUncheckedUpdateWithoutStocktakesClosedInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutStocktakeFindsInput = {
@@ -6059,6 +7389,10 @@ export type UserCreateWithoutStocktakeFindsInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutStocktakeFindsInput = {
@@ -6099,6 +7433,10 @@ export type UserUncheckedCreateWithoutStocktakeFindsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutStocktakeFindsInput = {
@@ -6167,6 +7505,10 @@ export type UserUpdateWithoutStocktakeFindsInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutStocktakeFindsInput = {
@@ -6207,6 +7549,10 @@ export type UserUncheckedUpdateWithoutStocktakeFindsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutStocktakeCountsInput = {
@@ -6247,6 +7593,10 @@ export type UserCreateWithoutStocktakeCountsInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutStocktakeCountsInput = {
@@ -6287,6 +7637,10 @@ export type UserUncheckedCreateWithoutStocktakeCountsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutStocktakeCountsInput = {
@@ -6355,6 +7709,10 @@ export type UserUpdateWithoutStocktakeCountsInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutStocktakeCountsInput = {
@@ -6395,6 +7753,10 @@ export type UserUncheckedUpdateWithoutStocktakeCountsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutStocktakeEventsInput = {
@@ -6435,6 +7797,10 @@ export type UserCreateWithoutStocktakeEventsInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutStocktakeEventsInput = {
@@ -6475,6 +7841,10 @@ export type UserUncheckedCreateWithoutStocktakeEventsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutStocktakeEventsInput = {
@@ -6543,6 +7913,10 @@ export type UserUpdateWithoutStocktakeEventsInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutStocktakeEventsInput = {
@@ -6583,6 +7957,10 @@ export type UserUncheckedUpdateWithoutStocktakeEventsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutProductDocumentsInput = {
@@ -6623,6 +8001,10 @@ export type UserCreateWithoutProductDocumentsInput = {
 	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutProductDocumentsInput = {
@@ -6663,6 +8045,10 @@ export type UserUncheckedCreateWithoutProductDocumentsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutDismissedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutProductDocumentsInput = {
@@ -6731,6 +8117,10 @@ export type UserUpdateWithoutProductDocumentsInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutProductDocumentsInput = {
@@ -6771,6 +8161,10 @@ export type UserUncheckedUpdateWithoutProductDocumentsInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutBillingDismissalsInput = {
@@ -6811,6 +8205,10 @@ export type UserCreateWithoutBillingDismissalsInput = {
 	loanRequests?: Prisma.LoanRequestCreateNestedManyWithoutRequestedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutBillingDismissalsInput = {
@@ -6851,6 +8249,10 @@ export type UserUncheckedCreateWithoutBillingDismissalsInput = {
 	loanRequests?: Prisma.LoanRequestUncheckedCreateNestedManyWithoutRequestedByInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutUserInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedCreateNestedManyWithoutPerformedByInput;
+	oauthClients?: Prisma.OauthClientUncheckedCreateNestedManyWithoutUserInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedCreateNestedManyWithoutUserInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutBillingDismissalsInput = {
@@ -6919,6 +8321,10 @@ export type UserUpdateWithoutBillingDismissalsInput = {
 	loanRequests?: Prisma.LoanRequestUpdateManyWithoutRequestedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutBillingDismissalsInput = {
@@ -6959,6 +8365,10 @@ export type UserUncheckedUpdateWithoutBillingDismissalsInput = {
 	loanRequests?: Prisma.LoanRequestUncheckedUpdateManyWithoutRequestedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateManyHomeOrgInput = {
@@ -7011,6 +8421,10 @@ export type UserUpdateWithoutHomeOrgInput = {
 	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutHomeOrgInput = {
@@ -7051,6 +8465,10 @@ export type UserUncheckedUpdateWithoutHomeOrgInput = {
 	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutDismissedByNestedInput;
 	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutUserNestedInput;
 	inspectionsRecorded?: Prisma.InspectionUncheckedUpdateManyWithoutPerformedByNestedInput;
+	oauthClients?: Prisma.OauthClientUncheckedUpdateManyWithoutUserNestedInput;
+	oauthRefreshTokens?: Prisma.OauthRefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthAccessTokens?: Prisma.OauthAccessTokenUncheckedUpdateManyWithoutUserNestedInput;
+	oauthConsents?: Prisma.OauthConsentUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateManyWithoutHomeOrgInput = {
@@ -7098,6 +8516,10 @@ export type UserCountOutputType = {
 	billingDismissals: number;
 	defaultLocations: number;
 	inspectionsRecorded: number;
+	oauthClients: number;
+	oauthRefreshTokens: number;
+	oauthAccessTokens: number;
+	oauthConsents: number;
 };
 
 export type UserCountOutputTypeSelect<
@@ -7131,6 +8553,10 @@ export type UserCountOutputTypeSelect<
 	billingDismissals?: boolean | UserCountOutputTypeCountBillingDismissalsArgs;
 	defaultLocations?: boolean | UserCountOutputTypeCountDefaultLocationsArgs;
 	inspectionsRecorded?: boolean | UserCountOutputTypeCountInspectionsRecordedArgs;
+	oauthClients?: boolean | UserCountOutputTypeCountOauthClientsArgs;
+	oauthRefreshTokens?: boolean | UserCountOutputTypeCountOauthRefreshTokensArgs;
+	oauthAccessTokens?: boolean | UserCountOutputTypeCountOauthAccessTokensArgs;
+	oauthConsents?: boolean | UserCountOutputTypeCountOauthConsentsArgs;
 };
 
 /**
@@ -7397,6 +8823,42 @@ export type UserCountOutputTypeCountInspectionsRecordedArgs<
 	where?: Prisma.InspectionWhereInput;
 };
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountOauthClientsArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	where?: Prisma.OauthClientWhereInput;
+};
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountOauthRefreshTokensArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	where?: Prisma.OauthRefreshTokenWhereInput;
+};
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountOauthAccessTokensArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	where?: Prisma.OauthAccessTokenWhereInput;
+};
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountOauthConsentsArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	where?: Prisma.OauthConsentWhereInput;
+};
+
 export type UserSelect<
 	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
 > = runtime.Types.Extensions.GetSelect<
@@ -7440,6 +8902,10 @@ export type UserSelect<
 		billingDismissals?: boolean | Prisma.User$billingDismissalsArgs<ExtArgs>;
 		defaultLocations?: boolean | Prisma.User$defaultLocationsArgs<ExtArgs>;
 		inspectionsRecorded?: boolean | Prisma.User$inspectionsRecordedArgs<ExtArgs>;
+		oauthClients?: boolean | Prisma.User$oauthClientsArgs<ExtArgs>;
+		oauthRefreshTokens?: boolean | Prisma.User$oauthRefreshTokensArgs<ExtArgs>;
+		oauthAccessTokens?: boolean | Prisma.User$oauthAccessTokensArgs<ExtArgs>;
+		oauthConsents?: boolean | Prisma.User$oauthConsentsArgs<ExtArgs>;
 		_count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>;
 	},
 	ExtArgs['result']['user']
@@ -7543,6 +9009,10 @@ export type UserInclude<
 	billingDismissals?: boolean | Prisma.User$billingDismissalsArgs<ExtArgs>;
 	defaultLocations?: boolean | Prisma.User$defaultLocationsArgs<ExtArgs>;
 	inspectionsRecorded?: boolean | Prisma.User$inspectionsRecordedArgs<ExtArgs>;
+	oauthClients?: boolean | Prisma.User$oauthClientsArgs<ExtArgs>;
+	oauthRefreshTokens?: boolean | Prisma.User$oauthRefreshTokensArgs<ExtArgs>;
+	oauthAccessTokens?: boolean | Prisma.User$oauthAccessTokensArgs<ExtArgs>;
+	oauthConsents?: boolean | Prisma.User$oauthConsentsArgs<ExtArgs>;
 	_count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type UserIncludeCreateManyAndReturn<
@@ -7590,6 +9060,10 @@ export type $UserPayload<
 		billingDismissals: Prisma.$BillingDismissalPayload<ExtArgs>[];
 		defaultLocations: Prisma.$UserDefaultLocationPayload<ExtArgs>[];
 		inspectionsRecorded: Prisma.$InspectionPayload<ExtArgs>[];
+		oauthClients: Prisma.$OauthClientPayload<ExtArgs>[];
+		oauthRefreshTokens: Prisma.$OauthRefreshTokenPayload<ExtArgs>[];
+		oauthAccessTokens: Prisma.$OauthAccessTokenPayload<ExtArgs>[];
+		oauthConsents: Prisma.$OauthConsentPayload<ExtArgs>[];
 	};
 	scalars: runtime.Types.Extensions.GetPayloadResult<
 		{
@@ -8428,6 +9902,50 @@ export interface Prisma__UserClient<
 	): Prisma.PrismaPromise<
 		| runtime.Types.Result.GetResult<
 				Prisma.$InspectionPayload<ExtArgs>,
+				T,
+				'findMany',
+				GlobalOmitOptions
+		  >
+		| Null
+	>;
+	oauthClients<T extends Prisma.User$oauthClientsArgs<ExtArgs> = {}>(
+		args?: Prisma.Subset<T, Prisma.User$oauthClientsArgs<ExtArgs>>
+	): Prisma.PrismaPromise<
+		| runtime.Types.Result.GetResult<
+				Prisma.$OauthClientPayload<ExtArgs>,
+				T,
+				'findMany',
+				GlobalOmitOptions
+		  >
+		| Null
+	>;
+	oauthRefreshTokens<T extends Prisma.User$oauthRefreshTokensArgs<ExtArgs> = {}>(
+		args?: Prisma.Subset<T, Prisma.User$oauthRefreshTokensArgs<ExtArgs>>
+	): Prisma.PrismaPromise<
+		| runtime.Types.Result.GetResult<
+				Prisma.$OauthRefreshTokenPayload<ExtArgs>,
+				T,
+				'findMany',
+				GlobalOmitOptions
+		  >
+		| Null
+	>;
+	oauthAccessTokens<T extends Prisma.User$oauthAccessTokensArgs<ExtArgs> = {}>(
+		args?: Prisma.Subset<T, Prisma.User$oauthAccessTokensArgs<ExtArgs>>
+	): Prisma.PrismaPromise<
+		| runtime.Types.Result.GetResult<
+				Prisma.$OauthAccessTokenPayload<ExtArgs>,
+				T,
+				'findMany',
+				GlobalOmitOptions
+		  >
+		| Null
+	>;
+	oauthConsents<T extends Prisma.User$oauthConsentsArgs<ExtArgs> = {}>(
+		args?: Prisma.Subset<T, Prisma.User$oauthConsentsArgs<ExtArgs>>
+	): Prisma.PrismaPromise<
+		| runtime.Types.Result.GetResult<
+				Prisma.$OauthConsentPayload<ExtArgs>,
 				T,
 				'findMany',
 				GlobalOmitOptions
@@ -9682,6 +11200,116 @@ export type User$inspectionsRecordedArgs<
 	take?: number;
 	skip?: number;
 	distinct?: Prisma.InspectionScalarFieldEnum | Prisma.InspectionScalarFieldEnum[];
+};
+
+/**
+ * User.oauthClients
+ */
+export type User$oauthClientsArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	/**
+	 * Select specific fields to fetch from the OauthClient
+	 */
+	select?: Prisma.OauthClientSelect<ExtArgs> | null;
+	/**
+	 * Omit specific fields from the OauthClient
+	 */
+	omit?: Prisma.OauthClientOmit<ExtArgs> | null;
+	/**
+	 * Choose, which related nodes to fetch as well
+	 */
+	include?: Prisma.OauthClientInclude<ExtArgs> | null;
+	where?: Prisma.OauthClientWhereInput;
+	orderBy?:
+		Prisma.OauthClientOrderByWithRelationInput | Prisma.OauthClientOrderByWithRelationInput[];
+	cursor?: Prisma.OauthClientWhereUniqueInput;
+	take?: number;
+	skip?: number;
+	distinct?: Prisma.OauthClientScalarFieldEnum | Prisma.OauthClientScalarFieldEnum[];
+};
+
+/**
+ * User.oauthRefreshTokens
+ */
+export type User$oauthRefreshTokensArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	/**
+	 * Select specific fields to fetch from the OauthRefreshToken
+	 */
+	select?: Prisma.OauthRefreshTokenSelect<ExtArgs> | null;
+	/**
+	 * Omit specific fields from the OauthRefreshToken
+	 */
+	omit?: Prisma.OauthRefreshTokenOmit<ExtArgs> | null;
+	/**
+	 * Choose, which related nodes to fetch as well
+	 */
+	include?: Prisma.OauthRefreshTokenInclude<ExtArgs> | null;
+	where?: Prisma.OauthRefreshTokenWhereInput;
+	orderBy?:
+		| Prisma.OauthRefreshTokenOrderByWithRelationInput
+		| Prisma.OauthRefreshTokenOrderByWithRelationInput[];
+	cursor?: Prisma.OauthRefreshTokenWhereUniqueInput;
+	take?: number;
+	skip?: number;
+	distinct?: Prisma.OauthRefreshTokenScalarFieldEnum | Prisma.OauthRefreshTokenScalarFieldEnum[];
+};
+
+/**
+ * User.oauthAccessTokens
+ */
+export type User$oauthAccessTokensArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	/**
+	 * Select specific fields to fetch from the OauthAccessToken
+	 */
+	select?: Prisma.OauthAccessTokenSelect<ExtArgs> | null;
+	/**
+	 * Omit specific fields from the OauthAccessToken
+	 */
+	omit?: Prisma.OauthAccessTokenOmit<ExtArgs> | null;
+	/**
+	 * Choose, which related nodes to fetch as well
+	 */
+	include?: Prisma.OauthAccessTokenInclude<ExtArgs> | null;
+	where?: Prisma.OauthAccessTokenWhereInput;
+	orderBy?:
+		| Prisma.OauthAccessTokenOrderByWithRelationInput
+		| Prisma.OauthAccessTokenOrderByWithRelationInput[];
+	cursor?: Prisma.OauthAccessTokenWhereUniqueInput;
+	take?: number;
+	skip?: number;
+	distinct?: Prisma.OauthAccessTokenScalarFieldEnum | Prisma.OauthAccessTokenScalarFieldEnum[];
+};
+
+/**
+ * User.oauthConsents
+ */
+export type User$oauthConsentsArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	/**
+	 * Select specific fields to fetch from the OauthConsent
+	 */
+	select?: Prisma.OauthConsentSelect<ExtArgs> | null;
+	/**
+	 * Omit specific fields from the OauthConsent
+	 */
+	omit?: Prisma.OauthConsentOmit<ExtArgs> | null;
+	/**
+	 * Choose, which related nodes to fetch as well
+	 */
+	include?: Prisma.OauthConsentInclude<ExtArgs> | null;
+	where?: Prisma.OauthConsentWhereInput;
+	orderBy?:
+		Prisma.OauthConsentOrderByWithRelationInput | Prisma.OauthConsentOrderByWithRelationInput[];
+	cursor?: Prisma.OauthConsentWhereUniqueInput;
+	take?: number;
+	skip?: number;
+	distinct?: Prisma.OauthConsentScalarFieldEnum | Prisma.OauthConsentScalarFieldEnum[];
 };
 
 /**

@@ -56,7 +56,9 @@
 	},
 	"dependencies": {
 		"@aws-sdk/client-s3": "^3.1116.0",
+		"@better-auth/oauth-provider": "1.7.1",
 		"@imgly/background-removal": "^1.7.0",
+		"@modelcontextprotocol/sdk": "1.32.2",
 		"@pdf-lib/fontkit": "^1.1.1",
 		"@prisma/adapter-pg": "^7.9.1",
 		"@prisma/client": "^7.9.1",
@@ -64,8 +66,10 @@
 		"better-auth": "^1.7.1",
 		"bwip-js": "^4.11.4",
 		"dotenv": "^17.4.2",
+		"exceljs": "^4.4.0",
 		"html5-qrcode": "^2.3.8",
 		"hyphen": "1.14.1",
+		"jose": "6.2.10",
 		"marked": "^18.0.14",
 		"nodemailer": "^9.0.5",
 		"pdf-lib": "^1.17.1",
@@ -76,7 +80,8 @@
 		"svelte-sonner": "^1.2.1",
 		"valibot": "^1.4.2",
 		"wuchale": "^0.25.8",
-		"yaml": "^2.9.0"
+		"yaml": "^2.9.0",
+		"zod": "4.4.3"
 	},
 	"imports": {
 		"#lib": "./src/lib/index.js",

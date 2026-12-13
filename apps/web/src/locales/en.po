@@ -3116,6 +3116,7 @@ msgstr "Copying…"
 #: src/lib/components/ui/invitations/invitation-link.svelte
 #: src/lib/components/ui/license-credentials/license-reveal-modal.svelte
 #: src/routes/offers/[id]/offer-detail.svelte
+#: src/routes/profile/+page.svelte
 msgid "Copy"
 msgstr "Copy"
 
@@ -4422,8 +4423,10 @@ msgid "Catalog"
 msgstr "Catalog"
 
 #. 0: info.booked.count; 1: info.booked.total
+#. 0: row.insuredUnits; 1: row.units
 #. 0: index + 1; 1: visible.length
 #: src/lib/components/ui/production-hover-card/production-hover-card.svelte
+#: src/routes/orgs/[id]/equipment/value/+page.svelte
 #: src/routes/products/+page.svelte
 msgid "{0} of {1}"
 msgstr "{0} of {1}"
@@ -15133,3 +15136,161 @@ msgstr "Hide withdrawn devices"
 #: src/routes/productions/[id]/production-detail.svelte
 msgid "Show withdrawn devices"
 msgstr "Show withdrawn devices"
+
+#: src/routes/admin/catalog-log/+page.svelte
+msgid "Insurance set"
+msgstr "Insurance set"
+
+#: src/routes/assets/[id]/asset-detail.svelte
+msgid "As its product (Equipment value page)"
+msgstr "As its product (Equipment value page)"
+
+#: src/routes/assets/[id]/asset-detail.svelte
+#: src/routes/orgs/[id]/equipment/value/+page.svelte
+#: src/routes/orgs/[id]/equipment/value/+page.svelte
+msgid "Insured"
+msgstr "Insured"
+
+#: src/routes/assets/[id]/asset-detail.svelte
+msgid "Not insured"
+msgstr "Not insured"
+
+#: src/routes/assets/[id]/asset-detail.svelte
+msgid "Insurance"
+msgstr "Insurance"
+
+#: src/routes/orgs/[id]/equipment/value/+page.svelte
+msgid "<0/> Export"
+msgstr "<0/> Export"
+
+#: src/routes/orgs/[id]/equipment/value/+page.svelte
+msgid "Insurance list"
+msgstr "Insurance list"
+
+#: src/routes/orgs/[id]/equipment/value/+page.svelte
+msgid "One row per insured unit, with serial number and purchase date"
+msgstr "One row per insured unit, with serial number and purchase date"
+
+#: src/routes/orgs/[id]/equipment/value/+page.svelte
+msgid "Value list"
+msgstr "Value list"
+
+#: src/routes/orgs/[id]/equipment/value/+page.svelte
+msgid "One row per product, with units, price and value"
+msgstr "One row per product, with units, price and value"
+
+#: src/routes/orgs/[id]/equipment/value/+page.svelte
+msgid "Insured value"
+msgstr "Insured value"
+
+#: src/routes/orgs/[id]/equipment/value/+page.svelte
+msgid "Every unit is insured"
+msgstr "Every unit is insured"
+
+#. 0: units - insuredUnits
+#: src/routes/orgs/[id]/equipment/value/+page.svelte
+msgid "{0} units not insured"
+msgstr "{0} units not insured"
+
+#: src/routes/auth/consent/+page.svelte
+msgid "The request could not be completed"
+msgstr "The request could not be completed"
+
+#: src/routes/auth/consent/+page.svelte
+msgid "Allow access | Technikpool"
+msgstr "Allow access | Technikpool"
+
+#. 0: data.clientName
+#: src/routes/auth/consent/+page.svelte
+msgid "Allow {0} to use Technikpool?"
+msgstr "Allow {0} to use Technikpool?"
+
+#. 0: data.user?.email
+#: src/routes/auth/consent/+page.svelte
+msgid "It will act as you, signed in as {0}, with exactly your rights: it can read and change everything you can, in every organization you belong to."
+msgstr "It will act as you, signed in as {0}, with exactly your rights: it can read and change everything you can, in every organization you belong to."
+
+#: src/routes/auth/consent/+page.svelte
+msgid "After this you go back to <0/>. Only allow it if you set this connection up yourself just now."
+msgstr "After this you go back to <0/>. Only allow it if you set this connection up yourself just now."
+
+#: src/routes/auth/consent/+page.svelte
+msgid "This page was opened without a sign-in request. Start again from the app."
+msgstr "This page was opened without a sign-in request. Start again from the app."
+
+#: src/routes/auth/consent/+page.svelte
+msgid "Allow"
+msgstr "Allow"
+
+#: src/routes/auth/consent/+page.svelte
+msgid "Deny"
+msgstr "Deny"
+
+#~ msgid "You can end the access at any time by signing out of all sessions on your profile."
+#~ msgstr "You can end the access at any time by signing out of all sessions on your profile."
+
+#: src/routes/profile/+page.svelte
+msgid "Access revoked"
+msgstr "Access revoked"
+
+#: src/routes/profile/+page.svelte
+msgid "Connected apps"
+msgstr "Connected apps"
+
+#: src/routes/profile/+page.svelte
+msgid "AI assistants such as Claude that you allowed to use Technikpool as you, with your rights. Revoking ends their access at once."
+msgstr "AI assistants such as Claude that you allowed to use Technikpool as you, with your rights. Revoking ends their access at once."
+
+#: src/routes/profile/+page.svelte
+msgid "No apps connected."
+msgstr "No apps connected."
+
+#. 0: new Date(app.lastUsedAt).toLocaleDateString('de-DE')
+#: src/routes/profile/+page.svelte
+msgid "· last signed in {0}"
+msgstr "· last signed in {0}"
+
+#. 0: app.redirectHost ?? ''; 1: new Date( app.connectedAt ).toLocaleDateString('de-DE')
+#: src/routes/profile/+page.svelte
+msgid "{0} · connected {1}<0/>"
+msgstr "{0} · connected {1}<0/>"
+
+#: src/routes/profile/+page.svelte
+msgid "Revoke"
+msgstr "Revoke"
+
+#: src/routes/auth/consent/+page.svelte
+msgid "Allow this app to use Technikpool?"
+msgstr "Allow this app to use Technikpool?"
+
+#: src/routes/auth/consent/+page.svelte
+msgid "You can take the access back at any time under Connected apps on your profile."
+msgstr "You can take the access back at any time under Connected apps on your profile."
+
+#: src/routes/profile/+page.svelte
+msgid "Address copied"
+msgstr "Address copied"
+
+#: src/routes/profile/+page.svelte
+msgid "On claude.ai, open Settings › Connectors and choose “Add custom connector”."
+msgstr "On claude.ai, open Settings › Connectors and choose “Add custom connector”."
+
+#: src/routes/profile/+page.svelte
+msgid "Give it a name, such as Technikpool, and paste this address:"
+msgstr "Give it a name, such as Technikpool, and paste this address:"
+
+#: src/routes/profile/+page.svelte
+msgid "Sign in to Technikpool when asked and allow access."
+msgstr "Sign in to Technikpool when asked and allow access."
+
+#: src/routes/profile/+page.svelte
+msgid "Done. The connector then works in every Claude app on your account, on the computer and on the phone. Ask Claude, for example, which devices still have no price."
+msgstr "Done. The connector then works in every Claude app on your account, on the computer and on the phone. Ask Claude, for example, which devices still have no price."
+
+#: src/routes/profile/+page.svelte
+msgid "Connect Claude"
+msgstr "Connect Claude"
+
+#: src/routes/profile/+page.svelte
+msgid "Claude Code: <0/>, then sign in with /mcp."
+msgstr "Claude Code: <0/>, then sign in with /mcp."

@@ -327,6 +327,7 @@ export type ProductWhereInput = {
 	createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null;
 	assets?: Prisma.AssetListRelationFilter;
 	orgPrices?: Prisma.OrgProductPriceListRelationFilter;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionListRelationFilter;
 	stocktakeLines?: Prisma.StocktakeLineListRelationFilter;
 	stocktakeCounts?: Prisma.StocktakeCountListRelationFilter;
 	ports?: Prisma.ProductPortListRelationFilter;
@@ -362,6 +363,7 @@ export type ProductOrderByWithRelationInput = {
 	createdBy?: Prisma.UserOrderByWithRelationInput;
 	assets?: Prisma.AssetOrderByRelationAggregateInput;
 	orgPrices?: Prisma.OrgProductPriceOrderByRelationAggregateInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionOrderByRelationAggregateInput;
 	stocktakeLines?: Prisma.StocktakeLineOrderByRelationAggregateInput;
 	stocktakeCounts?: Prisma.StocktakeCountOrderByRelationAggregateInput;
 	ports?: Prisma.ProductPortOrderByRelationAggregateInput;
@@ -410,6 +412,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<
 		createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null;
 		assets?: Prisma.AssetListRelationFilter;
 		orgPrices?: Prisma.OrgProductPriceListRelationFilter;
+		insuranceExclusions?: Prisma.OrgInsuranceExclusionListRelationFilter;
 		stocktakeLines?: Prisma.StocktakeLineListRelationFilter;
 		stocktakeCounts?: Prisma.StocktakeCountListRelationFilter;
 		ports?: Prisma.ProductPortListRelationFilter;
@@ -492,6 +495,7 @@ export type ProductCreateInput = {
 	createdBy?: Prisma.UserCreateNestedOneWithoutCreatedProductsInput;
 	assets?: Prisma.AssetCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
@@ -522,6 +526,7 @@ export type ProductUncheckedCreateInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedCreateNestedManyWithoutProductInput;
 	assets?: Prisma.AssetUncheckedCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
@@ -552,6 +557,7 @@ export type ProductUpdateInput = {
 	createdBy?: Prisma.UserUpdateOneWithoutCreatedProductsNestedInput;
 	assets?: Prisma.AssetUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
@@ -582,6 +588,7 @@ export type ProductUncheckedUpdateInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedUpdateManyWithoutProductNestedInput;
 	assets?: Prisma.AssetUncheckedUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
@@ -1235,6 +1242,32 @@ export type ProductUpdateOneRequiredWithoutOrgPricesNestedInput = {
 	>;
 };
 
+export type ProductCreateNestedOneWithoutInsuranceExclusionsInput = {
+	create?: Prisma.XOR<
+		Prisma.ProductCreateWithoutInsuranceExclusionsInput,
+		Prisma.ProductUncheckedCreateWithoutInsuranceExclusionsInput
+	>;
+	connectOrCreate?: Prisma.ProductCreateOrConnectWithoutInsuranceExclusionsInput;
+	connect?: Prisma.ProductWhereUniqueInput;
+};
+
+export type ProductUpdateOneRequiredWithoutInsuranceExclusionsNestedInput = {
+	create?: Prisma.XOR<
+		Prisma.ProductCreateWithoutInsuranceExclusionsInput,
+		Prisma.ProductUncheckedCreateWithoutInsuranceExclusionsInput
+	>;
+	connectOrCreate?: Prisma.ProductCreateOrConnectWithoutInsuranceExclusionsInput;
+	upsert?: Prisma.ProductUpsertWithoutInsuranceExclusionsInput;
+	connect?: Prisma.ProductWhereUniqueInput;
+	update?: Prisma.XOR<
+		Prisma.XOR<
+			Prisma.ProductUpdateToOneWithWhereWithoutInsuranceExclusionsInput,
+			Prisma.ProductUpdateWithoutInsuranceExclusionsInput
+		>,
+		Prisma.ProductUncheckedUpdateWithoutInsuranceExclusionsInput
+	>;
+};
+
 export type ProductCreateNestedOneWithoutAssetsInput = {
 	create?: Prisma.XOR<
 		Prisma.ProductCreateWithoutAssetsInput,
@@ -1495,6 +1528,7 @@ export type ProductCreateWithoutCreatedByInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalCreateNestedManyWithoutProductInput;
 	assets?: Prisma.AssetCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
@@ -1524,6 +1558,7 @@ export type ProductUncheckedCreateWithoutCreatedByInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedCreateNestedManyWithoutProductInput;
 	assets?: Prisma.AssetUncheckedCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
@@ -1617,6 +1652,7 @@ export type ProductCreateWithoutManufacturerInput = {
 	createdBy?: Prisma.UserCreateNestedOneWithoutCreatedProductsInput;
 	assets?: Prisma.AssetCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
@@ -1646,6 +1682,7 @@ export type ProductUncheckedCreateWithoutManufacturerInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedCreateNestedManyWithoutProductInput;
 	assets?: Prisma.AssetUncheckedCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
@@ -1716,6 +1753,7 @@ export type ProductCreateWithoutConnectorARefInput = {
 	createdBy?: Prisma.UserCreateNestedOneWithoutCreatedProductsInput;
 	assets?: Prisma.AssetCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
@@ -1745,6 +1783,7 @@ export type ProductUncheckedCreateWithoutConnectorARefInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedCreateNestedManyWithoutProductInput;
 	assets?: Prisma.AssetUncheckedCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
@@ -1787,6 +1826,7 @@ export type ProductCreateWithoutConnectorBRefInput = {
 	createdBy?: Prisma.UserCreateNestedOneWithoutCreatedProductsInput;
 	assets?: Prisma.AssetCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
@@ -1816,6 +1856,7 @@ export type ProductUncheckedCreateWithoutConnectorBRefInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedCreateNestedManyWithoutProductInput;
 	assets?: Prisma.AssetUncheckedCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
@@ -1915,6 +1956,7 @@ export type ProductCreateWithoutPortsInput = {
 	createdBy?: Prisma.UserCreateNestedOneWithoutCreatedProductsInput;
 	assets?: Prisma.AssetCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentCreateNestedManyWithoutProductInput;
@@ -1944,6 +1986,7 @@ export type ProductUncheckedCreateWithoutPortsInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedCreateNestedManyWithoutProductInput;
 	assets?: Prisma.AssetUncheckedCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutProductInput;
@@ -2001,6 +2044,7 @@ export type ProductUpdateWithoutPortsInput = {
 	createdBy?: Prisma.UserUpdateOneWithoutCreatedProductsNestedInput;
 	assets?: Prisma.AssetUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUpdateManyWithoutProductNestedInput;
@@ -2030,6 +2074,7 @@ export type ProductUncheckedUpdateWithoutPortsInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedUpdateManyWithoutProductNestedInput;
 	assets?: Prisma.AssetUncheckedUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUncheckedUpdateManyWithoutProductNestedInput;
@@ -2058,6 +2103,7 @@ export type ProductCreateWithoutWaysInput = {
 	createdBy?: Prisma.UserCreateNestedOneWithoutCreatedProductsInput;
 	assets?: Prisma.AssetCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
@@ -2087,6 +2133,7 @@ export type ProductUncheckedCreateWithoutWaysInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedCreateNestedManyWithoutProductInput;
 	assets?: Prisma.AssetUncheckedCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
@@ -2144,6 +2191,7 @@ export type ProductUpdateWithoutWaysInput = {
 	createdBy?: Prisma.UserUpdateOneWithoutCreatedProductsNestedInput;
 	assets?: Prisma.AssetUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
@@ -2173,6 +2221,7 @@ export type ProductUncheckedUpdateWithoutWaysInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedUpdateManyWithoutProductNestedInput;
 	assets?: Prisma.AssetUncheckedUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
@@ -2202,6 +2251,7 @@ export type ProductCreateWithoutCategoryInput = {
 	createdBy?: Prisma.UserCreateNestedOneWithoutCreatedProductsInput;
 	assets?: Prisma.AssetCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
@@ -2231,6 +2281,7 @@ export type ProductUncheckedCreateWithoutCategoryInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedCreateNestedManyWithoutProductInput;
 	assets?: Prisma.AssetUncheckedCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
@@ -2301,6 +2352,7 @@ export type ProductCreateWithoutOrgPricesInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalCreateNestedManyWithoutProductInput;
 	createdBy?: Prisma.UserCreateNestedOneWithoutCreatedProductsInput;
 	assets?: Prisma.AssetCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
@@ -2330,6 +2382,7 @@ export type ProductUncheckedCreateWithoutOrgPricesInput = {
 	inspectionTypes?: Prisma.ProductInspectionTypeUncheckedCreateNestedManyWithoutProductInput;
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedCreateNestedManyWithoutProductInput;
 	assets?: Prisma.AssetUncheckedCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
@@ -2387,6 +2440,7 @@ export type ProductUpdateWithoutOrgPricesInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUpdateManyWithoutProductNestedInput;
 	createdBy?: Prisma.UserUpdateOneWithoutCreatedProductsNestedInput;
 	assets?: Prisma.AssetUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
@@ -2416,6 +2470,155 @@ export type ProductUncheckedUpdateWithoutOrgPricesInput = {
 	inspectionTypes?: Prisma.ProductInspectionTypeUncheckedUpdateManyWithoutProductNestedInput;
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedUpdateManyWithoutProductNestedInput;
 	assets?: Prisma.AssetUncheckedUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutProductNestedInput;
+	stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutProductNestedInput;
+	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
+	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
+	documents?: Prisma.ProductDocumentUncheckedUpdateManyWithoutProductNestedInput;
+	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedUpdateManyWithoutFeaturedProductsNestedInput;
+};
+
+export type ProductCreateWithoutInsuranceExclusionsInput = {
+	id?: string;
+	name: string;
+	imagePath?: string | null;
+	caption?: string | null;
+	details?: string | null;
+	cableType?: string | null;
+	lengthCm?: number | null;
+	isLicense?: boolean;
+	notInterchangeable?: boolean;
+	isContainer?: boolean;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	manufacturer?: Prisma.ManufacturerCreateNestedOneWithoutProductsInput;
+	category: Prisma.CategoryCreateNestedOneWithoutProductsInput;
+	connectorARef?: Prisma.ConnectorCreateNestedOneWithoutProductEndsAInput;
+	connectorBRef?: Prisma.ConnectorCreateNestedOneWithoutProductEndsBInput;
+	ways?: Prisma.CableWayCreateNestedManyWithoutProductInput;
+	inspectionTypes?: Prisma.ProductInspectionTypeCreateNestedManyWithoutProductInput;
+	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalCreateNestedManyWithoutProductInput;
+	createdBy?: Prisma.UserCreateNestedOneWithoutCreatedProductsInput;
+	assets?: Prisma.AssetCreateNestedManyWithoutProductInput;
+	orgPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutProductInput;
+	stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutProductInput;
+	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
+	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
+	documents?: Prisma.ProductDocumentCreateNestedManyWithoutProductInput;
+	featuredInBundleTemplates?: Prisma.BundleTemplateCreateNestedManyWithoutFeaturedProductsInput;
+};
+
+export type ProductUncheckedCreateWithoutInsuranceExclusionsInput = {
+	id?: string;
+	name: string;
+	manufacturerId?: string | null;
+	categoryId: string;
+	imagePath?: string | null;
+	caption?: string | null;
+	details?: string | null;
+	cableType?: string | null;
+	connectorAId?: string | null;
+	connectorBId?: string | null;
+	lengthCm?: number | null;
+	isLicense?: boolean;
+	notInterchangeable?: boolean;
+	isContainer?: boolean;
+	createdById?: string | null;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	ways?: Prisma.CableWayUncheckedCreateNestedManyWithoutProductInput;
+	inspectionTypes?: Prisma.ProductInspectionTypeUncheckedCreateNestedManyWithoutProductInput;
+	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedCreateNestedManyWithoutProductInput;
+	assets?: Prisma.AssetUncheckedCreateNestedManyWithoutProductInput;
+	orgPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutProductInput;
+	stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutProductInput;
+	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
+	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
+	documents?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutProductInput;
+	featuredInBundleTemplates?: Prisma.BundleTemplateUncheckedCreateNestedManyWithoutFeaturedProductsInput;
+};
+
+export type ProductCreateOrConnectWithoutInsuranceExclusionsInput = {
+	where: Prisma.ProductWhereUniqueInput;
+	create: Prisma.XOR<
+		Prisma.ProductCreateWithoutInsuranceExclusionsInput,
+		Prisma.ProductUncheckedCreateWithoutInsuranceExclusionsInput
+	>;
+};
+
+export type ProductUpsertWithoutInsuranceExclusionsInput = {
+	update: Prisma.XOR<
+		Prisma.ProductUpdateWithoutInsuranceExclusionsInput,
+		Prisma.ProductUncheckedUpdateWithoutInsuranceExclusionsInput
+	>;
+	create: Prisma.XOR<
+		Prisma.ProductCreateWithoutInsuranceExclusionsInput,
+		Prisma.ProductUncheckedCreateWithoutInsuranceExclusionsInput
+	>;
+	where?: Prisma.ProductWhereInput;
+};
+
+export type ProductUpdateToOneWithWhereWithoutInsuranceExclusionsInput = {
+	where?: Prisma.ProductWhereInput;
+	data: Prisma.XOR<
+		Prisma.ProductUpdateWithoutInsuranceExclusionsInput,
+		Prisma.ProductUncheckedUpdateWithoutInsuranceExclusionsInput
+	>;
+};
+
+export type ProductUpdateWithoutInsuranceExclusionsInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	imagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	cableType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	lengthCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+	isLicense?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	notInterchangeable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	isContainer?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	manufacturer?: Prisma.ManufacturerUpdateOneWithoutProductsNestedInput;
+	category?: Prisma.CategoryUpdateOneRequiredWithoutProductsNestedInput;
+	connectorARef?: Prisma.ConnectorUpdateOneWithoutProductEndsANestedInput;
+	connectorBRef?: Prisma.ConnectorUpdateOneWithoutProductEndsBNestedInput;
+	ways?: Prisma.CableWayUpdateManyWithoutProductNestedInput;
+	inspectionTypes?: Prisma.ProductInspectionTypeUpdateManyWithoutProductNestedInput;
+	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUpdateManyWithoutProductNestedInput;
+	createdBy?: Prisma.UserUpdateOneWithoutCreatedProductsNestedInput;
+	assets?: Prisma.AssetUpdateManyWithoutProductNestedInput;
+	orgPrices?: Prisma.OrgProductPriceUpdateManyWithoutProductNestedInput;
+	stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutProductNestedInput;
+	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
+	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
+	documents?: Prisma.ProductDocumentUpdateManyWithoutProductNestedInput;
+	featuredInBundleTemplates?: Prisma.BundleTemplateUpdateManyWithoutFeaturedProductsNestedInput;
+};
+
+export type ProductUncheckedUpdateWithoutInsuranceExclusionsInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	manufacturerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	categoryId?: Prisma.StringFieldUpdateOperationsInput | string;
+	imagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	cableType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	connectorAId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	connectorBId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	lengthCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+	isLicense?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	notInterchangeable?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	isContainer?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	ways?: Prisma.CableWayUncheckedUpdateManyWithoutProductNestedInput;
+	inspectionTypes?: Prisma.ProductInspectionTypeUncheckedUpdateManyWithoutProductNestedInput;
+	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedUpdateManyWithoutProductNestedInput;
+	assets?: Prisma.AssetUncheckedUpdateManyWithoutProductNestedInput;
+	orgPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
@@ -2445,6 +2648,7 @@ export type ProductCreateWithoutAssetsInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalCreateNestedManyWithoutProductInput;
 	createdBy?: Prisma.UserCreateNestedOneWithoutCreatedProductsInput;
 	orgPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
@@ -2474,6 +2678,7 @@ export type ProductUncheckedCreateWithoutAssetsInput = {
 	inspectionTypes?: Prisma.ProductInspectionTypeUncheckedCreateNestedManyWithoutProductInput;
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
@@ -2531,6 +2736,7 @@ export type ProductUpdateWithoutAssetsInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUpdateManyWithoutProductNestedInput;
 	createdBy?: Prisma.UserUpdateOneWithoutCreatedProductsNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
@@ -2560,6 +2766,7 @@ export type ProductUncheckedUpdateWithoutAssetsInput = {
 	inspectionTypes?: Prisma.ProductInspectionTypeUncheckedUpdateManyWithoutProductNestedInput;
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
@@ -2590,6 +2797,7 @@ export type ProductCreateWithoutFeaturedInBundleTemplatesInput = {
 	createdBy?: Prisma.UserCreateNestedOneWithoutCreatedProductsInput;
 	assets?: Prisma.AssetCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
@@ -2619,6 +2827,7 @@ export type ProductUncheckedCreateWithoutFeaturedInBundleTemplatesInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedCreateNestedManyWithoutProductInput;
 	assets?: Prisma.AssetUncheckedCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
@@ -2683,6 +2892,7 @@ export type ProductCreateWithoutInspectionTypesInput = {
 	createdBy?: Prisma.UserCreateNestedOneWithoutCreatedProductsInput;
 	assets?: Prisma.AssetCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
@@ -2712,6 +2922,7 @@ export type ProductUncheckedCreateWithoutInspectionTypesInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedCreateNestedManyWithoutProductInput;
 	assets?: Prisma.AssetUncheckedCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
@@ -2769,6 +2980,7 @@ export type ProductUpdateWithoutInspectionTypesInput = {
 	createdBy?: Prisma.UserUpdateOneWithoutCreatedProductsNestedInput;
 	assets?: Prisma.AssetUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
@@ -2798,6 +3010,7 @@ export type ProductUncheckedUpdateWithoutInspectionTypesInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedUpdateManyWithoutProductNestedInput;
 	assets?: Prisma.AssetUncheckedUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
@@ -2827,6 +3040,7 @@ export type ProductCreateWithoutOrgInspectionIntervalsInput = {
 	createdBy?: Prisma.UserCreateNestedOneWithoutCreatedProductsInput;
 	assets?: Prisma.AssetCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
@@ -2856,6 +3070,7 @@ export type ProductUncheckedCreateWithoutOrgInspectionIntervalsInput = {
 	inspectionTypes?: Prisma.ProductInspectionTypeUncheckedCreateNestedManyWithoutProductInput;
 	assets?: Prisma.AssetUncheckedCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
@@ -2913,6 +3128,7 @@ export type ProductUpdateWithoutOrgInspectionIntervalsInput = {
 	createdBy?: Prisma.UserUpdateOneWithoutCreatedProductsNestedInput;
 	assets?: Prisma.AssetUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
@@ -2942,6 +3158,7 @@ export type ProductUncheckedUpdateWithoutOrgInspectionIntervalsInput = {
 	inspectionTypes?: Prisma.ProductInspectionTypeUncheckedUpdateManyWithoutProductNestedInput;
 	assets?: Prisma.AssetUncheckedUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
@@ -2972,6 +3189,7 @@ export type ProductCreateWithoutStocktakeLinesInput = {
 	createdBy?: Prisma.UserCreateNestedOneWithoutCreatedProductsInput;
 	assets?: Prisma.AssetCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentCreateNestedManyWithoutProductInput;
@@ -3001,6 +3219,7 @@ export type ProductUncheckedCreateWithoutStocktakeLinesInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedCreateNestedManyWithoutProductInput;
 	assets?: Prisma.AssetUncheckedCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutProductInput;
@@ -3058,6 +3277,7 @@ export type ProductUpdateWithoutStocktakeLinesInput = {
 	createdBy?: Prisma.UserUpdateOneWithoutCreatedProductsNestedInput;
 	assets?: Prisma.AssetUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUpdateManyWithoutProductNestedInput;
@@ -3087,6 +3307,7 @@ export type ProductUncheckedUpdateWithoutStocktakeLinesInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedUpdateManyWithoutProductNestedInput;
 	assets?: Prisma.AssetUncheckedUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUncheckedUpdateManyWithoutProductNestedInput;
@@ -3116,6 +3337,7 @@ export type ProductCreateWithoutStocktakeCountsInput = {
 	createdBy?: Prisma.UserCreateNestedOneWithoutCreatedProductsInput;
 	assets?: Prisma.AssetCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentCreateNestedManyWithoutProductInput;
@@ -3145,6 +3367,7 @@ export type ProductUncheckedCreateWithoutStocktakeCountsInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedCreateNestedManyWithoutProductInput;
 	assets?: Prisma.AssetUncheckedCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
 	documents?: Prisma.ProductDocumentUncheckedCreateNestedManyWithoutProductInput;
@@ -3202,6 +3425,7 @@ export type ProductUpdateWithoutStocktakeCountsInput = {
 	createdBy?: Prisma.UserUpdateOneWithoutCreatedProductsNestedInput;
 	assets?: Prisma.AssetUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUpdateManyWithoutProductNestedInput;
@@ -3231,6 +3455,7 @@ export type ProductUncheckedUpdateWithoutStocktakeCountsInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedUpdateManyWithoutProductNestedInput;
 	assets?: Prisma.AssetUncheckedUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
 	documents?: Prisma.ProductDocumentUncheckedUpdateManyWithoutProductNestedInput;
@@ -3260,6 +3485,7 @@ export type ProductCreateWithoutDocumentsInput = {
 	createdBy?: Prisma.UserCreateNestedOneWithoutCreatedProductsInput;
 	assets?: Prisma.AssetCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortCreateNestedManyWithoutProductInput;
@@ -3289,6 +3515,7 @@ export type ProductUncheckedCreateWithoutDocumentsInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedCreateNestedManyWithoutProductInput;
 	assets?: Prisma.AssetUncheckedCreateNestedManyWithoutProductInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutProductInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutProductInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedCreateNestedManyWithoutProductInput;
 	ports?: Prisma.ProductPortUncheckedCreateNestedManyWithoutProductInput;
@@ -3346,6 +3573,7 @@ export type ProductUpdateWithoutDocumentsInput = {
 	createdBy?: Prisma.UserUpdateOneWithoutCreatedProductsNestedInput;
 	assets?: Prisma.AssetUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
@@ -3375,6 +3603,7 @@ export type ProductUncheckedUpdateWithoutDocumentsInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedUpdateManyWithoutProductNestedInput;
 	assets?: Prisma.AssetUncheckedUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
@@ -3422,6 +3651,7 @@ export type ProductUpdateWithoutCreatedByInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUpdateManyWithoutProductNestedInput;
 	assets?: Prisma.AssetUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
@@ -3451,6 +3681,7 @@ export type ProductUncheckedUpdateWithoutCreatedByInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedUpdateManyWithoutProductNestedInput;
 	assets?: Prisma.AssetUncheckedUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
@@ -3518,6 +3749,7 @@ export type ProductUpdateWithoutManufacturerInput = {
 	createdBy?: Prisma.UserUpdateOneWithoutCreatedProductsNestedInput;
 	assets?: Prisma.AssetUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
@@ -3547,6 +3779,7 @@ export type ProductUncheckedUpdateWithoutManufacturerInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedUpdateManyWithoutProductNestedInput;
 	assets?: Prisma.AssetUncheckedUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
@@ -3633,6 +3866,7 @@ export type ProductUpdateWithoutConnectorARefInput = {
 	createdBy?: Prisma.UserUpdateOneWithoutCreatedProductsNestedInput;
 	assets?: Prisma.AssetUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
@@ -3662,6 +3896,7 @@ export type ProductUncheckedUpdateWithoutConnectorARefInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedUpdateManyWithoutProductNestedInput;
 	assets?: Prisma.AssetUncheckedUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
@@ -3710,6 +3945,7 @@ export type ProductUpdateWithoutConnectorBRefInput = {
 	createdBy?: Prisma.UserUpdateOneWithoutCreatedProductsNestedInput;
 	assets?: Prisma.AssetUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
@@ -3739,6 +3975,7 @@ export type ProductUncheckedUpdateWithoutConnectorBRefInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedUpdateManyWithoutProductNestedInput;
 	assets?: Prisma.AssetUncheckedUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
@@ -3806,6 +4043,7 @@ export type ProductUpdateWithoutCategoryInput = {
 	createdBy?: Prisma.UserUpdateOneWithoutCreatedProductsNestedInput;
 	assets?: Prisma.AssetUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
@@ -3835,6 +4073,7 @@ export type ProductUncheckedUpdateWithoutCategoryInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedUpdateManyWithoutProductNestedInput;
 	assets?: Prisma.AssetUncheckedUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
@@ -3884,6 +4123,7 @@ export type ProductUpdateWithoutFeaturedInBundleTemplatesInput = {
 	createdBy?: Prisma.UserUpdateOneWithoutCreatedProductsNestedInput;
 	assets?: Prisma.AssetUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUpdateManyWithoutProductNestedInput;
@@ -3913,6 +4153,7 @@ export type ProductUncheckedUpdateWithoutFeaturedInBundleTemplatesInput = {
 	orgInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedUpdateManyWithoutProductNestedInput;
 	assets?: Prisma.AssetUncheckedUpdateManyWithoutProductNestedInput;
 	orgPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutProductNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutProductNestedInput;
 	stocktakeCounts?: Prisma.StocktakeCountUncheckedUpdateManyWithoutProductNestedInput;
 	ports?: Prisma.ProductPortUncheckedUpdateManyWithoutProductNestedInput;
@@ -3949,6 +4190,7 @@ export type ProductCountOutputType = {
 	orgInspectionIntervals: number;
 	assets: number;
 	orgPrices: number;
+	insuranceExclusions: number;
 	stocktakeLines: number;
 	stocktakeCounts: number;
 	ports: number;
@@ -3964,6 +4206,7 @@ export type ProductCountOutputTypeSelect<
 	orgInspectionIntervals?: boolean | ProductCountOutputTypeCountOrgInspectionIntervalsArgs;
 	assets?: boolean | ProductCountOutputTypeCountAssetsArgs;
 	orgPrices?: boolean | ProductCountOutputTypeCountOrgPricesArgs;
+	insuranceExclusions?: boolean | ProductCountOutputTypeCountInsuranceExclusionsArgs;
 	stocktakeLines?: boolean | ProductCountOutputTypeCountStocktakeLinesArgs;
 	stocktakeCounts?: boolean | ProductCountOutputTypeCountStocktakeCountsArgs;
 	ports?: boolean | ProductCountOutputTypeCountPortsArgs;
@@ -4026,6 +4269,15 @@ export type ProductCountOutputTypeCountOrgPricesArgs<
 	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
 > = {
 	where?: Prisma.OrgProductPriceWhereInput;
+};
+
+/**
+ * ProductCountOutputType without action
+ */
+export type ProductCountOutputTypeCountInsuranceExclusionsArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	where?: Prisma.OrgInsuranceExclusionWhereInput;
 };
 
 /**
@@ -4104,6 +4356,7 @@ export type ProductSelect<
 		createdBy?: boolean | Prisma.Product$createdByArgs<ExtArgs>;
 		assets?: boolean | Prisma.Product$assetsArgs<ExtArgs>;
 		orgPrices?: boolean | Prisma.Product$orgPricesArgs<ExtArgs>;
+		insuranceExclusions?: boolean | Prisma.Product$insuranceExclusionsArgs<ExtArgs>;
 		stocktakeLines?: boolean | Prisma.Product$stocktakeLinesArgs<ExtArgs>;
 		stocktakeCounts?: boolean | Prisma.Product$stocktakeCountsArgs<ExtArgs>;
 		ports?: boolean | Prisma.Product$portsArgs<ExtArgs>;
@@ -4229,6 +4482,7 @@ export type ProductInclude<
 	createdBy?: boolean | Prisma.Product$createdByArgs<ExtArgs>;
 	assets?: boolean | Prisma.Product$assetsArgs<ExtArgs>;
 	orgPrices?: boolean | Prisma.Product$orgPricesArgs<ExtArgs>;
+	insuranceExclusions?: boolean | Prisma.Product$insuranceExclusionsArgs<ExtArgs>;
 	stocktakeLines?: boolean | Prisma.Product$stocktakeLinesArgs<ExtArgs>;
 	stocktakeCounts?: boolean | Prisma.Product$stocktakeCountsArgs<ExtArgs>;
 	ports?: boolean | Prisma.Product$portsArgs<ExtArgs>;
@@ -4274,6 +4528,7 @@ export type $ProductPayload<
 		createdBy: Prisma.$UserPayload<ExtArgs> | null;
 		assets: Prisma.$AssetPayload<ExtArgs>[];
 		orgPrices: Prisma.$OrgProductPricePayload<ExtArgs>[];
+		insuranceExclusions: Prisma.$OrgInsuranceExclusionPayload<ExtArgs>[];
 		stocktakeLines: Prisma.$StocktakeLinePayload<ExtArgs>[];
 		stocktakeCounts: Prisma.$StocktakeCountPayload<ExtArgs>[];
 		/**
@@ -5000,6 +5255,17 @@ export interface Prisma__ProductClient<
 	): Prisma.PrismaPromise<
 		| runtime.Types.Result.GetResult<
 				Prisma.$OrgProductPricePayload<ExtArgs>,
+				T,
+				'findMany',
+				GlobalOmitOptions
+		  >
+		| Null
+	>;
+	insuranceExclusions<T extends Prisma.Product$insuranceExclusionsArgs<ExtArgs> = {}>(
+		args?: Prisma.Subset<T, Prisma.Product$insuranceExclusionsArgs<ExtArgs>>
+	): Prisma.PrismaPromise<
+		| runtime.Types.Result.GetResult<
+				Prisma.$OrgInsuranceExclusionPayload<ExtArgs>,
 				T,
 				'findMany',
 				GlobalOmitOptions
@@ -5757,6 +6023,35 @@ export type Product$orgPricesArgs<
 	take?: number;
 	skip?: number;
 	distinct?: Prisma.OrgProductPriceScalarFieldEnum | Prisma.OrgProductPriceScalarFieldEnum[];
+};
+
+/**
+ * Product.insuranceExclusions
+ */
+export type Product$insuranceExclusionsArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	/**
+	 * Select specific fields to fetch from the OrgInsuranceExclusion
+	 */
+	select?: Prisma.OrgInsuranceExclusionSelect<ExtArgs> | null;
+	/**
+	 * Omit specific fields from the OrgInsuranceExclusion
+	 */
+	omit?: Prisma.OrgInsuranceExclusionOmit<ExtArgs> | null;
+	/**
+	 * Choose, which related nodes to fetch as well
+	 */
+	include?: Prisma.OrgInsuranceExclusionInclude<ExtArgs> | null;
+	where?: Prisma.OrgInsuranceExclusionWhereInput;
+	orderBy?:
+		| Prisma.OrgInsuranceExclusionOrderByWithRelationInput
+		| Prisma.OrgInsuranceExclusionOrderByWithRelationInput[];
+	cursor?: Prisma.OrgInsuranceExclusionWhereUniqueInput;
+	take?: number;
+	skip?: number;
+	distinct?:
+		Prisma.OrgInsuranceExclusionScalarFieldEnum | Prisma.OrgInsuranceExclusionScalarFieldEnum[];
 };
 
 /**

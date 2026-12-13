@@ -1,5 +1,21 @@
 [
 	{
+		"version": "0.43.0",
+		"date": "2026-12-13",
+		"en": [
+			"Equipment value: the insurance list and the value list download as PDF, Excel or CSV, with serial numbers, purchase dates and sums. Units without a price stay on the insurance list, and the notes say how many.",
+			"A product can be taken off the insurance list (cables, consumables) with the new \"Insured\" column, and a single unit can differ from its product in its edit dialog. A new card shows the insured value.",
+			"Claude can now work in Technikpool as you, with your rights: add Technikpool as a custom connector in Claude, sign in and allow access. Your profile shows the address to paste and every app you allowed, and revoking one ends its access at once.",
+			"Signing in no longer loses the page you came from when you tap Login before the page has finished loading."
+		],
+		"de": [
+			"Equipment-Wert: Versicherungsliste und Werteliste lassen sich als PDF, Excel oder CSV herunterladen, mit Seriennummern, Kaufdaten und Summen. Geräte ohne Preis bleiben auf der Versicherungsliste, und ein Hinweis sagt, wie viele es sind.",
+			"Ein Produkt lässt sich mit der neuen Spalte „Versichert“ von der Versicherungsliste nehmen (Kabel, Verbrauchsmaterial), und ein einzelnes Gerät kann in seinem Bearbeiten-Dialog davon abweichen. Eine neue Karte zeigt den versicherten Wert.",
+			"Claude kann jetzt in Technikpool in deinem Namen und mit deinen Rechten arbeiten: Technikpool in Claude als eigenen Connector hinzufügen, anmelden, Zugriff erlauben. Im Profil stehen die Adresse zum Einfügen und alle Apps, denen du Zugriff gegeben hast; ein Widerruf beendet den Zugriff sofort.",
+			"Wer beim Anmelden auf „Login“ tippt, bevor die Seite fertig geladen ist, landet jetzt trotzdem dort, wo er hinwollte."
+		]
+	},
+	{
 		"version": "0.42.0",
 		"date": "2026-12-05",
 		"en": [

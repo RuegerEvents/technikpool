@@ -443,6 +443,7 @@ export type OrganizationWhereInput = {
 	serviceCategories?: Prisma.ServiceCategoryListRelationFilter;
 	services?: Prisma.OrgServiceListRelationFilter;
 	productPrices?: Prisma.OrgProductPriceListRelationFilter;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionListRelationFilter;
 	offerSequences?: Prisma.OfferSequenceListRelationFilter;
 	offers?: Prisma.OfferListRelationFilter;
 	invoices?: Prisma.InvoiceListRelationFilter;
@@ -506,6 +507,7 @@ export type OrganizationOrderByWithRelationInput = {
 	serviceCategories?: Prisma.ServiceCategoryOrderByRelationAggregateInput;
 	services?: Prisma.OrgServiceOrderByRelationAggregateInput;
 	productPrices?: Prisma.OrgProductPriceOrderByRelationAggregateInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionOrderByRelationAggregateInput;
 	offerSequences?: Prisma.OfferSequenceOrderByRelationAggregateInput;
 	offers?: Prisma.OfferOrderByRelationAggregateInput;
 	invoices?: Prisma.InvoiceOrderByRelationAggregateInput;
@@ -579,6 +581,7 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<
 		serviceCategories?: Prisma.ServiceCategoryListRelationFilter;
 		services?: Prisma.OrgServiceListRelationFilter;
 		productPrices?: Prisma.OrgProductPriceListRelationFilter;
+		insuranceExclusions?: Prisma.OrgInsuranceExclusionListRelationFilter;
 		offerSequences?: Prisma.OfferSequenceListRelationFilter;
 		offers?: Prisma.OfferListRelationFilter;
 		invoices?: Prisma.InvoiceListRelationFilter;
@@ -721,6 +724,7 @@ export type OrganizationCreateInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -782,6 +786,7 @@ export type OrganizationUncheckedCreateInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -843,6 +848,7 @@ export type OrganizationUpdateInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -904,6 +910,7 @@ export type OrganizationUncheckedUpdateInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -1306,6 +1313,32 @@ export type OrganizationUpdateOneRequiredWithoutProductPricesNestedInput = {
 			Prisma.OrganizationUpdateWithoutProductPricesInput
 		>,
 		Prisma.OrganizationUncheckedUpdateWithoutProductPricesInput
+	>;
+};
+
+export type OrganizationCreateNestedOneWithoutInsuranceExclusionsInput = {
+	create?: Prisma.XOR<
+		Prisma.OrganizationCreateWithoutInsuranceExclusionsInput,
+		Prisma.OrganizationUncheckedCreateWithoutInsuranceExclusionsInput
+	>;
+	connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInsuranceExclusionsInput;
+	connect?: Prisma.OrganizationWhereUniqueInput;
+};
+
+export type OrganizationUpdateOneRequiredWithoutInsuranceExclusionsNestedInput = {
+	create?: Prisma.XOR<
+		Prisma.OrganizationCreateWithoutInsuranceExclusionsInput,
+		Prisma.OrganizationUncheckedCreateWithoutInsuranceExclusionsInput
+	>;
+	connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInsuranceExclusionsInput;
+	upsert?: Prisma.OrganizationUpsertWithoutInsuranceExclusionsInput;
+	connect?: Prisma.OrganizationWhereUniqueInput;
+	update?: Prisma.XOR<
+		Prisma.XOR<
+			Prisma.OrganizationUpdateToOneWithWhereWithoutInsuranceExclusionsInput,
+			Prisma.OrganizationUpdateWithoutInsuranceExclusionsInput
+		>,
+		Prisma.OrganizationUncheckedUpdateWithoutInsuranceExclusionsInput
 	>;
 };
 
@@ -2074,6 +2107,7 @@ export type OrganizationCreateWithoutHomeUsersInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -2134,6 +2168,7 @@ export type OrganizationUncheckedCreateWithoutHomeUsersInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -2222,6 +2257,7 @@ export type OrganizationUpdateWithoutHomeUsersInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -2282,6 +2318,7 @@ export type OrganizationUncheckedUpdateWithoutHomeUsersInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -2343,6 +2380,7 @@ export type OrganizationCreateWithoutCableColorBandsInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -2403,6 +2441,7 @@ export type OrganizationUncheckedCreateWithoutCableColorBandsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -2491,6 +2530,7 @@ export type OrganizationUpdateWithoutCableColorBandsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -2551,6 +2591,7 @@ export type OrganizationUncheckedUpdateWithoutCableColorBandsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -2610,6 +2651,7 @@ export type OrganizationCreateWithoutMembersInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -2670,6 +2712,7 @@ export type OrganizationUncheckedCreateWithoutMembersInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -2758,6 +2801,7 @@ export type OrganizationUpdateWithoutMembersInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -2818,6 +2862,7 @@ export type OrganizationUncheckedUpdateWithoutMembersInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -2878,6 +2923,7 @@ export type OrganizationCreateWithoutDpaAcceptancesInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -2938,6 +2984,7 @@ export type OrganizationUncheckedCreateWithoutDpaAcceptancesInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -3026,6 +3073,7 @@ export type OrganizationUpdateWithoutDpaAcceptancesInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -3086,6 +3134,7 @@ export type OrganizationUncheckedUpdateWithoutDpaAcceptancesInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -3146,6 +3195,7 @@ export type OrganizationCreateWithoutInvitationsInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -3206,6 +3256,7 @@ export type OrganizationUncheckedCreateWithoutInvitationsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -3294,6 +3345,7 @@ export type OrganizationUpdateWithoutInvitationsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -3354,6 +3406,7 @@ export type OrganizationUncheckedUpdateWithoutInvitationsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -3414,6 +3467,7 @@ export type OrganizationCreateWithoutProductPricesInput = {
 	productInspectionIntervals?: Prisma.OrgProductInspectionIntervalCreateNestedManyWithoutOrganizationInput;
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -3474,6 +3528,7 @@ export type OrganizationUncheckedCreateWithoutProductPricesInput = {
 	productInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedCreateNestedManyWithoutOrganizationInput;
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -3562,6 +3617,7 @@ export type OrganizationUpdateWithoutProductPricesInput = {
 	productInspectionIntervals?: Prisma.OrgProductInspectionIntervalUpdateManyWithoutOrganizationNestedInput;
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -3622,6 +3678,279 @@ export type OrganizationUncheckedUpdateWithoutProductPricesInput = {
 	productInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedUpdateManyWithoutOrganizationNestedInput;
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
+	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
+	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutRecipientOrganizationNestedInput;
+	invoicesReceived?: Prisma.InvoiceUncheckedUpdateManyWithoutRecipientOrganizationNestedInput;
+	billingDismissals?: Prisma.BillingDismissalUncheckedUpdateManyWithoutOrganizationNestedInput;
+	customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput;
+	stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutOrganizationNestedInput;
+	productionChecks?: Prisma.ProductionCheckUncheckedUpdateManyWithoutOrganizationNestedInput;
+	loanRequests?: Prisma.LoanRequestUncheckedUpdateManyWithoutOrganizationNestedInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionUncheckedUpdateManyWithoutOrganizationNestedInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	cableColorBands?: Prisma.CableColorBandUncheckedUpdateManyWithoutOrganizationNestedInput;
+};
+
+export type OrganizationCreateWithoutInsuranceExclusionsInput = {
+	id?: string;
+	name: string;
+	shortName?: string | null;
+	assetIdPrefix: string;
+	slug: string;
+	autoAssetTags?: boolean;
+	nextAssetTagNumber?: number;
+	nextAssetIndex?: number;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	defaultAssetVisibility?: string;
+	color: string;
+	avatarLabel: string;
+	isKleinunternehmer?: boolean;
+	taxNumber?: string | null;
+	vatId?: string | null;
+	bankAccountHolder?: string | null;
+	iban?: string | null;
+	bic?: string | null;
+	bankName?: string | null;
+	billingEmail?: string | null;
+	billingWebsite?: string | null;
+	logoPath?: string | null;
+	paymentTermsDays?: number;
+	offerIntroTemplate?: string | null;
+	offerClosingTemplate?: string | null;
+	invoiceIntroTemplate?: string | null;
+	invoiceClosingTemplate?: string | null;
+	address?: Prisma.AddressCreateNestedOneWithoutOrganizationsInput;
+	rentalTermsVersion?: Prisma.RentalTermsVersionCreateNestedOneWithoutActiveForInput;
+	homeUsers?: Prisma.UserCreateNestedManyWithoutHomeOrgInput;
+	members?: Prisma.OrgMembershipCreateNestedManyWithoutOrganizationInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceCreateNestedManyWithoutOrganizationInput;
+	invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput;
+	locations?: Prisma.LocationCreateNestedManyWithoutOrganizationInput;
+	defaultLocations?: Prisma.UserDefaultLocationCreateNestedManyWithoutOrganizationInput;
+	assets?: Prisma.AssetCreateNestedManyWithoutOrganizationInput;
+	bundleTemplates?: Prisma.BundleTemplateCreateNestedManyWithoutOrganizationInput;
+	productions?: Prisma.ProductionCreateNestedManyWithoutOrganizationInput;
+	categoryRates?: Prisma.OrgCategoryRateCreateNestedManyWithoutOrganizationInput;
+	inspectionIntervals?: Prisma.OrgInspectionIntervalCreateNestedManyWithoutOrganizationInput;
+	productInspectionIntervals?: Prisma.OrgProductInspectionIntervalCreateNestedManyWithoutOrganizationInput;
+	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
+	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
+	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
+	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
+	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
+	offersReceived?: Prisma.OfferCreateNestedManyWithoutRecipientOrganizationInput;
+	invoicesReceived?: Prisma.InvoiceCreateNestedManyWithoutRecipientOrganizationInput;
+	billingDismissals?: Prisma.BillingDismissalCreateNestedManyWithoutOrganizationInput;
+	customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput;
+	stocktakes?: Prisma.StocktakeCreateNestedManyWithoutOrganizationInput;
+	productionChecks?: Prisma.ProductionCheckCreateNestedManyWithoutOrganizationInput;
+	loanRequests?: Prisma.LoanRequestCreateNestedManyWithoutOrganizationInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionCreateNestedManyWithoutOrganizationInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceCreateNestedManyWithoutOrganizationInput;
+	cableColorBands?: Prisma.CableColorBandCreateNestedManyWithoutOrganizationInput;
+};
+
+export type OrganizationUncheckedCreateWithoutInsuranceExclusionsInput = {
+	id?: string;
+	name: string;
+	shortName?: string | null;
+	assetIdPrefix: string;
+	slug: string;
+	autoAssetTags?: boolean;
+	nextAssetTagNumber?: number;
+	nextAssetIndex?: number;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	defaultAssetVisibility?: string;
+	color: string;
+	avatarLabel: string;
+	isKleinunternehmer?: boolean;
+	addressId?: string | null;
+	taxNumber?: string | null;
+	vatId?: string | null;
+	bankAccountHolder?: string | null;
+	iban?: string | null;
+	bic?: string | null;
+	bankName?: string | null;
+	billingEmail?: string | null;
+	billingWebsite?: string | null;
+	logoPath?: string | null;
+	paymentTermsDays?: number;
+	offerIntroTemplate?: string | null;
+	offerClosingTemplate?: string | null;
+	invoiceIntroTemplate?: string | null;
+	invoiceClosingTemplate?: string | null;
+	rentalTermsVersionId?: string | null;
+	homeUsers?: Prisma.UserUncheckedCreateNestedManyWithoutHomeOrgInput;
+	members?: Prisma.OrgMembershipUncheckedCreateNestedManyWithoutOrganizationInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceUncheckedCreateNestedManyWithoutOrganizationInput;
+	invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput;
+	locations?: Prisma.LocationUncheckedCreateNestedManyWithoutOrganizationInput;
+	defaultLocations?: Prisma.UserDefaultLocationUncheckedCreateNestedManyWithoutOrganizationInput;
+	assets?: Prisma.AssetUncheckedCreateNestedManyWithoutOrganizationInput;
+	bundleTemplates?: Prisma.BundleTemplateUncheckedCreateNestedManyWithoutOrganizationInput;
+	productions?: Prisma.ProductionUncheckedCreateNestedManyWithoutOrganizationInput;
+	categoryRates?: Prisma.OrgCategoryRateUncheckedCreateNestedManyWithoutOrganizationInput;
+	inspectionIntervals?: Prisma.OrgInspectionIntervalUncheckedCreateNestedManyWithoutOrganizationInput;
+	productInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedCreateNestedManyWithoutOrganizationInput;
+	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
+	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
+	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
+	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
+	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
+	offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutRecipientOrganizationInput;
+	invoicesReceived?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRecipientOrganizationInput;
+	billingDismissals?: Prisma.BillingDismissalUncheckedCreateNestedManyWithoutOrganizationInput;
+	customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput;
+	stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutOrganizationInput;
+	productionChecks?: Prisma.ProductionCheckUncheckedCreateNestedManyWithoutOrganizationInput;
+	loanRequests?: Prisma.LoanRequestUncheckedCreateNestedManyWithoutOrganizationInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionUncheckedCreateNestedManyWithoutOrganizationInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUncheckedCreateNestedManyWithoutOrganizationInput;
+	cableColorBands?: Prisma.CableColorBandUncheckedCreateNestedManyWithoutOrganizationInput;
+};
+
+export type OrganizationCreateOrConnectWithoutInsuranceExclusionsInput = {
+	where: Prisma.OrganizationWhereUniqueInput;
+	create: Prisma.XOR<
+		Prisma.OrganizationCreateWithoutInsuranceExclusionsInput,
+		Prisma.OrganizationUncheckedCreateWithoutInsuranceExclusionsInput
+	>;
+};
+
+export type OrganizationUpsertWithoutInsuranceExclusionsInput = {
+	update: Prisma.XOR<
+		Prisma.OrganizationUpdateWithoutInsuranceExclusionsInput,
+		Prisma.OrganizationUncheckedUpdateWithoutInsuranceExclusionsInput
+	>;
+	create: Prisma.XOR<
+		Prisma.OrganizationCreateWithoutInsuranceExclusionsInput,
+		Prisma.OrganizationUncheckedCreateWithoutInsuranceExclusionsInput
+	>;
+	where?: Prisma.OrganizationWhereInput;
+};
+
+export type OrganizationUpdateToOneWithWhereWithoutInsuranceExclusionsInput = {
+	where?: Prisma.OrganizationWhereInput;
+	data: Prisma.XOR<
+		Prisma.OrganizationUpdateWithoutInsuranceExclusionsInput,
+		Prisma.OrganizationUncheckedUpdateWithoutInsuranceExclusionsInput
+	>;
+};
+
+export type OrganizationUpdateWithoutInsuranceExclusionsInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	shortName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	assetIdPrefix?: Prisma.StringFieldUpdateOperationsInput | string;
+	slug?: Prisma.StringFieldUpdateOperationsInput | string;
+	autoAssetTags?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	nextAssetTagNumber?: Prisma.IntFieldUpdateOperationsInput | number;
+	nextAssetIndex?: Prisma.IntFieldUpdateOperationsInput | number;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	defaultAssetVisibility?: Prisma.StringFieldUpdateOperationsInput | string;
+	color?: Prisma.StringFieldUpdateOperationsInput | string;
+	avatarLabel?: Prisma.StringFieldUpdateOperationsInput | string;
+	isKleinunternehmer?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	taxNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	vatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	bankAccountHolder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	bic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	billingEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	billingWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	logoPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	paymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number;
+	offerIntroTemplate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	offerClosingTemplate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	invoiceIntroTemplate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	invoiceClosingTemplate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	address?: Prisma.AddressUpdateOneWithoutOrganizationsNestedInput;
+	rentalTermsVersion?: Prisma.RentalTermsVersionUpdateOneWithoutActiveForNestedInput;
+	homeUsers?: Prisma.UserUpdateManyWithoutHomeOrgNestedInput;
+	members?: Prisma.OrgMembershipUpdateManyWithoutOrganizationNestedInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceUpdateManyWithoutOrganizationNestedInput;
+	invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput;
+	locations?: Prisma.LocationUpdateManyWithoutOrganizationNestedInput;
+	defaultLocations?: Prisma.UserDefaultLocationUpdateManyWithoutOrganizationNestedInput;
+	assets?: Prisma.AssetUpdateManyWithoutOrganizationNestedInput;
+	bundleTemplates?: Prisma.BundleTemplateUpdateManyWithoutOrganizationNestedInput;
+	productions?: Prisma.ProductionUpdateManyWithoutOrganizationNestedInput;
+	categoryRates?: Prisma.OrgCategoryRateUpdateManyWithoutOrganizationNestedInput;
+	inspectionIntervals?: Prisma.OrgInspectionIntervalUpdateManyWithoutOrganizationNestedInput;
+	productInspectionIntervals?: Prisma.OrgProductInspectionIntervalUpdateManyWithoutOrganizationNestedInput;
+	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
+	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
+	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
+	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
+	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
+	offersReceived?: Prisma.OfferUpdateManyWithoutRecipientOrganizationNestedInput;
+	invoicesReceived?: Prisma.InvoiceUpdateManyWithoutRecipientOrganizationNestedInput;
+	billingDismissals?: Prisma.BillingDismissalUpdateManyWithoutOrganizationNestedInput;
+	customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput;
+	stocktakes?: Prisma.StocktakeUpdateManyWithoutOrganizationNestedInput;
+	productionChecks?: Prisma.ProductionCheckUpdateManyWithoutOrganizationNestedInput;
+	loanRequests?: Prisma.LoanRequestUpdateManyWithoutOrganizationNestedInput;
+	rentalTermsVersions?: Prisma.RentalTermsVersionUpdateManyWithoutOrganizationNestedInput;
+	rentalTermsAcceptances?: Prisma.RentalTermsAcceptanceUpdateManyWithoutOrganizationNestedInput;
+	cableColorBands?: Prisma.CableColorBandUpdateManyWithoutOrganizationNestedInput;
+};
+
+export type OrganizationUncheckedUpdateWithoutInsuranceExclusionsInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	shortName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	assetIdPrefix?: Prisma.StringFieldUpdateOperationsInput | string;
+	slug?: Prisma.StringFieldUpdateOperationsInput | string;
+	autoAssetTags?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	nextAssetTagNumber?: Prisma.IntFieldUpdateOperationsInput | number;
+	nextAssetIndex?: Prisma.IntFieldUpdateOperationsInput | number;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	defaultAssetVisibility?: Prisma.StringFieldUpdateOperationsInput | string;
+	color?: Prisma.StringFieldUpdateOperationsInput | string;
+	avatarLabel?: Prisma.StringFieldUpdateOperationsInput | string;
+	isKleinunternehmer?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	addressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	taxNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	vatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	bankAccountHolder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	bic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	billingEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	billingWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	logoPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	paymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number;
+	offerIntroTemplate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	offerClosingTemplate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	invoiceIntroTemplate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	invoiceClosingTemplate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	rentalTermsVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	homeUsers?: Prisma.UserUncheckedUpdateManyWithoutHomeOrgNestedInput;
+	members?: Prisma.OrgMembershipUncheckedUpdateManyWithoutOrganizationNestedInput;
+	dpaAcceptances?: Prisma.DpaAcceptanceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput;
+	locations?: Prisma.LocationUncheckedUpdateManyWithoutOrganizationNestedInput;
+	defaultLocations?: Prisma.UserDefaultLocationUncheckedUpdateManyWithoutOrganizationNestedInput;
+	assets?: Prisma.AssetUncheckedUpdateManyWithoutOrganizationNestedInput;
+	bundleTemplates?: Prisma.BundleTemplateUncheckedUpdateManyWithoutOrganizationNestedInput;
+	productions?: Prisma.ProductionUncheckedUpdateManyWithoutOrganizationNestedInput;
+	categoryRates?: Prisma.OrgCategoryRateUncheckedUpdateManyWithoutOrganizationNestedInput;
+	inspectionIntervals?: Prisma.OrgInspectionIntervalUncheckedUpdateManyWithoutOrganizationNestedInput;
+	productInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedUpdateManyWithoutOrganizationNestedInput;
+	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
+	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -3682,6 +4011,7 @@ export type OrganizationCreateWithoutAddressInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -3742,6 +4072,7 @@ export type OrganizationUncheckedCreateWithoutAddressInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -3879,6 +4210,7 @@ export type OrganizationCreateWithoutLocationsInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -3939,6 +4271,7 @@ export type OrganizationUncheckedCreateWithoutLocationsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -4027,6 +4360,7 @@ export type OrganizationUpdateWithoutLocationsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -4087,6 +4421,7 @@ export type OrganizationUncheckedUpdateWithoutLocationsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -4147,6 +4482,7 @@ export type OrganizationCreateWithoutDefaultLocationsInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -4207,6 +4543,7 @@ export type OrganizationUncheckedCreateWithoutDefaultLocationsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -4295,6 +4632,7 @@ export type OrganizationUpdateWithoutDefaultLocationsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -4355,6 +4693,7 @@ export type OrganizationUncheckedUpdateWithoutDefaultLocationsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -4415,6 +4754,7 @@ export type OrganizationCreateWithoutAssetsInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -4475,6 +4815,7 @@ export type OrganizationUncheckedCreateWithoutAssetsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -4563,6 +4904,7 @@ export type OrganizationUpdateWithoutAssetsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -4623,6 +4965,7 @@ export type OrganizationUncheckedUpdateWithoutAssetsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -4683,6 +5026,7 @@ export type OrganizationCreateWithoutBundleTemplatesInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -4743,6 +5087,7 @@ export type OrganizationUncheckedCreateWithoutBundleTemplatesInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -4831,6 +5176,7 @@ export type OrganizationUpdateWithoutBundleTemplatesInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -4891,6 +5237,7 @@ export type OrganizationUncheckedUpdateWithoutBundleTemplatesInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -4951,6 +5298,7 @@ export type OrganizationCreateWithoutProductionsInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -5011,6 +5359,7 @@ export type OrganizationUncheckedCreateWithoutProductionsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -5099,6 +5448,7 @@ export type OrganizationUpdateWithoutProductionsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -5159,6 +5509,7 @@ export type OrganizationUncheckedUpdateWithoutProductionsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -5220,6 +5571,7 @@ export type OrganizationCreateWithoutCustomersInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -5280,6 +5632,7 @@ export type OrganizationUncheckedCreateWithoutCustomersInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -5368,6 +5721,7 @@ export type OrganizationUpdateWithoutCustomersInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -5428,6 +5782,7 @@ export type OrganizationUncheckedUpdateWithoutCustomersInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -5488,6 +5843,7 @@ export type OrganizationCreateWithoutLoanRequestsInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -5548,6 +5904,7 @@ export type OrganizationUncheckedCreateWithoutLoanRequestsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -5636,6 +5993,7 @@ export type OrganizationUpdateWithoutLoanRequestsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -5696,6 +6054,7 @@ export type OrganizationUncheckedUpdateWithoutLoanRequestsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -5756,6 +6115,7 @@ export type OrganizationCreateWithoutRentalTermsVersionsInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -5816,6 +6176,7 @@ export type OrganizationUncheckedCreateWithoutRentalTermsVersionsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -5883,6 +6244,7 @@ export type OrganizationCreateWithoutRentalTermsVersionInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -5943,6 +6305,7 @@ export type OrganizationUncheckedCreateWithoutRentalTermsVersionInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -6032,6 +6395,7 @@ export type OrganizationUpdateWithoutRentalTermsVersionsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -6092,6 +6456,7 @@ export type OrganizationUncheckedUpdateWithoutRentalTermsVersionsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -6171,6 +6536,7 @@ export type OrganizationUpdateWithoutRentalTermsVersionInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -6231,6 +6597,7 @@ export type OrganizationUncheckedUpdateWithoutRentalTermsVersionInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -6292,6 +6659,7 @@ export type OrganizationCreateWithoutRentalTermsAcceptancesInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -6352,6 +6720,7 @@ export type OrganizationUncheckedCreateWithoutRentalTermsAcceptancesInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -6440,6 +6809,7 @@ export type OrganizationUpdateWithoutRentalTermsAcceptancesInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -6500,6 +6870,7 @@ export type OrganizationUncheckedUpdateWithoutRentalTermsAcceptancesInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -6560,6 +6931,7 @@ export type OrganizationCreateWithoutProductionChecksInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -6620,6 +6992,7 @@ export type OrganizationUncheckedCreateWithoutProductionChecksInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -6708,6 +7081,7 @@ export type OrganizationUpdateWithoutProductionChecksInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -6768,6 +7142,7 @@ export type OrganizationUncheckedUpdateWithoutProductionChecksInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -6827,6 +7202,7 @@ export type OrganizationCreateWithoutInspectionIntervalsInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -6887,6 +7263,7 @@ export type OrganizationUncheckedCreateWithoutInspectionIntervalsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -6975,6 +7352,7 @@ export type OrganizationUpdateWithoutInspectionIntervalsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -7035,6 +7413,7 @@ export type OrganizationUncheckedUpdateWithoutInspectionIntervalsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -7095,6 +7474,7 @@ export type OrganizationCreateWithoutProductInspectionIntervalsInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -7155,6 +7535,7 @@ export type OrganizationUncheckedCreateWithoutProductInspectionIntervalsInput = 
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -7243,6 +7624,7 @@ export type OrganizationUpdateWithoutProductInspectionIntervalsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -7303,6 +7685,7 @@ export type OrganizationUncheckedUpdateWithoutProductInspectionIntervalsInput = 
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -7363,6 +7746,7 @@ export type OrganizationCreateWithoutCategoryRatesInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -7423,6 +7807,7 @@ export type OrganizationUncheckedCreateWithoutCategoryRatesInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -7511,6 +7896,7 @@ export type OrganizationUpdateWithoutCategoryRatesInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -7571,6 +7957,7 @@ export type OrganizationUncheckedUpdateWithoutCategoryRatesInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -7631,6 +8018,7 @@ export type OrganizationCreateWithoutServiceCategoriesInput = {
 	productInspectionIntervals?: Prisma.OrgProductInspectionIntervalCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -7691,6 +8079,7 @@ export type OrganizationUncheckedCreateWithoutServiceCategoriesInput = {
 	productInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -7779,6 +8168,7 @@ export type OrganizationUpdateWithoutServiceCategoriesInput = {
 	productInspectionIntervals?: Prisma.OrgProductInspectionIntervalUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -7839,6 +8229,7 @@ export type OrganizationUncheckedUpdateWithoutServiceCategoriesInput = {
 	productInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -7899,6 +8290,7 @@ export type OrganizationCreateWithoutServicesInput = {
 	productInspectionIntervals?: Prisma.OrgProductInspectionIntervalCreateNestedManyWithoutOrganizationInput;
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -7959,6 +8351,7 @@ export type OrganizationUncheckedCreateWithoutServicesInput = {
 	productInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedCreateNestedManyWithoutOrganizationInput;
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -8047,6 +8440,7 @@ export type OrganizationUpdateWithoutServicesInput = {
 	productInspectionIntervals?: Prisma.OrgProductInspectionIntervalUpdateManyWithoutOrganizationNestedInput;
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -8107,6 +8501,7 @@ export type OrganizationUncheckedUpdateWithoutServicesInput = {
 	productInspectionIntervals?: Prisma.OrgProductInspectionIntervalUncheckedUpdateManyWithoutOrganizationNestedInput;
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -8168,6 +8563,7 @@ export type OrganizationCreateWithoutOfferSequencesInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
 	offersReceived?: Prisma.OfferCreateNestedManyWithoutRecipientOrganizationInput;
@@ -8228,6 +8624,7 @@ export type OrganizationUncheckedCreateWithoutOfferSequencesInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutRecipientOrganizationInput;
@@ -8316,6 +8713,7 @@ export type OrganizationUpdateWithoutOfferSequencesInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
 	offersReceived?: Prisma.OfferUpdateManyWithoutRecipientOrganizationNestedInput;
@@ -8376,6 +8774,7 @@ export type OrganizationUncheckedUpdateWithoutOfferSequencesInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutRecipientOrganizationNestedInput;
@@ -8436,6 +8835,7 @@ export type OrganizationCreateWithoutOffersInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
 	offersReceived?: Prisma.OfferCreateNestedManyWithoutRecipientOrganizationInput;
@@ -8496,6 +8896,7 @@ export type OrganizationUncheckedCreateWithoutOffersInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutRecipientOrganizationInput;
@@ -8564,6 +8965,7 @@ export type OrganizationCreateWithoutOffersReceivedInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -8624,6 +9026,7 @@ export type OrganizationUncheckedCreateWithoutOffersReceivedInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -8712,6 +9115,7 @@ export type OrganizationUpdateWithoutOffersInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
 	offersReceived?: Prisma.OfferUpdateManyWithoutRecipientOrganizationNestedInput;
@@ -8772,6 +9176,7 @@ export type OrganizationUncheckedUpdateWithoutOffersInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutRecipientOrganizationNestedInput;
@@ -8852,6 +9257,7 @@ export type OrganizationUpdateWithoutOffersReceivedInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -8912,6 +9318,7 @@ export type OrganizationUncheckedUpdateWithoutOffersReceivedInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -8972,6 +9379,7 @@ export type OrganizationCreateWithoutInvoicesInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	offersReceived?: Prisma.OfferCreateNestedManyWithoutRecipientOrganizationInput;
@@ -9032,6 +9440,7 @@ export type OrganizationUncheckedCreateWithoutInvoicesInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	offersReceived?: Prisma.OfferUncheckedCreateNestedManyWithoutRecipientOrganizationInput;
@@ -9100,6 +9509,7 @@ export type OrganizationCreateWithoutInvoicesReceivedInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -9160,6 +9570,7 @@ export type OrganizationUncheckedCreateWithoutInvoicesReceivedInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -9248,6 +9659,7 @@ export type OrganizationUpdateWithoutInvoicesInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	offersReceived?: Prisma.OfferUpdateManyWithoutRecipientOrganizationNestedInput;
@@ -9308,6 +9720,7 @@ export type OrganizationUncheckedUpdateWithoutInvoicesInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offersReceived?: Prisma.OfferUncheckedUpdateManyWithoutRecipientOrganizationNestedInput;
@@ -9388,6 +9801,7 @@ export type OrganizationUpdateWithoutInvoicesReceivedInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -9448,6 +9862,7 @@ export type OrganizationUncheckedUpdateWithoutInvoicesReceivedInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -9508,6 +9923,7 @@ export type OrganizationCreateWithoutStocktakesInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -9568,6 +9984,7 @@ export type OrganizationUncheckedCreateWithoutStocktakesInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -9656,6 +10073,7 @@ export type OrganizationUpdateWithoutStocktakesInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -9716,6 +10134,7 @@ export type OrganizationUncheckedUpdateWithoutStocktakesInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -9776,6 +10195,7 @@ export type OrganizationCreateWithoutBillingDismissalsInput = {
 	serviceCategories?: Prisma.ServiceCategoryCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput;
@@ -9836,6 +10256,7 @@ export type OrganizationUncheckedCreateWithoutBillingDismissalsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedCreateNestedManyWithoutOrganizationInput;
 	services?: Prisma.OrgServiceUncheckedCreateNestedManyWithoutOrganizationInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedCreateNestedManyWithoutOrganizationInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedCreateNestedManyWithoutOrganizationInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedCreateNestedManyWithoutOrganizationInput;
 	offers?: Prisma.OfferUncheckedCreateNestedManyWithoutOrganizationInput;
 	invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput;
@@ -9924,6 +10345,7 @@ export type OrganizationUpdateWithoutBillingDismissalsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -9984,6 +10406,7 @@ export type OrganizationUncheckedUpdateWithoutBillingDismissalsInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -10075,6 +10498,7 @@ export type OrganizationUpdateWithoutAddressInput = {
 	serviceCategories?: Prisma.ServiceCategoryUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput;
@@ -10135,6 +10559,7 @@ export type OrganizationUncheckedUpdateWithoutAddressInput = {
 	serviceCategories?: Prisma.ServiceCategoryUncheckedUpdateManyWithoutOrganizationNestedInput;
 	services?: Prisma.OrgServiceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	productPrices?: Prisma.OrgProductPriceUncheckedUpdateManyWithoutOrganizationNestedInput;
+	insuranceExclusions?: Prisma.OrgInsuranceExclusionUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offerSequences?: Prisma.OfferSequenceUncheckedUpdateManyWithoutOrganizationNestedInput;
 	offers?: Prisma.OfferUncheckedUpdateManyWithoutOrganizationNestedInput;
 	invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput;
@@ -10202,6 +10627,7 @@ export type OrganizationCountOutputType = {
 	serviceCategories: number;
 	services: number;
 	productPrices: number;
+	insuranceExclusions: number;
 	offerSequences: number;
 	offers: number;
 	invoices: number;
@@ -10236,6 +10662,7 @@ export type OrganizationCountOutputTypeSelect<
 	serviceCategories?: boolean | OrganizationCountOutputTypeCountServiceCategoriesArgs;
 	services?: boolean | OrganizationCountOutputTypeCountServicesArgs;
 	productPrices?: boolean | OrganizationCountOutputTypeCountProductPricesArgs;
+	insuranceExclusions?: boolean | OrganizationCountOutputTypeCountInsuranceExclusionsArgs;
 	offerSequences?: boolean | OrganizationCountOutputTypeCountOfferSequencesArgs;
 	offers?: boolean | OrganizationCountOutputTypeCountOffersArgs;
 	invoices?: boolean | OrganizationCountOutputTypeCountInvoicesArgs;
@@ -10396,6 +10823,15 @@ export type OrganizationCountOutputTypeCountProductPricesArgs<
 	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
 > = {
 	where?: Prisma.OrgProductPriceWhereInput;
+};
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountInsuranceExclusionsArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	where?: Prisma.OrgInsuranceExclusionWhereInput;
 };
 
 /**
@@ -10567,6 +11003,7 @@ export type OrganizationSelect<
 		serviceCategories?: boolean | Prisma.Organization$serviceCategoriesArgs<ExtArgs>;
 		services?: boolean | Prisma.Organization$servicesArgs<ExtArgs>;
 		productPrices?: boolean | Prisma.Organization$productPricesArgs<ExtArgs>;
+		insuranceExclusions?: boolean | Prisma.Organization$insuranceExclusionsArgs<ExtArgs>;
 		offerSequences?: boolean | Prisma.Organization$offerSequencesArgs<ExtArgs>;
 		offers?: boolean | Prisma.Organization$offersArgs<ExtArgs>;
 		invoices?: boolean | Prisma.Organization$invoicesArgs<ExtArgs>;
@@ -10754,6 +11191,7 @@ export type OrganizationInclude<
 	serviceCategories?: boolean | Prisma.Organization$serviceCategoriesArgs<ExtArgs>;
 	services?: boolean | Prisma.Organization$servicesArgs<ExtArgs>;
 	productPrices?: boolean | Prisma.Organization$productPricesArgs<ExtArgs>;
+	insuranceExclusions?: boolean | Prisma.Organization$insuranceExclusionsArgs<ExtArgs>;
 	offerSequences?: boolean | Prisma.Organization$offerSequencesArgs<ExtArgs>;
 	offers?: boolean | Prisma.Organization$offersArgs<ExtArgs>;
 	invoices?: boolean | Prisma.Organization$invoicesArgs<ExtArgs>;
@@ -10804,6 +11242,7 @@ export type $OrganizationPayload<
 		serviceCategories: Prisma.$ServiceCategoryPayload<ExtArgs>[];
 		services: Prisma.$OrgServicePayload<ExtArgs>[];
 		productPrices: Prisma.$OrgProductPricePayload<ExtArgs>[];
+		insuranceExclusions: Prisma.$OrgInsuranceExclusionPayload<ExtArgs>[];
 		offerSequences: Prisma.$OfferSequencePayload<ExtArgs>[];
 		offers: Prisma.$OfferPayload<ExtArgs>[];
 		invoices: Prisma.$InvoicePayload<ExtArgs>[];
@@ -11573,6 +12012,17 @@ export interface Prisma__OrganizationClient<
 	): Prisma.PrismaPromise<
 		| runtime.Types.Result.GetResult<
 				Prisma.$OrgProductPricePayload<ExtArgs>,
+				T,
+				'findMany',
+				GlobalOmitOptions
+		  >
+		| Null
+	>;
+	insuranceExclusions<T extends Prisma.Organization$insuranceExclusionsArgs<ExtArgs> = {}>(
+		args?: Prisma.Subset<T, Prisma.Organization$insuranceExclusionsArgs<ExtArgs>>
+	): Prisma.PrismaPromise<
+		| runtime.Types.Result.GetResult<
+				Prisma.$OrgInsuranceExclusionPayload<ExtArgs>,
 				T,
 				'findMany',
 				GlobalOmitOptions
@@ -12668,6 +13118,35 @@ export type Organization$productPricesArgs<
 	take?: number;
 	skip?: number;
 	distinct?: Prisma.OrgProductPriceScalarFieldEnum | Prisma.OrgProductPriceScalarFieldEnum[];
+};
+
+/**
+ * Organization.insuranceExclusions
+ */
+export type Organization$insuranceExclusionsArgs<
+	ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
+> = {
+	/**
+	 * Select specific fields to fetch from the OrgInsuranceExclusion
+	 */
+	select?: Prisma.OrgInsuranceExclusionSelect<ExtArgs> | null;
+	/**
+	 * Omit specific fields from the OrgInsuranceExclusion
+	 */
+	omit?: Prisma.OrgInsuranceExclusionOmit<ExtArgs> | null;
+	/**
+	 * Choose, which related nodes to fetch as well
+	 */
+	include?: Prisma.OrgInsuranceExclusionInclude<ExtArgs> | null;
+	where?: Prisma.OrgInsuranceExclusionWhereInput;
+	orderBy?:
+		| Prisma.OrgInsuranceExclusionOrderByWithRelationInput
+		| Prisma.OrgInsuranceExclusionOrderByWithRelationInput[];
+	cursor?: Prisma.OrgInsuranceExclusionWhereUniqueInput;
+	take?: number;
+	skip?: number;
+	distinct?:
+		Prisma.OrgInsuranceExclusionScalarFieldEnum | Prisma.OrgInsuranceExclusionScalarFieldEnum[];
 };
 
 /**

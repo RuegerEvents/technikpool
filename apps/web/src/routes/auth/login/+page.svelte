@@ -9,11 +9,16 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { getSignUpStatus } from '#lib/remote/invitations.remote.js';
+	import { onMount } from 'svelte';
 
 	let email = $state('');
 	let password = $state('');
 	let loading = $state(false);
 	let error = $state('');
+	// Until the page is hydrated a tap on Login submits the bare form, which reloads
+	// /auth/login without its query: an AI client's sign-in (?sig=…) or ?redirectTo is lost.
+	let hydrated = $state(false);
+	onMount(() => (hydrated = true));
 
 	// Set by the server-side auth guard. Only same-origin paths are honoured, so
 	// a crafted ?redirectTo=//evil.com can't bounce the user off-site.
@@ -45,6 +50,9 @@
 			},
 			{
 				onSuccess: async () => {
+					// Signing in on behalf of an AI client's OAuth request: the server
+					// answers with where to continue, and the client follows it.
+					if (page.url.searchParams.has('sig')) return;
 					await refreshAll();
 					// eslint-disable-next-line svelte/no-navigation-without-resolve
 					if (redirectTo) goto(redirectTo);
@@ -87,7 +95,7 @@
 				{#if error}
 					<p class="text-sm font-medium text-destructive">{error}</p>
 				{/if}
-				<Button type="submit" class="w-full" disabled={loading}>
+				<Button type="submit" class="w-full" disabled={loading || !hydrated}>
 					{loading ? 'Logging in...' : 'Login'}
 				</Button>
 			</form>

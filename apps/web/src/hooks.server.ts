@@ -9,6 +9,7 @@ import { locales } from './locales/data.js';
 import { ensureBucket } from '#lib/server/storage.js';
 import { schedulePurge } from '#lib/server/cleanup.js';
 import { isCsrfForbidden } from '#lib/server/csrf.js';
+import { looksLikeJwt, userFromAccessToken } from '#lib/server/mcp-auth.js';
 
 loadLocales(main.key, main.loadCount, main.loadCatalog, locales);
 
@@ -39,6 +40,16 @@ const authHandle: Handle = async ({ event, resolve }) => {
 	event.locals.session = session?.session ?? null;
 	event.locals.user = session?.user ?? null;
 
+	// An AI client signed in through OAuth (see mcp-auth.ts) carries an access
+	// token rather than a session. Only the MCP endpoint and the REST API take
+	// one; pages and remote functions stay session-only.
+	if (!event.locals.user && /^\/api\/(v1|mcp)(\/|$)/.test(event.url.pathname)) {
+		const token = event.request.headers.get('authorization')?.match(/^Bearer (.+)$/i)?.[1];
+		if (token && looksLikeJwt(token)) {
+			event.locals.user = (await userFromAccessToken(token)) as typeof event.locals.user;
+		}
+	}
+
 	return svelteKitHandler({ event, resolve, auth, building });
 };
 
@@ -56,7 +67,9 @@ const publicPaths = [
 	'/share',
 	// An org's rental terms, linked from offers, invoices and delivery notes
 	// its customers receive (rental-terms.ts).
-	'/rental-terms'
+	'/rental-terms',
+	// OAuth discovery for AI clients (the MCP endpoint), read before anyone signs in.
+	'/.well-known'
 ];
 
 const guardHandle: Handle = async ({ event, resolve }) => {

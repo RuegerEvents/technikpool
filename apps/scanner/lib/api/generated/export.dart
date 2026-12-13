@@ -14,7 +14,14 @@ export 'clients/production_check_client.dart';
 export 'clients/production_handout_client.dart';
 export 'clients/inspection_client.dart';
 export 'clients/bundles_client.dart';
+export 'clients/equipment_value_client.dart';
 // Data classes
+export 'models/equipment_value.dart';
+export 'models/equipment_value_row.dart';
+export 'models/insurance_list.dart';
+export 'models/insured_unit.dart';
+export 'models/equipment_price_request.dart';
+export 'models/equipment_insurance_request.dart';
 export 'models/error.dart';
 export 'models/o_auth_error.dart';
 export 'models/device_code_request.dart';

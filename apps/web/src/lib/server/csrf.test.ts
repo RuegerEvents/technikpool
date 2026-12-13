@@ -38,4 +38,13 @@ describe('isCsrfForbidden', () => {
 		expect(isCsrfForbidden(req('DELETE', { authorization: 'Bearer abc' }), SELF)).toBe(false);
 		expect(isCsrfForbidden(req('POST', { authorization: 'Bearer ' }), SELF)).toBe(true);
 	});
+
+	it('lets an OAuth client post its token request, and nothing else under /api/auth', () => {
+		const headers = { 'content-type': 'application/x-www-form-urlencoded' };
+		const at = (path: string) => new Request(`${SELF}${path}`, { method: 'POST', headers });
+		expect(isCsrfForbidden(at('/api/auth/oauth2/token'), SELF)).toBe(false);
+		expect(isCsrfForbidden(at('/api/auth/oauth2/revoke'), SELF)).toBe(false);
+		expect(isCsrfForbidden(at('/api/auth/oauth2/consent'), SELF)).toBe(true);
+		expect(isCsrfForbidden(at('/api/auth/sign-in/email'), SELF)).toBe(true);
+	});
 });

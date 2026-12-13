@@ -52,6 +52,7 @@
 		PRODUCT_DELETED: 'Product deleted',
 		PRODUCT_MERGED: 'Products merged',
 		PRODUCT_PRICE_SET: 'Price set',
+		PRODUCT_INSURANCE_SET: 'Insurance set',
 		PRODUCT_DOCUMENT_ADDED: 'PDF added',
 		PRODUCT_DOCUMENT_REMOVED: 'PDF removed',
 		MANUFACTURER_UPDATED: 'Manufacturer updated',

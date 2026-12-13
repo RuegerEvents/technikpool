@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { insuredFromChoice, unitInsuranceChoice, type UnitInsurance } from '#lib/insurance.js';
 	import { EQUIPMENT_VIEWS } from '#lib/equipment-views.js';
 	import { CableColorDot } from '#lib/components/ui/cable-color/index.js';
 	import { BackButton } from '#lib/components/ui/back-button/index.js';
@@ -543,7 +544,8 @@
 		assetTag: '',
 		status: 'AVAILABLE' as AssetStatus,
 		locationId: '',
-		purchaseDate: ''
+		purchaseDate: '',
+		insurance: 'product' as UnitInsurance
 	});
 
 	$effect(() => {
@@ -555,7 +557,8 @@
 			locationId: asset.locationId,
 			purchaseDate: asset.purchaseDate
 				? new Date(asset.purchaseDate).toISOString().slice(0, 10)
-				: ''
+				: '',
+			insurance: unitInsuranceChoice(asset.insured)
 		};
 	});
 
@@ -578,7 +581,8 @@
 							assetTag: assetDraft.assetTag,
 							status: assetDraft.status,
 							locationId: assetDraft.locationId,
-							...(purchaseDate !== storedPurchaseDate ? { purchaseDate } : {})
+							...(purchaseDate !== storedPurchaseDate ? { purchaseDate } : {}),
+							insured: insuredFromChoice(assetDraft.insurance)
 						}
 			).updates(...EQUIPMENT_VIEWS);
 			toast.success('Asset updated');
@@ -1868,6 +1872,18 @@
 				<div class="space-y-2">
 					<Label for="purchaseDate">Purchase date</Label>
 					<Input id="purchaseDate" type="date" bind:value={assetDraft.purchaseDate} />
+				</div>
+				<div class="space-y-2">
+					<Label for="insurance">Insurance</Label>
+					<select
+						id="insurance"
+						bind:value={assetDraft.insurance}
+						class="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
+					>
+						<option value="product">As its product (Equipment value page)</option>
+						<option value="insured">Insured</option>
+						<option value="excluded">Not insured</option>
+					</select>
 				</div>
 			{/if}
 		</form>

@@ -1,3 +1,7 @@
+import {
+	setOrgProductPrice as setOrgProductPriceFor,
+	setOrgProductInsured as setOrgProductInsuredFor
+} from '#lib/server/services/equipment-value.js';
 import { naturalCompare } from '#lib/sort.js';
 import { query, command, requested } from '$app/server';
 import { prisma } from '#lib/server/auth.js';
@@ -29,7 +33,6 @@ import {
 	bundleCaseOf,
 	kitHoldingTag
 } from '#lib/server/services/asset-lookup.js';
-import { logCatalogChange } from '#lib/server/services/catalog-log.js';
 import {
 	ACTIVE_ASSET_WHERE,
 	ASSET_STATUSES,
@@ -1573,7 +1576,9 @@ const updateAssetSchema = v.object({
 	assetTag: v.optional(v.string()),
 	status: v.optional(v.picklist(ASSET_STATUSES)),
 	locationId: v.optional(v.string()),
-	purchaseDate: v.optional(v.nullable(v.string()))
+	purchaseDate: v.optional(v.nullable(v.string())),
+	/** Null follows the product's insurance (OrgInsuranceExclusion). */
+	insured: v.optional(v.nullable(v.boolean()))
 });
 
 export const updateAsset = command(updateAssetSchema, async (input) => {
@@ -1631,11 +1636,18 @@ export const updateAsset = command(updateAssetSchema, async (input) => {
 		bundleId?: string | null;
 		parentAssetId?: string | null;
 		purchaseDate?: Date | null;
+		insured?: boolean | null;
 	} = {};
 
 	const changes: FieldChange[] = [];
 	if ('purchaseDate' in input) {
 		updateData.purchaseDate = input.purchaseDate ? new Date(input.purchaseDate) : null;
+	}
+	if ('insured' in input && input.insured !== undefined && input.insured !== asset.insured) {
+		updateData.insured = input.insured;
+		const said = (insured: boolean | null) =>
+			insured === null ? 'as product' : insured ? 'insured' : 'not insured';
+		changes.push({ field: 'insurance', from: said(asset.insured), to: said(input.insured) });
 	}
 	if ('serialNumber' in input) {
 		const serialNumber = input.serialNumber?.trim() || null;
@@ -2302,43 +2314,23 @@ const setOrgProductPriceSchema = v.object({
 	netPurchasePrice: v.nullable(v.pipe(v.number(), v.minValue(0)))
 });
 
-export const setOrgProductPrice = command(
-	setOrgProductPriceSchema,
-	async ({ organizationId, productId, netPurchasePrice }) => {
+export const setOrgProductPrice = command(setOrgProductPriceSchema, async (input) => {
+	const user = await requireAuth();
+	await setOrgProductPriceFor(user.id, input);
+	await Promise.all([
+		getOrgProductPrices(input.organizationId).refresh(),
+		refreshEquipmentViews({ products: true }),
+		getOrgEquipmentValue(input.organizationId).refresh()
+	]);
+});
+
+/** Whether the org insures a product; a unit can still say otherwise (updateAsset). */
+export const setOrgProductInsured = command(
+	v.object({ organizationId: v.string(), productId: v.string(), insured: v.boolean() }),
+	async (input) => {
 		const user = await requireAuth();
-		await requireOrgInventory(organizationId, 'rates_forbidden');
-		await prisma.product.findUniqueOrThrow({ where: { id: productId }, select: { id: true } });
-
-		const previous = await prisma.orgProductPrice.findUnique({
-			where: { organizationId_productId: { organizationId, productId } },
-			select: { netPurchasePrice: true }
-		});
-		if (netPurchasePrice === null) {
-			await prisma.orgProductPrice.deleteMany({ where: { organizationId, productId } });
-		} else {
-			await prisma.orgProductPrice.upsert({
-				where: { organizationId_productId: { organizationId, productId } },
-				create: { organizationId, productId, netPurchasePrice },
-				update: { netPurchasePrice }
-			});
-		}
-
-		const from = previous ? Number(previous.netPurchasePrice) : null;
-		if (from !== netPurchasePrice) {
-			await logCatalogChange({
-				userId: user.id,
-				action: 'PRODUCT_PRICE_SET',
-				productId,
-				organizationId,
-				data: { changes: [{ field: 'netPurchasePrice', from, to: netPurchasePrice }] }
-			});
-		}
-
-		await Promise.all([
-			getOrgProductPrices(organizationId).refresh(),
-			refreshEquipmentViews({ products: true }),
-			getOrgEquipmentValue(organizationId).refresh()
-		]);
+		await setOrgProductInsuredFor(user.id, input);
+		await getOrgEquipmentValue(input.organizationId).refresh();
 	}
 );
 

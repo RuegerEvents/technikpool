@@ -4,6 +4,7 @@
 	import { messageForErrorCode } from '#lib/error-messages.svelte.js';
 	import type { AppErrorCode } from '#lib/errors.js';
 	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -11,6 +12,9 @@
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { refreshAll } from '$app/navigation';
 	import { toast } from 'svelte-sonner';
+	import { getConnectedApps, revokeConnectedApp } from '#lib/remote/connected-apps.remote.js';
+	import { getErrorMessage } from '#lib/utils.js';
+	import { ContentSkeleton } from '#lib/components/ui/skeleton/index.js';
 
 	let { data } = $props();
 
@@ -140,6 +144,35 @@
 			}
 		);
 	}
+
+	// AI clients (Claude …) this user let act as them through the MCP endpoint.
+	let appsQuery = $derived(getConnectedApps());
+	let apps = $derived(appsQuery.current ?? []);
+	let revoking = $state<string | null>(null);
+
+	// What a user pastes into Claude's "Add custom connector": this server's MCP endpoint.
+	let connectorUrl = $derived(`${page.url.origin}/api/mcp`);
+
+	async function copyConnectorUrl() {
+		try {
+			await navigator.clipboard.writeText(connectorUrl);
+			toast.success('Address copied');
+		} catch (err) {
+			toast.error((err as Error).message);
+		}
+	}
+
+	async function revokeApp(clientId: string) {
+		revoking = clientId;
+		try {
+			await revokeConnectedApp(clientId);
+			toast.success('Access revoked');
+		} catch (err) {
+			toast.error(getErrorMessage(err));
+		} finally {
+			revoking = null;
+		}
+	}
 </script>
 
 <svelte:head><title>Profile | Technikpool</title></svelte:head>
@@ -245,6 +278,67 @@
 					{savingPassword ? 'Changing…' : 'Change password'}
 				</Button>
 			</form>
+		</Card.Content>
+	</Card.Root>
+
+	<Card.Root>
+		<Card.Header>
+			<Card.Title>Connected apps</Card.Title>
+			<Card.Description>
+				AI assistants such as Claude that you allowed to use Technikpool as you, with your rights.
+				Revoking ends their access at once.
+			</Card.Description>
+		</Card.Header>
+		<Card.Content class="space-y-4">
+			<div class="space-y-2 rounded-md bg-muted/40 p-3 text-sm">
+				<p class="font-medium">Connect Claude</p>
+				<ol class="list-decimal space-y-1 pl-5 text-muted-foreground">
+					<li>On claude.ai, open Settings › Connectors and choose “Add custom connector”.</li>
+					<li>Give it a name, such as Technikpool, and paste this address:</li>
+				</ol>
+				<div class="flex gap-2">
+					<Input readonly value={connectorUrl} class="font-mono text-xs" />
+					<Button icon="copy" variant="outline" onclick={copyConnectorUrl}>Copy</Button>
+				</div>
+				<ol start="3" class="list-decimal space-y-1 pl-5 text-muted-foreground">
+					<li>Sign in to Technikpool when asked and allow access.</li>
+					<li>
+						Done. The connector then works in every Claude app on your account, on the computer and
+						on the phone. Ask Claude, for example, which devices still have no price.
+					</li>
+				</ol>
+				<p class="text-xs text-muted-foreground">
+					Claude Code: <code>claude mcp add --transport http technikpool {connectorUrl}</code>, then
+					sign in with /mcp.
+				</p>
+			</div>
+			{#if !appsQuery.ready}
+				<ContentSkeleton shape="rows" count={2} error={appsQuery.error} />
+			{:else if apps.length === 0}
+				<p class="text-sm text-muted-foreground">No apps connected.</p>
+			{:else}
+				<ul class="divide-y">
+					{#each apps as app (app.clientId)}
+						<li class="flex items-center justify-between gap-4 py-2">
+							<div class="min-w-0">
+								<div class="font-medium">{app.name ?? app.clientId}</div>
+								<div class="text-xs text-muted-foreground">
+									{app.redirectHost ?? ''} · connected {new Date(
+										app.connectedAt
+									).toLocaleDateString('de-DE')}{#if app.lastUsedAt}
+										· last signed in {new Date(app.lastUsedAt).toLocaleDateString('de-DE')}{/if}
+								</div>
+							</div>
+							<Button
+								variant="outline"
+								size="sm"
+								disabled={revoking === app.clientId}
+								onclick={() => revokeApp(app.clientId)}>Revoke</Button
+							>
+						</li>
+					{/each}
+				</ul>
+			{/if}
 		</Card.Content>
 	</Card.Root>
 

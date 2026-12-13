@@ -1,5 +1,6 @@
 import type { ListCase, ListCaseRef } from '#lib/pack-cases.js';
 import type { Schemas } from '#lib/server/api.js';
+import type { EquipmentValueRow, InsuredUnit } from '#lib/server/services/equipment-value.js';
 import type { TransactionData } from '#lib/types/asset-transaction.js';
 import type { OrgRole } from '#lib/roles.js';
 import { imageSrc } from '#lib/images.js';
@@ -905,5 +906,43 @@ export function toHandoutAddition(candidate: HandoutCandidate): Schemas['Handout
 		organizationName: candidate.organizationName,
 		available: candidate.available,
 		untagged: candidate.untagged
+	};
+}
+
+// ── Equipment value ──────────────────────────────────────────────────────────
+
+function categoryName(category: { name: string; nameDe: string | null }) {
+	return category.nameDe?.trim() || category.name;
+}
+
+export function toEquipmentValueRow(row: EquipmentValueRow): Schemas['EquipmentValueRow'] {
+	return {
+		productId: row.id,
+		name: row.name,
+		manufacturer: row.manufacturerName,
+		category: categoryName(row.category),
+		units: row.units,
+		damaged: row.damaged,
+		price: row.price,
+		value: row.value,
+		insured: !row.excluded,
+		insuredUnits: row.insuredUnits,
+		insuredValue: row.insuredValue
+	};
+}
+
+export function toInsuredUnit(unit: InsuredUnit): Schemas['InsuredUnit'] {
+	return {
+		assetId: unit.assetId,
+		orgIndex: unit.orgIndex,
+		assetTag: unit.assetTag,
+		serialNumber: unit.serialNumber,
+		purchaseDate: unit.purchaseDate ? unit.purchaseDate.toISOString().slice(0, 10) : null,
+		status: unit.status,
+		productId: unit.productId,
+		name: unit.productName,
+		manufacturer: unit.manufacturerName,
+		category: categoryName(unit.category),
+		price: unit.price
 	};
 }

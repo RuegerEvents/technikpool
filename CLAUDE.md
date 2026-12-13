@@ -108,6 +108,7 @@ async function requireAuth() {
 | `src/lib/remote/equipment-sheets.remote.ts`   | `streamEquipmentSheet` — a `query.live` that yields progress, then the delivery note or packing list PDF; see "Delivery note and packing list"                                                                                            |
 | `src/lib/remote/product-documents.remote.ts`  | `getProductDocuments`, `addProductDocument`, `updateProductDocument`, `removeProductDocument` — a product's PDFs, public by design (see `services/product-documents.ts`)                                                                  |
 | `src/lib/remote/rental-terms.remote.ts`       | `getRentalTerms`, `saveRentalTerms`, `setRentalTermsEnabled`, `getLoanRentalTerms` — an org's rental terms (Miet-AGB), see "Rental terms"                                                                                                 |
+| `src/lib/remote/connected-apps.remote.ts`     | `getConnectedApps`, `revokeConnectedApp` — the AI clients a user allowed through OAuth (see "AI access")                                                                                                                                  |
 | `src/lib/remote/inspections.remote.ts`        | `getInspectionTypes`, `getOverdueAssets` (a row per unit and type), `getAssetInspections`, `logInspection`, `deleteInspection`, `setInspectionInterval` — see "Inspections"                                                               |
 
 ## External API (`/api/v1`)
@@ -217,8 +218,9 @@ carry them anywhere by accident.
   Built through a `createAuth()` factory so `auth` is typed as the _configured_ instance —
   `ReturnType<typeof betterAuth>` erases plugin endpoints like `auth.api.deviceApprove`.
   Plugins: `bearer()` (turns `Authorization: Bearer <token>` into the session cookie, which is
-  why `/api/v1` endpoints need no auth code of their own) and `deviceAuthorization()` (RFC 8628,
-  so a PDA can be paired without typing a password).
+  why `/api/v1` endpoints need no auth code of their own), `deviceAuthorization()` (RFC 8628,
+  so a PDA can be paired without typing a password), and `jwt()` + `oauthProvider()` for AI
+  clients (see "AI access").
 - `src/hooks.server.ts` — populates `event.locals.user` and `event.locals.session` on every request; also loads wuchale catalogs and sets locale per request
 - `src/routes/+layout.server.ts` — passes `user`, `session`, `isAdmin`, and `locale` to all pages via `data`
 - `src/routes/+layout.ts` — loads wuchale catalog on the client; re-exports all server layout data
@@ -742,6 +744,64 @@ production's own (everything the user books), or one lending org's (only its uni
 its packing list). `packTodos` feeds the dashboard's "To pack for others" (productions starting
 within 7 days); the productions list's "Pack" button opens the same list at any time, and the
 production page's owner filter (`?org=` again) carries over to the printed packing list.
+
+## AI access (MCP server, OAuth, skill)
+
+Two ways in, both acting as one user with exactly that user's rights, both through `/api/v1`:
+
+- **MCP server** at `/api/mcp` (Streamable HTTP, stateless, JSON answers), for Claude's app and
+  other MCP clients: added as a custom connector by its URL. Tools in
+  `src/lib/server/mcp-server.ts`: a few for frequent jobs (`whoami`, `search_inventory`,
+  `get_equipment_value`, `set_product_price`) and two that open the whole API — `api_reference`
+  searches `openapi.yaml`, `api_request` calls any `/api/v1` path. **So a new endpoint needs no
+  tool of its own**; give one a curated tool only when assistants use it all the time. Every
+  tool call goes through `event.fetch` to `/api/v1` with the caller's token, so no rule is
+  duplicated.
+- **Skill** `.claude/skills/technikpool-api` for Claude Code: `tp.mjs login <url>` runs the
+  device flow (the user approves at `/devices`), then `tp.mjs GET|PUT … <path>`.
+
+**Sign-in for MCP is OAuth 2.1**: `@better-auth/oauth-provider` (pinned to better-auth's own
+version) plus the `jwt` plugin in `auth.ts`. A client registers itself (dynamic client
+registration, open — a client is only a name and a redirect URI and gets nothing until a user
+approves it), sends the user to `/auth/login` and `/auth/consent`, and gets a JWT access token for
+the resource `<base>/api/mcp` (`mcp-resource.ts`) plus a refresh token. Discovery documents are
+under `src/routes/.well-known` (`mcp-metadata.ts`). `hooks.server.ts` accepts such a token on
+`/api/mcp` and `/api/v1` only (`mcp-auth.ts`: verified in-process against the `jwks` table, and
+only while the user's `OauthConsent` for that client exists), never on pages or remote functions.
+Users see and revoke their apps on `/profile` (`connected-apps.remote.ts`), which ends access at
+once. Needs **`PUBLIC_BETTER_AUTH_BASE_URL`**: it is now also better-auth's fixed `baseURL`,
+because token issuer and metadata must agree. `csrf.ts` lets the OAuth back channel (token,
+revoke, introspect) through, since RFC 6749 clients post forms there from their own servers.
+
+**Claude's tool calls come with `User-Agent: Claude-User`**, its sign-in steps with
+`python-httpx`. A Cloudflare "block AI bots" rule (on by default on `trycloudflare.com` quick
+tunnels, which therefore cannot test the connector) lets the sign-in through and answers the
+first real call with 403 before it reaches the server: the log ends at a 200 on
+`/api/auth/oauth2/token`, and Claude says the request was refused. Behind Cloudflare, exempt
+`/api/` and `/.well-known/` from it. Check with
+`curl -A Claude-User -X POST <base>/api/mcp` — it must answer our own 401, not a block page.
+
+## Equipment value and insurance (Equipment-Wert, Versicherungsliste)
+
+`/orgs/[id]/equipment/value` lists every active unit at the org's net purchase price
+(`OrgProductPrice`, per org and product — the new value of every unit of it). Logic in
+`services/equipment-value.ts` (`equipmentValue`, `insuranceList`, `setOrgProductPrice`,
+`setOrgProductInsured`), shared by the page's remote functions, its downloads and `/api/v1`.
+
+- **Insured is the default.** `OrgInsuranceExclusion` (one row per org and product) takes a
+  product off the insurance list — cables, consumables. `Asset.insured` overrides it per unit
+  (null = as its product; edited in the unit's edit dialog). The rule is `unitInsured` in
+  `#lib/insurance.ts`. Changes to either go into the catalog log (`PRODUCT_INSURANCE_SET`) or
+  the unit's history.
+- **Downloads**: `/orgs/[id]/equipment/value/export?list=insurance|value&format=csv|xlsx|pdf`.
+  Each list is built once as a table (`insuranceTable`, `valueTable` in
+  `src/lib/server/equipment-value-export.ts`) and rendered three ways, so the formats agree on
+  columns and sums. German; CSV with semicolons and decimal commas for a German Excel; XLSX
+  (exceljs) sums with `SUBTOTAL` so a filter or a deleted row moves them. Units without a price
+  stay on the insurance list with an empty value, and the notes say how many.
+- **For assistants**: `GET /api/v1/organizations/{id}/equipment-value` (rows with `price: null`
+  are the ones to fill), `PUT …/products/{productId}/price`, `PUT …/products/{productId}/insurance`,
+  `GET …/insurance-list`. Same rights as on the page: VIEWER+ reads, ADMIN+ writes. See "AI access".
 
 ## Who may change a product
 

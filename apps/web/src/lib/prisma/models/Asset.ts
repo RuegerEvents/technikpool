@@ -47,6 +47,7 @@ export type AssetMinAggregateOutputType = {
 	generatedImagePath: string | null;
 	generatedImageFingerprint: string | null;
 	purchaseDate: Date | null;
+	insured: boolean | null;
 	nextInspectionDue: Date | null;
 	createdAt: Date | null;
 	updatedAt: Date | null;
@@ -66,6 +67,7 @@ export type AssetMaxAggregateOutputType = {
 	generatedImagePath: string | null;
 	generatedImageFingerprint: string | null;
 	purchaseDate: Date | null;
+	insured: boolean | null;
 	nextInspectionDue: Date | null;
 	createdAt: Date | null;
 	updatedAt: Date | null;
@@ -85,6 +87,7 @@ export type AssetCountAggregateOutputType = {
 	generatedImagePath: number;
 	generatedImageFingerprint: number;
 	purchaseDate: number;
+	insured: number;
 	nextInspectionDue: number;
 	createdAt: number;
 	updatedAt: number;
@@ -113,6 +116,7 @@ export type AssetMinAggregateInputType = {
 	generatedImagePath?: true;
 	generatedImageFingerprint?: true;
 	purchaseDate?: true;
+	insured?: true;
 	nextInspectionDue?: true;
 	createdAt?: true;
 	updatedAt?: true;
@@ -132,6 +136,7 @@ export type AssetMaxAggregateInputType = {
 	generatedImagePath?: true;
 	generatedImageFingerprint?: true;
 	purchaseDate?: true;
+	insured?: true;
 	nextInspectionDue?: true;
 	createdAt?: true;
 	updatedAt?: true;
@@ -151,6 +156,7 @@ export type AssetCountAggregateInputType = {
 	generatedImagePath?: true;
 	generatedImageFingerprint?: true;
 	purchaseDate?: true;
+	insured?: true;
 	nextInspectionDue?: true;
 	createdAt?: true;
 	updatedAt?: true;
@@ -258,6 +264,7 @@ export type AssetGroupByOutputType = {
 	generatedImagePath: string | null;
 	generatedImageFingerprint: string | null;
 	purchaseDate: Date | null;
+	insured: boolean | null;
 	nextInspectionDue: Date | null;
 	createdAt: Date;
 	updatedAt: Date;
@@ -297,6 +304,7 @@ export type AssetWhereInput = {
 	generatedImagePath?: Prisma.StringNullableFilter<'Asset'> | string | null;
 	generatedImageFingerprint?: Prisma.StringNullableFilter<'Asset'> | string | null;
 	purchaseDate?: Prisma.DateTimeNullableFilter<'Asset'> | Date | string | null;
+	insured?: Prisma.BoolNullableFilter<'Asset'> | boolean | null;
 	nextInspectionDue?: Prisma.DateTimeNullableFilter<'Asset'> | Date | string | null;
 	createdAt?: Prisma.DateTimeFilter<'Asset'> | Date | string;
 	updatedAt?: Prisma.DateTimeFilter<'Asset'> | Date | string;
@@ -335,6 +343,7 @@ export type AssetOrderByWithRelationInput = {
 	generatedImagePath?: Prisma.SortOrderInput | Prisma.SortOrder;
 	generatedImageFingerprint?: Prisma.SortOrderInput | Prisma.SortOrder;
 	purchaseDate?: Prisma.SortOrderInput | Prisma.SortOrder;
+	insured?: Prisma.SortOrderInput | Prisma.SortOrder;
 	nextInspectionDue?: Prisma.SortOrderInput | Prisma.SortOrder;
 	createdAt?: Prisma.SortOrder;
 	updatedAt?: Prisma.SortOrder;
@@ -372,6 +381,7 @@ export type AssetWhereUniqueInput = Prisma.AtLeast<
 		generatedImagePath?: Prisma.StringNullableFilter<'Asset'> | string | null;
 		generatedImageFingerprint?: Prisma.StringNullableFilter<'Asset'> | string | null;
 		purchaseDate?: Prisma.DateTimeNullableFilter<'Asset'> | Date | string | null;
+		insured?: Prisma.BoolNullableFilter<'Asset'> | boolean | null;
 		nextInspectionDue?: Prisma.DateTimeNullableFilter<'Asset'> | Date | string | null;
 		createdAt?: Prisma.DateTimeFilter<'Asset'> | Date | string;
 		updatedAt?: Prisma.DateTimeFilter<'Asset'> | Date | string;
@@ -415,6 +425,7 @@ export type AssetOrderByWithAggregationInput = {
 	generatedImagePath?: Prisma.SortOrderInput | Prisma.SortOrder;
 	generatedImageFingerprint?: Prisma.SortOrderInput | Prisma.SortOrder;
 	purchaseDate?: Prisma.SortOrderInput | Prisma.SortOrder;
+	insured?: Prisma.SortOrderInput | Prisma.SortOrder;
 	nextInspectionDue?: Prisma.SortOrderInput | Prisma.SortOrder;
 	createdAt?: Prisma.SortOrder;
 	updatedAt?: Prisma.SortOrder;
@@ -442,6 +453,7 @@ export type AssetScalarWhereWithAggregatesInput = {
 	generatedImagePath?: Prisma.StringNullableWithAggregatesFilter<'Asset'> | string | null;
 	generatedImageFingerprint?: Prisma.StringNullableWithAggregatesFilter<'Asset'> | string | null;
 	purchaseDate?: Prisma.DateTimeNullableWithAggregatesFilter<'Asset'> | Date | string | null;
+	insured?: Prisma.BoolNullableWithAggregatesFilter<'Asset'> | boolean | null;
 	nextInspectionDue?: Prisma.DateTimeNullableWithAggregatesFilter<'Asset'> | Date | string | null;
 	createdAt?: Prisma.DateTimeWithAggregatesFilter<'Asset'> | Date | string;
 	updatedAt?: Prisma.DateTimeWithAggregatesFilter<'Asset'> | Date | string;
@@ -456,6 +468,7 @@ export type AssetCreateInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -488,6 +501,7 @@ export type AssetUncheckedCreateInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -510,6 +524,7 @@ export type AssetUpdateInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -542,6 +557,7 @@ export type AssetUncheckedUpdateInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -569,6 +585,7 @@ export type AssetCreateManyInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -583,6 +600,7 @@ export type AssetUpdateManyMutationInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -602,6 +620,7 @@ export type AssetUncheckedUpdateManyInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -641,6 +660,7 @@ export type AssetCountOrderByAggregateInput = {
 	generatedImagePath?: Prisma.SortOrder;
 	generatedImageFingerprint?: Prisma.SortOrder;
 	purchaseDate?: Prisma.SortOrder;
+	insured?: Prisma.SortOrder;
 	nextInspectionDue?: Prisma.SortOrder;
 	createdAt?: Prisma.SortOrder;
 	updatedAt?: Prisma.SortOrder;
@@ -664,6 +684,7 @@ export type AssetMaxOrderByAggregateInput = {
 	generatedImagePath?: Prisma.SortOrder;
 	generatedImageFingerprint?: Prisma.SortOrder;
 	purchaseDate?: Prisma.SortOrder;
+	insured?: Prisma.SortOrder;
 	nextInspectionDue?: Prisma.SortOrder;
 	createdAt?: Prisma.SortOrder;
 	updatedAt?: Prisma.SortOrder;
@@ -683,6 +704,7 @@ export type AssetMinOrderByAggregateInput = {
 	generatedImagePath?: Prisma.SortOrder;
 	generatedImageFingerprint?: Prisma.SortOrder;
 	purchaseDate?: Prisma.SortOrder;
+	insured?: Prisma.SortOrder;
 	nextInspectionDue?: Prisma.SortOrder;
 	createdAt?: Prisma.SortOrder;
 	updatedAt?: Prisma.SortOrder;
@@ -1338,6 +1360,7 @@ export type AssetCreateWithoutOrganizationInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -1368,6 +1391,7 @@ export type AssetUncheckedCreateWithoutOrganizationInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -1439,6 +1463,7 @@ export type AssetScalarWhereInput = {
 	generatedImagePath?: Prisma.StringNullableFilter<'Asset'> | string | null;
 	generatedImageFingerprint?: Prisma.StringNullableFilter<'Asset'> | string | null;
 	purchaseDate?: Prisma.DateTimeNullableFilter<'Asset'> | Date | string | null;
+	insured?: Prisma.BoolNullableFilter<'Asset'> | boolean | null;
 	nextInspectionDue?: Prisma.DateTimeNullableFilter<'Asset'> | Date | string | null;
 	createdAt?: Prisma.DateTimeFilter<'Asset'> | Date | string;
 	updatedAt?: Prisma.DateTimeFilter<'Asset'> | Date | string;
@@ -1453,6 +1478,7 @@ export type AssetCreateWithoutProductInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -1483,6 +1509,7 @@ export type AssetUncheckedCreateWithoutProductInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -1546,6 +1573,7 @@ export type AssetCreateWithoutLocationInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -1576,6 +1604,7 @@ export type AssetUncheckedCreateWithoutLocationInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -1639,6 +1668,7 @@ export type AssetCreateWithoutAccessoriesInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -1670,6 +1700,7 @@ export type AssetUncheckedCreateWithoutAccessoriesInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -1699,6 +1730,7 @@ export type AssetCreateWithoutParentInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -1729,6 +1761,7 @@ export type AssetUncheckedCreateWithoutParentInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -1784,6 +1817,7 @@ export type AssetUpdateWithoutAccessoriesInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -1815,6 +1849,7 @@ export type AssetUncheckedUpdateWithoutAccessoriesInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -1864,6 +1899,7 @@ export type AssetCreateWithoutCredentialsInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -1895,6 +1931,7 @@ export type AssetUncheckedCreateWithoutCredentialsInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -1944,6 +1981,7 @@ export type AssetUpdateWithoutCredentialsInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -1975,6 +2013,7 @@ export type AssetUncheckedUpdateWithoutCredentialsInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -1996,6 +2035,7 @@ export type AssetCreateWithoutBundleInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -2026,6 +2066,7 @@ export type AssetUncheckedCreateWithoutBundleInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -2089,6 +2130,7 @@ export type AssetCreateWithoutProductionItemsInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -2120,6 +2162,7 @@ export type AssetUncheckedCreateWithoutProductionItemsInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -2169,6 +2212,7 @@ export type AssetUpdateWithoutProductionItemsInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -2200,6 +2244,7 @@ export type AssetUncheckedUpdateWithoutProductionItemsInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -2221,6 +2266,7 @@ export type AssetCreateWithoutCheckTicksInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -2252,6 +2298,7 @@ export type AssetUncheckedCreateWithoutCheckTicksInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -2301,6 +2348,7 @@ export type AssetUpdateWithoutCheckTicksInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -2332,6 +2380,7 @@ export type AssetUncheckedUpdateWithoutCheckTicksInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -2353,6 +2402,7 @@ export type AssetCreateWithoutTransactionsInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -2384,6 +2434,7 @@ export type AssetUncheckedCreateWithoutTransactionsInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -2433,6 +2484,7 @@ export type AssetUpdateWithoutTransactionsInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -2464,6 +2516,7 @@ export type AssetUncheckedUpdateWithoutTransactionsInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -2485,6 +2538,7 @@ export type AssetCreateWithoutInspectionSchedulesInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -2516,6 +2570,7 @@ export type AssetUncheckedCreateWithoutInspectionSchedulesInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -2565,6 +2620,7 @@ export type AssetUpdateWithoutInspectionSchedulesInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -2596,6 +2652,7 @@ export type AssetUncheckedUpdateWithoutInspectionSchedulesInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -2617,6 +2674,7 @@ export type AssetCreateWithoutInspectionsInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -2648,6 +2706,7 @@ export type AssetUncheckedCreateWithoutInspectionsInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -2697,6 +2756,7 @@ export type AssetUpdateWithoutInspectionsInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -2728,6 +2788,7 @@ export type AssetUncheckedUpdateWithoutInspectionsInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -2749,6 +2810,7 @@ export type AssetCreateWithoutStocktakeItemsInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -2780,6 +2842,7 @@ export type AssetUncheckedCreateWithoutStocktakeItemsInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -2829,6 +2892,7 @@ export type AssetUpdateWithoutStocktakeItemsInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -2860,6 +2924,7 @@ export type AssetUncheckedUpdateWithoutStocktakeItemsInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -2885,6 +2950,7 @@ export type AssetCreateManyOrganizationInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -2899,6 +2965,7 @@ export type AssetUpdateWithoutOrganizationInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -2929,6 +2996,7 @@ export type AssetUncheckedUpdateWithoutOrganizationInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -2955,6 +3023,7 @@ export type AssetUncheckedUpdateManyWithoutOrganizationInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -2973,6 +3042,7 @@ export type AssetCreateManyProductInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -2987,6 +3057,7 @@ export type AssetUpdateWithoutProductInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -3017,6 +3088,7 @@ export type AssetUncheckedUpdateWithoutProductInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -3043,6 +3115,7 @@ export type AssetUncheckedUpdateManyWithoutProductInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -3061,6 +3134,7 @@ export type AssetCreateManyLocationInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -3075,6 +3149,7 @@ export type AssetUpdateWithoutLocationInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -3105,6 +3180,7 @@ export type AssetUncheckedUpdateWithoutLocationInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -3131,6 +3207,7 @@ export type AssetUncheckedUpdateManyWithoutLocationInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -3149,6 +3226,7 @@ export type AssetCreateManyParentInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -3163,6 +3241,7 @@ export type AssetUpdateWithoutParentInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -3193,6 +3272,7 @@ export type AssetUncheckedUpdateWithoutParentInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -3219,6 +3299,7 @@ export type AssetUncheckedUpdateManyWithoutParentInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -3237,6 +3318,7 @@ export type AssetCreateManyBundleInput = {
 	generatedImagePath?: string | null;
 	generatedImageFingerprint?: string | null;
 	purchaseDate?: Date | string | null;
+	insured?: boolean | null;
 	nextInspectionDue?: Date | string | null;
 	createdAt?: Date | string;
 	updatedAt?: Date | string;
@@ -3251,6 +3333,7 @@ export type AssetUpdateWithoutBundleInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -3281,6 +3364,7 @@ export type AssetUncheckedUpdateWithoutBundleInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -3307,6 +3391,7 @@ export type AssetUncheckedUpdateManyWithoutBundleInput = {
 	generatedImagePath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	generatedImageFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 	purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+	insured?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
 	nextInspectionDue?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
 	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -3430,6 +3515,7 @@ export type AssetSelect<
 		generatedImagePath?: boolean;
 		generatedImageFingerprint?: boolean;
 		purchaseDate?: boolean;
+		insured?: boolean;
 		nextInspectionDue?: boolean;
 		createdAt?: boolean;
 		updatedAt?: boolean;
@@ -3468,6 +3554,7 @@ export type AssetSelectCreateManyAndReturn<
 		generatedImagePath?: boolean;
 		generatedImageFingerprint?: boolean;
 		purchaseDate?: boolean;
+		insured?: boolean;
 		nextInspectionDue?: boolean;
 		createdAt?: boolean;
 		updatedAt?: boolean;
@@ -3497,6 +3584,7 @@ export type AssetSelectUpdateManyAndReturn<
 		generatedImagePath?: boolean;
 		generatedImageFingerprint?: boolean;
 		purchaseDate?: boolean;
+		insured?: boolean;
 		nextInspectionDue?: boolean;
 		createdAt?: boolean;
 		updatedAt?: boolean;
@@ -3523,6 +3611,7 @@ export type AssetSelectScalar = {
 	generatedImagePath?: boolean;
 	generatedImageFingerprint?: boolean;
 	purchaseDate?: boolean;
+	insured?: boolean;
 	nextInspectionDue?: boolean;
 	createdAt?: boolean;
 	updatedAt?: boolean;
@@ -3544,6 +3633,7 @@ export type AssetOmit<
 	| 'generatedImagePath'
 	| 'generatedImageFingerprint'
 	| 'purchaseDate'
+	| 'insured'
 	| 'nextInspectionDue'
 	| 'createdAt'
 	| 'updatedAt',
@@ -3620,6 +3710,7 @@ export type $AssetPayload<
 			generatedImagePath: string | null;
 			generatedImageFingerprint: string | null;
 			purchaseDate: Date | null;
+			insured: boolean | null;
 			nextInspectionDue: Date | null;
 			createdAt: Date;
 			updatedAt: Date;
@@ -4335,6 +4426,7 @@ export interface AssetFieldRefs {
 	readonly generatedImagePath: Prisma.FieldRef<'Asset', 'String'>;
 	readonly generatedImageFingerprint: Prisma.FieldRef<'Asset', 'String'>;
 	readonly purchaseDate: Prisma.FieldRef<'Asset', 'DateTime'>;
+	readonly insured: Prisma.FieldRef<'Asset', 'Boolean'>;
 	readonly nextInspectionDue: Prisma.FieldRef<'Asset', 'DateTime'>;
 	readonly createdAt: Prisma.FieldRef<'Asset', 'DateTime'>;
 	readonly updatedAt: Prisma.FieldRef<'Asset', 'DateTime'>;

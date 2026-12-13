@@ -117,6 +117,17 @@ tags:
       working. `requiresInspection`, `inspectionRequired`,
       `inspectionIntervalMonths` and the like are the electrical type's.
 
+  - name: equipmentValue
+    description: |
+      What an organization's pool is worth and what of it is insured — the
+      web's equipment value page. Reading needs VIEWER or above of the
+      organization; setting a price or whether a product is insured needs
+      ADMIN or OWNER. Prices are per organization and product (net purchase
+      price, the new value of every unit of it). A product the organization
+      does not insure leaves its units off the insurance list unless a unit
+      says otherwise (set on the web, per unit). Every change is written to
+      the catalog log.
+
 paths:
   /api/auth/device/code:
     post:
@@ -2645,6 +2656,116 @@ paths:
         '409':
           $ref: '#/components/responses/Conflict'
 
+  /api/v1/organizations/{organizationId}/equipment-value:
+    get:
+      operationId: getEquipmentValue
+      tags: [equipmentValue]
+      summary: The organization's products with units, price and value
+      description: |
+        One row per product the organization holds active units of. A product
+        without a price has `price`, `value` and `insuredValue` null — the
+        rows to fill in.
+      parameters:
+        - $ref: '#/components/parameters/OrganizationId'
+      responses:
+        '200':
+          description: One row per product
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EquipmentValue'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /api/v1/organizations/{organizationId}/insurance-list:
+    get:
+      operationId: getInsuranceList
+      tags: [equipmentValue]
+      summary: Every insured unit, with serial number, purchase date and new value
+      description: |
+        The insurance list the web exports: one row per active unit that is
+        insured, in category order. A unit whose product has no price is
+        listed with `price` null.
+      parameters:
+        - $ref: '#/components/parameters/OrganizationId'
+      responses:
+        '200':
+          description: The insured units
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsuranceList'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /api/v1/organizations/{organizationId}/products/{productId}/price:
+    put:
+      operationId: setEquipmentPrice
+      tags: [equipmentValue]
+      summary: Set or clear the organization's net purchase price for a product
+      parameters:
+        - $ref: '#/components/parameters/OrganizationId'
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EquipmentPriceRequest'
+      responses:
+        '200':
+          description: The product's row afterwards
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EquipmentValueRow'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/v1/organizations/{organizationId}/products/{productId}/insurance:
+    put:
+      operationId: setEquipmentInsurance
+      tags: [equipmentValue]
+      summary: Whether the organization insures a product
+      parameters:
+        - $ref: '#/components/parameters/OrganizationId'
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EquipmentInsuranceRequest'
+      responses:
+        '200':
+          description: The product's row afterwards
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EquipmentValueRow'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
   /api/v1/inventory/products:
     get:
       operationId: listInventoryProducts
@@ -2717,6 +2838,12 @@ components:
       description: A better-auth session token.
 
   parameters:
+    OrganizationId:
+      name: organizationId
+      in: path
+      required: true
+      schema:
+        type: string
     CaseLabelLayout:
       name: layout
       in: query
@@ -2859,6 +2986,123 @@ components:
             $ref: '#/components/schemas/OAuthError'
 
   schemas:
+    EquipmentValue:
+      type: object
+      required: [rows]
+      properties:
+        rows:
+          type: array
+          items:
+            $ref: '#/components/schemas/EquipmentValueRow'
+    EquipmentValueRow:
+      type: object
+      required:
+        [
+          productId,
+          name,
+          manufacturer,
+          category,
+          units,
+          damaged,
+          price,
+          value,
+          insured,
+          insuredUnits,
+          insuredValue
+        ]
+      properties:
+        productId:
+          type: string
+        name:
+          type: string
+        manufacturer:
+          type: [string, 'null']
+        category:
+          type: string
+          description: The category's German name, else its English one.
+        units:
+          type: integer
+          description: Active units of the product in the organization.
+        damaged:
+          type: integer
+          description: Of those, broken or in maintenance. Still counted.
+        price:
+          type: [number, 'null']
+          description: Net purchase price in EUR per unit; null when not set.
+        value:
+          type: [number, 'null']
+        insured:
+          type: boolean
+          description: Whether the organization insures the product.
+        insuredUnits:
+          type: integer
+          description: Units on the insurance list, after each unit's own setting.
+        insuredValue:
+          type: [number, 'null']
+    InsuranceList:
+      type: object
+      required: [units]
+      properties:
+        units:
+          type: array
+          items:
+            $ref: '#/components/schemas/InsuredUnit'
+    InsuredUnit:
+      type: object
+      required:
+        [
+          assetId,
+          orgIndex,
+          assetTag,
+          serialNumber,
+          purchaseDate,
+          status,
+          productId,
+          name,
+          manufacturer,
+          category,
+          price
+        ]
+      properties:
+        assetId:
+          type: string
+        orgIndex:
+          type: integer
+        assetTag:
+          type: [string, 'null']
+        serialNumber:
+          type: [string, 'null']
+        purchaseDate:
+          type: [string, 'null']
+          format: date
+        status:
+          type: string
+        productId:
+          type: string
+        name:
+          type: string
+        manufacturer:
+          type: [string, 'null']
+        category:
+          type: string
+        price:
+          type: [number, 'null']
+    EquipmentPriceRequest:
+      type: object
+      required: [netPurchasePrice]
+      additionalProperties: false
+      properties:
+        netPurchasePrice:
+          type: [number, 'null']
+          minimum: 0
+          description: EUR, net. Null clears the price.
+    EquipmentInsuranceRequest:
+      type: object
+      required: [insured]
+      additionalProperties: false
+      properties:
+        insured:
+          type: boolean
     Error:
       type: object
       required: [error]
@@ -3738,7 +3982,7 @@ components:
           type: string
           description: |
             `PRODUCT_UPDATED`, `PRODUCT_DELETED`, `PRODUCT_MERGED`,
-            `PRODUCT_PRICE_SET`, `PRODUCT_DOCUMENT_ADDED`,
+            `PRODUCT_PRICE_SET`, `PRODUCT_INSURANCE_SET`, `PRODUCT_DOCUMENT_ADDED`,
             `PRODUCT_DOCUMENT_REMOVED`, `MANUFACTURER_UPDATED`,
             `MANUFACTURER_MERGED` or `CATEGORY_UPDATED`. Only a
             `PRODUCT_UPDATED` entry can be reverted.

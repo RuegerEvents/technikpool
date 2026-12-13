@@ -1,9 +1,4 @@
 import type { RequestHandler } from './$types';
-import { parse } from 'yaml';
-// The spec is the contract; serving it from the same file the types and the
-// Dart client are generated from means the docs can't drift from either.
-import spec from '../../../../../openapi.yaml?raw';
+import { openApiSpec } from '#lib/server/openapi-spec.js';
 
-const parsed = parse(spec) as unknown;
-
-export const GET: RequestHandler = () => Response.json(parsed);
+export const GET: RequestHandler = () => Response.json(openApiSpec);
