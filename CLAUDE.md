@@ -763,7 +763,10 @@ Two ways in, both acting as one user with exactly that user's rights, both throu
 **Sign-in for MCP is OAuth 2.1**: `@better-auth/oauth-provider` (pinned to better-auth's own
 version) plus the `jwt` plugin in `auth.ts`. A client registers itself (dynamic client
 registration, open — a client is only a name and a redirect URI and gets nothing until a user
-approves it), sends the user to `/auth/login` and `/auth/consent`, and gets a JWT access token for
+approves it; a desktop client with only `http://127.0.0.1`/`localhost` callbacks and no
+`application_type` is registered as `native` by `oauth-registration.ts`, since the library's
+default `web` refuses loopback callbacks and T3 Code, Cursor and the like could not sign in),
+sends the user to `/auth/login` and `/auth/consent`, and gets a JWT access token for
 the resource `<base>/api/mcp` (`mcp-resource.ts`) plus a refresh token. Discovery documents are
 under `src/routes/.well-known` (`mcp-metadata.ts`). `hooks.server.ts` accepts such a token on
 `/api/mcp` and `/api/v1` only (`mcp-auth.ts`: verified in-process against the `jwks` table, and

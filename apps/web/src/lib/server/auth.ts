@@ -20,6 +20,7 @@ import { accountDeletionBlocker } from './services/account-deletion';
 import { USER_CODE_LENGTH } from '#lib/device-code.js';
 import { appError } from '#lib/errors.js';
 import { appBaseUrl } from './app-url';
+import { oauthRegistrationHook } from './oauth-registration';
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 const adapter = new PrismaPg(pool);
@@ -158,6 +159,9 @@ const createAuth = () =>
 		// that the two agree. Unset (a bare dev checkout), it is derived per
 		// request as before.
 		baseURL: process.env.PUBLIC_BETTER_AUTH_BASE_URL || undefined,
+		// Desktop MCP clients register with a loopback callback and no
+		// application_type; see oauth-registration.ts.
+		hooks: { before: oauthRegistrationHook },
 		// The JWT plugin's own /token hands a session's JWT to the browser; nothing
 		// here needs it, and the OAuth server issues the access tokens instead.
 		disabledPaths: ['/token'],

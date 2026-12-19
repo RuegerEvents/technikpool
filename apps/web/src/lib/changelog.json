@@ -1,5 +1,15 @@
 [
 	{
+		"version": "0.43.2",
+		"date": "2026-12-19",
+		"en": [
+			"Desktop AI apps such as T3 Code and Cursor can now sign in to Technikpool over MCP. Previously, sign-in ended with the message that the app could not be registered."
+		],
+		"de": [
+			"KI-Desktop-Apps wie T3 Code und Cursor können sich jetzt über MCP bei Technikpool anmelden. Bisher brach die Anmeldung mit der Meldung ab, die App habe sich nicht registrieren können."
+		]
+	},
+	{
 		"version": "0.43.1",
 		"date": "2026-12-14",
 		"en": [
